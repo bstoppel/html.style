@@ -32,8 +32,11 @@ html.style/
 ├── docs/          # Documentation
 ├── tests/         # Playwright tests
 │   ├── a11y/      # Accessibility tests
-│   ├── visual/    # Visual regression tests
-│   └── performance/  # Core Web Vitals tests
+│   ├── atoms/     # Semantic HTML styled by the atoms layer
+│   ├── components/  # Web component tests
+│   ├── performance/  # Core Web Vitals tests
+│   ├── types/     # Fixtures for npm run types:check (not Playwright)
+│   └── visual/    # Visual regression tests
 └── website/       # Project website source
 ```
 
@@ -47,6 +50,9 @@ npm run test:ui        # Run tests with Playwright UI
 npm run test:a11y      # Run accessibility tests only
 npm run test:visual    # Run visual regression tests only
 npm run test:performance  # Run performance tests only
+npm run test:atoms     # Run atoms layer tests only
+npm run test:components  # Run web component tests only
+npm run types:check    # Compile the generated .d.ts against a consumer fixture
 ```
 
 ## Key Technical Decisions
