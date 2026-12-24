@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#b45309">
+  <meta name="description" content="Why html.style exists, who it is for, and how a yearly pinned release keeps it in step with the web platform.">
+  <title>Mission · html.style</title>
+  <link rel="canonical" href="https://html.style/mission.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://html.style/mission.html">
+  <meta property="og:title" content="Mission · html.style">
+  <meta property="og:description" content="Why html.style exists, who it is for, and how a yearly pinned release keeps it in step with the web platform.">
+  <meta property="og:image" content="https://html.style/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/html.style.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    (() => {
+      const t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.style.colorScheme = t;
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="page-layout">
+    <header class="site-header">
+      <div class="center center--wide">
+        <div class="cluster header-bar">
+          <a href="index.html" class="brand"><svg width="32" height="32" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+  <rect fill="var(--color-action-primary)" width="100" height="100" rx="18"/>
+  <text x="12" y="70" font-size="56" font-weight="700" fill="var(--color-text-inverse)">h</text>
+  <circle cx="48" cy="62" r="6" fill="var(--color-text-inverse)"/>
+  <text x="58" y="70" font-size="56" font-weight="700" fill="var(--color-text-inverse)">s</text>
+</svg> html.style</a>
+          <button type="button" class="nav-toggle" popovertarget="nav-links">Menu</button>
+          <nav class="site-nav" aria-label="Primary">
+            <ul id="nav-links" popover>
+              <li><a href="getting-started.html">Get started</a></li><li><a href="style.html">Style</a></li><li><a href="elements.html">Elements</a></li><li><a href="compare.html">Compare</a></li><li><a href="agents.html">Agents</a></li>
+              <li><a href="https://github.com/bstoppel/html.style" rel="noreferrer">GitHub</a></li>
+            </ul>
+          </nav>
+          <hs-theme-toggle></hs-theme-toggle>
+        </div>
+      </div>
+    </header>
+    <main id="main-content">
+<article class="band"><div class="center center--page prose-block">
+    <p class="kicker">Mission and vision</p>
+    <h1>Why html.style exists</h1>
+    <p class="lede">html.style styles the HTML you already know. Write a page from the HTML specification alone, and it comes out themed, accessible, and ready for dark mode.</p>
+
+    <h2>Who it is for</h2>
+    <p>html.style is for AI agents that write HTML, and for the developers who direct and review that work. A model already knows the HTML specification. html.style makes that knowledge enough to produce a correct page. A developer who reads the result sees plain HTML that they already understand.</p>
+
+    <h2>What it is</h2>
+    <ul>
+      <li><strong>A CSS framework.</strong> It styles semantic HTML elements, gives layout primitives, and ships <code>hs-*</code> elements for what the platform lacks.</li>
+      <li><strong>An HTML template starter.</strong> Copy <code>dist/</code>, edit <code>index.html</code>, and publish.</li>
+      <li><strong>A design system.</strong> Every value comes from design tokens. You can override any of them with no build step.</li>
+      <li><strong>A CSS methodology.</strong> Cascade layers, atomic tiers, and container queries apply the same way in every file.</li>
+    </ul>
+
+    <h2>Where it is going</h2>
+    <p>The web platform improves every year, and html.style moves with it.</p>
+    <p>During the year, html.style adopts new standards as browsers ship them. On 31 December, the newest release of the year becomes the pinned release for that year. A pinned release is a complete standard that does not change under you, apart from bug fixes. The <a href="support.html">support floor</a> lists the browsers that each pinned release needs.</p>
+
+    <h2>Principles</h2>
+    <ol>
+      <li><strong>Plain HTML comes out styled.</strong> The stylesheet styles elements, not classes.</li>
+      <li><strong>Machines read it first.</strong> Names are predictable, and a generated manifest describes every element.</li>
+      <li><strong>Build on the platform.</strong> An element wraps the native element where one exists. If its script does not run, the page gets plainer but does not break.</li>
+      <li><strong>No build step.</strong> One stylesheet link and one script tag are enough.</li>
+      <li><strong>Every value can be overridden.</strong> Each setting is a CSS custom property with a token as its default.</li>
+      <li><strong>Modern standards only.</strong> There are no polyfills. The browser floor moves forward once a year, on purpose.</li>
+      <li><strong>Only the essentials.</strong> When in doubt, html.style leaves it out.</li>
+    </ol>
+
+    <h2>What html.style will not do</h2>
+    <ul>
+      <li>Ask you to learn utility classes. The element carries the meaning.</li>
+      <li>Replace a native element that already works.</li>
+      <li>Ship polyfills.</li>
+      <li>Add runtime dependencies other than Lit.</li>
+      <li>Use the viewport width to lay out a component. Components respond to their container.</li>
+      <li>Use color formats other than OKLCH.</li>
+    </ul>
+
+    <p>Each of these decisions has a written record. Read the <a href="https://github.com/bstoppel/html.style/blob/main/docs/mission.md">full mission</a> and the <a href="https://github.com/bstoppel/html.style/tree/main/docs/adr">decision records</a> on GitHub.</p>
+    <p><a href="getting-started.html">Get started →</a> · <a href="support.html">See the support floor →</a></p>
+  </div></article>
+    </main>
+    <footer class="site-footer">
+      <div class="center center--wide">
+        <div class="footer-grid">
+          <div>
+            <p><strong>html.style</strong></p>
+            <p class="muted">Semantic HTML is the API. Tokens theme it. Fifteen elements extend it. Version 2026.1.</p>
+          </div>
+          <nav aria-label="Footer">
+            <ul role="list" class="stack">
+              <li><a href="getting-started.html">Get started</a></li><li><a href="extend.html">Extend</a></li><li><a href="cookbook.html">Cookbook</a></li><li><a href="support.html">Support floor</a></li><li><a href="agents.html">For agents</a></li><li><a href="mission.html">Mission</a></li>
+            </ul>
+          </nav>
+          <div>
+            <p class="muted">MIT License. No tracking. No polyfills.</p>
+            <p><a href="https://github.com/bstoppel/html.style">github.com/bstoppel/html.style</a></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="js/html.style.js"></script>
+  <script type="module" src="js/html.style.components.js"></script>
+  <script type="module" src="js/site.js"></script>
+</body>
+</html>

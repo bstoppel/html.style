@@ -4,6 +4,13 @@
 
 ## Project Overview
 
+**Read [docs/mission.md](docs/mission.md) before you propose a change.** It
+states what html.style is for, what the project has rejected, and what to do
+when a change conflicts with either. It is imported here so every session loads
+it:
+
+@docs/mission.md
+
 **html.style** is a modern web standards-based CSS framework combining:
 - CSS Framework/Library with pre-built components
 - HTML Template Starter with best practices
@@ -16,7 +23,7 @@
 - Platform Native Engineering - semantic HTML maps to browser APIs
 - Delete-key friendly - only include essentials
 
-**Primary Users:** AI agents (by 2026) - every decision prioritizes machine-readability and predictability.
+**Primary Users:** AI agents, and the developers who direct and review their work - every decision prioritizes machine-readability and predictability.
 
 ## Project Structure
 
