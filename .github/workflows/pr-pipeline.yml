@@ -53,7 +53,7 @@ env:
   MAX_SECURITY_FIXES: 1
   MAX_TEST_FIXES: 1
   # A fix that changes any matching path is discarded whole.
-  PROTECTED_PATHS: '^(\.github/|\.claude/|aidlc/|CLAUDE\.md$|\.mcp\.json$|playwright\.config\.js$)|-snapshots/'
+  PROTECTED_PATHS: '^(\.github/|\.claude/|CLAUDE\.md$|\.mcp\.json$|playwright\.config\.js$)|-snapshots/'
   CLAUDE_MODEL: claude-opus-5-5
 
 jobs:
@@ -203,9 +203,9 @@ jobs:
             Head commit: ${{ needs.context.outputs.head_sha }}
             Review round: ${{ needs.context.outputs.review_round }}
           # --setting-sources user is what makes --allowedTools the real limit.
-          # The project settings pre-approve bare Bash, Edit, and Write, and run
-          # AIDLC hooks through bun, which CI lacks. Keep this flag on every
-          # Claude step.
+          # Without it, a .claude/settings.json in the pull request could
+          # pre-approve more tools or run hooks. Keep this flag on every Claude
+          # step.
           claude_args: >-
             --setting-sources user
             --model ${{ env.CLAUDE_MODEL }}
