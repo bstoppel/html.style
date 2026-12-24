@@ -4,7 +4,7 @@
 
 ## Load first
 - https://github.com/bstoppel/html.style/blob/main/README.md
-- npm package export: html.style/custom-elements.json
+- npm package export: @bstoppel/html.style/custom-elements.json
 - This site: custom-elements.json and llms.txt in the same folder as index.html
 
 ## Rules for generated markup

@@ -86,7 +86,7 @@ styles. None of these vanish.
 
 **Option 2: npm**
 ```bash
-npm install html.style
+npm install @bstoppel/html.style
 ```
 
 **Option 3: Clone the repository**
@@ -175,17 +175,17 @@ The `dist/` folder contains everything you need. Copy it to your project and sta
 ### Using from npm
 
 ```bash
-npm install html.style
+npm install @bstoppel/html.style
 ```
 
 Then import in your project:
 ```javascript
-import 'html.style/dist/css/html.style.css';
+import '@bstoppel/html.style/dist/css/html.style.css';
 ```
 
 Or link directly:
 ```html
-<link rel="stylesheet" href="node_modules/html.style/dist/css/html.style.css">
+<link rel="stylesheet" href="node_modules/@bstoppel/html.style/dist/css/html.style.css">
 ```
 
 ## Usage Examples
@@ -319,7 +319,7 @@ working vanilla page is [src/example-vanilla.html](src/example-vanilla.html).
 Or import just what you need:
 
 ```javascript
-import 'html.style/components/hs-toggle.js';
+import '@bstoppel/html.style/components/hs-toggle.js';
 ```
 
 ### Editor and agent support
@@ -637,7 +637,7 @@ it would sort is ambiguous.
 Light DOM, wrapping a real `<button>` and using the Clipboard API.
 
 ```html
-<pre id="snippet"><code>npm install html.style</code></pre>
+<pre id="snippet"><code>npm install @bstoppel/html.style</code></pre>
 <hs-copy for="snippet">Copy</hs-copy>
 ```
 

@@ -252,7 +252,7 @@ test.describe('hs-copy', () => {
     await page.locator('#copy-demo button').click();
 
     const clipboard = await page.evaluate(() => navigator.clipboard.readText());
-    expect(clipboard.trim()).toBe('npm install html.style');
+    expect(clipboard.trim()).toBe('npm install @bstoppel/html.style');
   });
 
   test('fires hs-copy with the copied text', async ({ page }) => {
@@ -265,7 +265,7 @@ test.describe('hs-copy', () => {
         setTimeout(() => resolve(null), 1000);
       });
     });
-    expect(detail.text.trim()).toBe('npm install html.style');
+    expect(detail.text.trim()).toBe('npm install @bstoppel/html.style');
   });
 
   test('announces the confirmation without renaming the button', async ({ page }) => {
