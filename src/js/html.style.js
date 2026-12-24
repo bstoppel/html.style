@@ -193,29 +193,17 @@ const SmoothScroll = {
 
 /**
  * Dialog Enhancements
- * Polyfill and enhancements for native <dialog>
+ * Gives bare <dialog> elements light dismiss by configuring the platform.
  */
 const DialogEnhancements = {
   init() {
-    // Close dialog on backdrop click
     document.querySelectorAll('dialog').forEach(dialog => {
-      // A dialog owned by <hs-dialog> manages its own dismissal, natively via
-      // closedBy where available. Handling it here too produced two competing
-      // closers and defeated the component's `persistent` opt-out.
-      if (dialog.closest('hs-dialog')) return;
+      // A dialog owned by <hs-dialog> manages its own dismissal, including the
+      // `persistent` opt-out. An author who wrote `closedby` has already chosen.
+      if (dialog.closest('hs-dialog') || dialog.hasAttribute('closedby')) return;
 
-      dialog.addEventListener('click', (e) => {
-        if (e.target === dialog) {
-          dialog.close();
-        }
-      });
-
-      // Close on Escape key (native behavior, but ensure it works)
-      dialog.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          dialog.close();
-        }
-      });
+      // `any` is light dismiss plus Escape, and the browser does both.
+      dialog.closedBy = 'any';
     });
   }
 };

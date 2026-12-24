@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#b45309">
-  <meta name="description" content="Version 2026.1.0 browser floor: Chrome/Edge 131+, Firefox 133+, Safari 18+.">
+  <meta name="description" content="The 2026 browser floor: Chrome/Edge 157+, Firefox 162+, Safari 27.3+.">
   <title>Support · html.style</title>
   <link rel="canonical" href="https://html.style/support.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://html.style/support.html">
   <meta property="og:title" content="Support · html.style">
-  <meta property="og:description" content="Version 2026.1.0 browser floor: Chrome/Edge 131+, Firefox 133+, Safari 18+.">
+  <meta property="og:description" content="The 2026 browser floor: Chrome/Edge 157+, Firefox 162+, Safari 27.3+.">
   <meta property="og:image" content="https://html.style/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="site.webmanifest">
@@ -52,13 +52,13 @@
 <article class="band"><div class="center center--page prose-block">
     <p class="kicker">Yearly snapshot</p>
     <h1>Support floor</h1>
-    <p class="lede">Version <strong>2026.1.0</strong> is calendar-based: <code>YYYY.MAJOR.MINOR</code>. The browser floor is reviewed and locked once a year.</p>
+    <p class="lede">Each year has one pinned release, numbered for the year: <strong>2026</strong>. The browser floor rises once a year, with that release, and is locked on December 31.</p>
     <table>
       <thead><tr><th>Engine</th><th>Floor</th></tr></thead>
       <tbody>
-        <tr><td>Chrome / Edge</td><td>131+</td></tr>
-        <tr><td>Firefox</td><td>133+</td></tr>
-        <tr><td>Safari / iOS</td><td>18+</td></tr>
+        <tr><td>Chrome / Edge</td><td>157+</td></tr>
+        <tr><td>Firefox</td><td>162+</td></tr>
+        <tr><td>Safari / iOS</td><td>27.3+</td></tr>
       </tbody>
     </table>
     <h2>Required features</h2>
@@ -68,8 +68,14 @@
       <li>light-dark()</li>
       <li>Cascade layers</li>
       <li>Relative Color Syntax</li>
+      <li>CSS Anchor Positioning</li>
+      <li><code>&lt;dialog closedby&gt;</code></li>
+      <li><code>popover="hint"</code></li>
     </ul>
-    <p>The binding constraint is full Relative Color Syntax. There are no polyfills.</p>
+    <p>Anchor positioning sets the Chrome and Firefox floor. <code>closedby</code> and <code>popover="hint"</code> set the Safari floor. All three became Baseline in December 2026, and the script fallbacks for them are gone. There are no polyfills.</p>
+    <h2>Install a pinned year</h2>
+    <pre><code>npm install @bstoppel/html.style@2026</code></pre>
+    <p>A version range picks the newest release of that year. Fixes after the lock arrive as patch releases in the same range.</p>
     <p class="alert alert--info" role="status">Shoelace said “latest two versions.” We date it. When 2027 ships, the floor moves on purpose — not because a bugfix dragged a baseline.</p>
     <p><a href="getting-started.html">Install anyway →</a> · <a href="compare.html">See how that differs from Pico and Tailwind →</a></p>
   </div></article>
@@ -79,7 +85,7 @@
         <div class="footer-grid">
           <div>
             <p><strong>html.style</strong></p>
-            <p class="muted">Semantic HTML is the API. Tokens theme it. Fifteen elements extend it. Version 2026.1.</p>
+            <p class="muted">Semantic HTML is the API. Tokens theme it. Fifteen elements extend it. Version 2026.</p>
           </div>
           <nav aria-label="Footer">
             <ul role="list" class="stack">

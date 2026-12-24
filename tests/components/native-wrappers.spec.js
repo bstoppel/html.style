@@ -141,35 +141,69 @@ test.describe('hs-dialog', () => {
     await expect(page.locator('#dialog-demo')).not.toHaveAttribute('open', '');
   });
 
-  test('hands dismissal to the platform where closedBy exists', async ({ page }) => {
+  test('hands dismissal to the platform through closedBy', async ({ page }) => {
     await page.goto('/examples.html');
 
     // The whole point: this is native dismissal, configured — not a click
     // handler reimplementing it. The earlier hand-rolled version also fought
     // DialogEnhancements in html.style.js, which closed the same dialogs.
     const state = await page.evaluate(() => {
-      const supported = 'closedBy' in HTMLDialogElement.prototype;
       const el = document.querySelector('#dialog-demo');
       const dialog = el.querySelector('dialog');
-      const normal = supported ? dialog.closedBy : null;
+      const normal = dialog.closedBy;
       el.setAttribute('persistent', '');
-      const persistent = supported ? dialog.closedBy : null;
+      const persistent = dialog.closedBy;
       el.removeAttribute('persistent');
-      return { supported, normal, persistent };
+      return { normal, persistent };
     });
 
-    if (state.supported) {
-      expect(state.normal).toBe('any');
-      expect(state.persistent).toBe('closerequest');
-    }
+    // closedBy is inside the browser floor, so there is no fallback path left
+    // to excuse a missing value.
+    expect(state.normal).toBe('any');
+    expect(state.persistent).toBe('closerequest');
+  });
+
+  test('DialogEnhancements configures closedBy rather than handling clicks', async ({ page }) => {
+    await page.goto('/examples.html');
+
+    // examples.html loads html.style.js, which runs DialogEnhancements. A bare
+    // dialog gets light dismiss from the browser; one an author configured, or
+    // one hs-dialog owns, keeps its own setting.
+    const state = await page.evaluate(async () => {
+      await customElements.whenDefined('hs-dialog');
+      const authored = document.createElement('dialog');
+      authored.setAttribute('closedby', 'none');
+      document.body.append(authored);
+      const { DialogEnhancements } = await import('/js/html.style.js');
+      DialogEnhancements.init();
+      const result = {
+        bare: document.querySelector('#demo-dialog').closedBy,
+        authored: authored.closedBy,
+        persistent: (() => {
+          const el = document.querySelector('#dialog-demo');
+          el.setAttribute('persistent', '');
+          DialogEnhancements.init();
+          const value = el.querySelector('dialog').closedBy;
+          el.removeAttribute('persistent');
+          return value;
+        })(),
+      };
+      authored.remove();
+      return result;
+    });
+
+    expect(state.bare).toBe('any');
+    expect(state.authored).toBe('none');
+    expect(state.persistent).toBe('closerequest');
   });
 
   test('only one thing closes the dialog', async ({ page }) => {
     await page.goto('/examples.html');
 
-    // DialogEnhancements attaches a backdrop closer to every <dialog> on the
-    // page. It must skip ones owned by hs-dialog, or the two race and
-    // `persistent` intermittently fails.
+    // DialogEnhancements gives every bare <dialog> on the page light dismiss.
+    // It must skip ones owned by hs-dialog, or it would override `persistent`.
+    // Before it configured closedBy it added its own click closer, and the two
+    // closers raced.
     //
     // Opened, counted and closed inside ONE evaluate. Splitting it across
     // Playwright calls left a window between "it is modal" and "count its close

@@ -69,6 +69,51 @@ Baseline badges draw from — should surface qualifying features automatically
 instead of requiring research from scratch each December. Tracked as
 follow-up work, not a blocker on this decision.
 
+## Amendment, 12/24/2026: the npm mechanics
+
+Preparing the first lock showed that two parts of the decision above cannot
+work on npm as written. The cadence, the lock date, and the criterion are
+unchanged. Only the npm mechanics change, so this note amends the record in
+place.
+
+**A dist-tag cannot be named for the year.** npm refuses a dist-tag that is a
+valid semver range, and `2026` is one. `npm publish --tag 2026` fails. The
+range does the job by itself: `@bstoppel/html.style@2026` resolves to
+`>=2026.0.0 <2027.0.0-0`, which is the newest 2026 publish. No tag is needed.
+
+**The package name is `@bstoppel/html.style`.** npm compares new names with
+punctuation removed, so `html.style` collides with the existing `html-style`
+package. Read `html.style` in the text above as the scoped name.
+
+**The default install needs one command at each lock.** By default each publish
+moves the `latest` tag. For the 2026 line this is correct: no earlier year is
+locked, so the newest 2026 publish is the right default. From 2027:
+
+1. Publish each release of the current year with `--tag next`, so that
+   `latest` stays on the locked year.
+2. Publish a patch to the locked year, such as `2026.<final>.1`, with no tag.
+   It moves `latest`, which is correct.
+3. At the lock, move `latest` to the last publish of the year:
+   `npm dist-tag add @bstoppel/html.style@<version> latest`.
+
+**The stated floor ships in the last publish of the year.** The package carries
+its own documentation, so the pinned release must state its own floor. The
+floor text therefore changes in the final PRs before the lock, not on
+December 31.
+
+**The 2026 floor** is Chrome 157, Firefox 162, and Safari 27.3. These features
+set it, and each became Baseline in December 2026: anchor positioning (Chrome
+157, Firefox 162), `<dialog closedby>` (Safari 27.3), and `popover="hint"`
+(Safari 27.3). The floor deleted the script fallback for each one.
+[docs/research/browser-landings-2026.md](../research/browser-landings-2026.md)
+has the data.
+
+**To publish a release**, the maintainer runs:
+
+1. `npm version "$(date +%Y).$(date +%s).0" --no-git-tag-version`
+2. `npm run build && npm test`
+3. `npm publish`, with `--tag next` from 2027 as step 1 of the previous list says.
+
 ## What this changes
 
 CLAUDE.md's "Browser Support" section gains a stated process (this record,

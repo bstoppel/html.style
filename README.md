@@ -536,8 +536,8 @@ drops focus to `<body>`.
 Fires `hs-menu-select` with `{ value, label, index }`, plus `hs-open` and
 `hs-close`. Exposes `::part(trigger)`, `::part(menu)` and `::part(item)`.
 
-Positioning follows [docs/positioning.md](docs/positioning.md): declarative
-anchor positioning where the browser has it, computed in script at the floor.
+Positioning follows [docs/positioning.md](docs/positioning.md): CSS anchor
+positioning places the menu and flips it when it would leave the viewport.
 Set `--hs-anchor-gap` to change the distance from the trigger.
 
 ### hs-tooltip
@@ -564,11 +564,10 @@ content — if your content needs a tab stop it is a popover, not a tooltip. The
 description is added to `aria-describedby` rather than replacing it, so a control
 can keep a hint it already had.
 
-The popover is `manual`, not `auto`. An auto popover closes every other auto
+The popover is `hint`, not `auto`. An auto popover closes every other auto
 popover that is not its ancestor, so a tooltip appearing would close an open
-[`<hs-menu>`](#hs-menu). `popover="hint"` exists for exactly this case and is
-above the supported floor, and an unsupported value falls back to `manual`, which
-would mean light dismiss in some supported browsers and not others.
+[`<hs-menu>`](#hs-menu). A hint closes only other hints, and the browser
+dismisses it on Escape or on a click elsewhere, including a click on the trigger.
 
 The fade runs on `--motion-duration`, so `prefers-reduced-motion` removes it
 through the token rather than a per-component media query. Fires `hs-open` and
@@ -671,8 +670,8 @@ document.querySelector('#confirm').addEventListener('hs-close', (e) => {
 ```
 
 Add `persistent` to stop backdrop dismissal. Escape always works — a modal the
-keyboard cannot close is a trap. Where the browser supports `closedBy` this is
-configured natively rather than handled in JavaScript.
+keyboard cannot close is a trap. Dismissal is configured through the native
+`closedBy`, not handled in JavaScript.
 
 ### hs-accordion
 
@@ -790,11 +789,13 @@ The showcase covers:
 
 html.style targets modern evergreen browsers:
 
-- **Chrome/Edge**: 131+
-- **Firefox**: 133+
-- **Safari**: 18+
+- **Chrome/Edge**: 157+
+- **Firefox**: 162+
+- **Safari**: 27.3+
 
-These are hard floors, not a rolling window — the required features below land at different absolute versions in each engine, and the binding constraint is full Relative Color Syntax support, which the derived state tokens rely on. There are no polyfills; the framework assumes every feature listed here is present.
+These are hard floors, not a rolling window. The required features below land at different absolute versions in each engine. In 2026 the binding constraints are anchor positioning (Chrome 157, Firefox 162) and `<dialog closedby>` with `popover="hint"` (Safari 27.3), all Baseline in December 2026. There are no polyfills and no fallback paths; the framework assumes every feature listed here is present.
+
+The floor rises once a year, with the pinned release. See [Version](#version).
 
 Required features:
 - CSS Container Queries
@@ -802,6 +803,9 @@ Required features:
 - `light-dark()` function
 - Cascade Layers (`@layer`)
 - Relative Color Syntax
+- CSS Anchor Positioning, for `<hs-menu>` and `<hs-tooltip>`
+- `<dialog closedby>`, for `<hs-dialog>` light dismiss
+- `popover="hint"`, for `<hs-tooltip>`
 
 ## JavaScript API
 
@@ -832,9 +836,11 @@ FormEnhancements.init();
 ### Other Modules
 
 - `SmoothScroll` - Smooth scrolling for skip links (respects `prefers-reduced-motion`)
-- `DialogEnhancements` - Adds backdrop-click dismissal to bare `<dialog>`
-  elements. It skips any dialog owned by an [`<hs-dialog>`](#hs-dialog), which
-  configures dismissal natively instead. Escape is the platform's, not this
+- `DialogEnhancements` - Sets `closedby="any"` on bare `<dialog>` elements that
+  have no `closedby` of their own, so a backdrop click or Escape closes them. The
+  browser does the dismissing. It skips any dialog owned by an
+  [`<hs-dialog>`](#hs-dialog), which configures dismissal itself. Without this
+  script, write `closedby="any"` in the HTML.
 - `ClipboardHelper` - Legacy. Not enabled by default (it is commented out of
   `init()`), and it injects a copy button into *every* code block. Use
   [`<hs-copy>`](#hs-copy) instead, which copies what you point it at.
@@ -905,7 +911,17 @@ MIT License - see [LICENSE](LICENSE) file for details.
 
 ## Version
 
-**v2026.1.0** - Year-based versioning (YYYY.MAJOR.MINOR)
+The version starts with the year: `2026.<publish time>.0`. The last release
+published in a year is that year's pinned release, and its browser floor is the
+one above. Fixes after the lock are patch releases, such as `2026.<publish time>.1`.
+
+Install a pinned year with a version range:
+
+```bash
+npm install @bstoppel/html.style@2026
+```
+
+[ADR-0004](docs/adr/0004-yearly-standards-snapshot.md) records the decision.
 
 ---
 

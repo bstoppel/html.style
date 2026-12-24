@@ -118,10 +118,10 @@ test.describe('hs-tooltip', () => {
     expect(block.bottom).toBeLessThan(block.anchorTop);
   });
 
-  test('it is a manual popover, so it never dismisses another one', async ({ page }) => {
+  test('it is a hint popover, so it never dismisses a menu', async ({ page }) => {
     // An auto popover closes every other auto popover that is not its ancestor,
-    // which would mean a tooltip appearing closed an open menu.
-    expect((await state(page)).popover).toBe('manual');
+    // which would mean a tooltip appearing closed an open menu. A hint does not.
+    expect((await state(page)).popover).toBe('hint');
 
     await page.locator('#menu-demo hs-menu').locator('[part="trigger"]').click();
     await settle(page);

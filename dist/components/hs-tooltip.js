@@ -20,18 +20,16 @@
  * The element IS the bubble. It becomes a popover on upgrade, so the top layer
  * comes from the platform.
  *
- * ## Why the popover is manual
+ * ## Why the popover is a hint
  *
- * `popover="auto"` would bring light dismiss, but an auto popover also closes
- * every other auto popover that is not its ancestor — so a tooltip appearing
- * would close an open `<hs-menu>`. `popover="hint"` exists for exactly this and
- * is too new for the supported floor; worse, an unsupported value falls back to
- * `manual`, which would mean light dismiss in some supported browsers and not
- * others. `manual` is the one behaviour that is the same everywhere, and a
- * tooltip does not want light dismiss anyway: it hides on mouseleave and blur.
+ * `popover="auto"` would close every other auto popover that is not its
+ * ancestor, so a tooltip appearing would close an open `<hs-menu>`.
+ * `popover="hint"` exists for exactly this: it closes other hints but leaves
+ * auto popovers alone, and the browser still dismisses it on Escape or a click
+ * elsewhere. It is inside the 2026 browser floor.
  *
- * Escape is handled here because the tooltip pattern asks for it, not as a
- * stand-in for the dismissal the platform would do.
+ * The trigger's Escape handler stays. It stops the same keystroke from also
+ * closing a surrounding `<dialog>`, so Escape dismisses one layer at a time.
  */
 
 import { adoptAnchorStyles, tether } from './position.js';
@@ -73,7 +71,7 @@ export class HsTooltip extends HTMLElement {
     // is the consumer's document rather than a shadow root of our own.
     adoptAnchorStyles(this.getRootNode());
 
-    this.popover = 'manual';
+    this.popover = 'hint';
     if (!this.hasAttribute('role')) this.setAttribute('role', 'tooltip');
     if (!this.id) this.id = `hs-tooltip-${++ids}`;
 

@@ -1,6 +1,6 @@
 # html.style
 
-> CSS framework that styles semantic HTML, plus additive hs-* web components. Version 2026.1.0. No polyfills. No build step for plain pages.
+> CSS framework that styles semantic HTML, plus additive hs-* web components. Version 2026. No polyfills. No build step for plain pages.
 
 ## Load first
 - https://github.com/bstoppel/html.style/blob/main/README.md
@@ -12,7 +12,7 @@
 - Layout atoms when needed: .stack .cluster .switcher .center .grid .card-grid
 - hs-* only to add behaviour the platform lacks.
 - Theme with --p-brand-hue and --color-* custom properties.
-- Browsers: Chrome/Edge 131+, Firefox 133+, Safari 18+. No polyfills.
+- Browsers: Chrome/Edge 157+, Firefox 162+, Safari 27.3+. No polyfills.
 
 ## Site
 - index.html
