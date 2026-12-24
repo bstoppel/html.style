@@ -747,8 +747,10 @@ html[data-brand="green"] {
 Only the hue is a token. Lightness and chroma are fixed per ramp step, so a
 brand that is not those values rotated to a new angle — a muted one, or a very
 saturated one — needs the individual `--p-brand-*` steps set rather than just the
-hue. Check the result against WCAG AA before shipping it: `--color-action-primary`
-carries `--color-text-inverse` on top of it.
+hue. Text on an action fill needs no check: it comes from `contrast-color()`,
+which picks black or white, whichever contrasts more with the fill. On any opaque
+fill the better of the two is at least 4.58:1, so labels meet WCAG AA at every
+brand setting. Text on a surface still needs checking.
 
 The hue reaches the greys as well. Every surface, border and text colour comes
 from a neutral ramp carrying a trace of it, which is what stops a surface reading
@@ -806,6 +808,8 @@ Required features:
 - CSS Anchor Positioning, for `<hs-menu>` and `<hs-tooltip>`
 - `<dialog closedby>`, for `<hs-dialog>` light dismiss
 - `popover="hint"`, for `<hs-tooltip>`
+- `contrast-color()`, for text on button and other action fills
+- `field-sizing: content` and typed `attr()`, for textareas that grow with their text
 
 ## JavaScript API
 

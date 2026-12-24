@@ -17,6 +17,7 @@ redirect so old links keep working.
 | compare.html | vs Pico, Open Props, Web Awesome, Tailwind, daisyUI |
 | agents.html | CEM, llms.txt, system prompt |
 | support.html | 2026 browser floor |
+| platform-2026.html | What became Baseline in 2026, what html.style uses, what is queued for 2027 |
 | docs.html / components.html | Redirects for older links |
 | custom-elements.json | CEM for agents and editors |
 | llms.txt | Agent index |

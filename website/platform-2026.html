@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#b45309">
+  <meta name="description" content="What became Baseline in 2026, what html.style does with it, and what is queued for 2027.">
+  <title>The 2026 platform · html.style</title>
+  <link rel="canonical" href="https://html.style/platform-2026.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://html.style/platform-2026.html">
+  <meta property="og:title" content="The 2026 platform · html.style">
+  <meta property="og:description" content="What became Baseline in 2026, what html.style does with it, and what is queued for 2027.">
+  <meta property="og:image" content="https://html.style/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/html.style.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    (() => {
+      const t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.style.colorScheme = t;
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="page-layout">
+    <header class="site-header">
+      <div class="center center--wide">
+        <div class="cluster header-bar">
+          <a href="index.html" class="brand"><svg width="32" height="32" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+  <rect fill="var(--color-action-primary)" width="100" height="100" rx="18"/>
+  <text x="12" y="70" font-size="56" font-weight="700" fill="var(--color-text-inverse)">h</text>
+  <circle cx="48" cy="62" r="6" fill="var(--color-text-inverse)"/>
+  <text x="58" y="70" font-size="56" font-weight="700" fill="var(--color-text-inverse)">s</text>
+</svg> html.style</a>
+          <button type="button" class="nav-toggle" popovertarget="nav-links">Menu</button>
+          <nav class="site-nav" aria-label="Primary">
+            <ul id="nav-links" popover>
+              <li><a href="getting-started.html">Get started</a></li><li><a href="style.html">Style</a></li><li><a href="elements.html">Elements</a></li><li><a href="compare.html">Compare</a></li><li><a href="agents.html">Agents</a></li>
+              <li><a href="https://github.com/bstoppel/html.style" rel="noreferrer">GitHub</a></li>
+            </ul>
+          </nav>
+          <hs-theme-toggle></hs-theme-toggle>
+        </div>
+      </div>
+    </header>
+    <main id="main-content">
+<article class="band"><div class="center center--page prose-block">
+    <p class="kicker">Yearly snapshot</p>
+    <h1>The 2026 platform</h1>
+    <p class="lede">Each December, html.style raises its browser floor to what became Baseline that year, then deletes the code that was waiting for it. These are the 2026 features, what html.style does with each one, and what is queued for 2027.</p>
+    <p>Baseline means all three browser engines ship the feature: Blink, Gecko, and WebKit. The 2026 floor is Chrome 157, Firefox 162, and Safari 27.3. <a href="support.html">See the support floor →</a></p>
+
+    <h2>Now in html.style</h2>
+
+    <h3>CSS anchor positioning</h3>
+    <p>Places <code>&lt;hs-menu&gt;</code> and <code>&lt;hs-tooltip&gt;</code> against their trigger, and flips them at the edge of the viewport. It replaced the script that measured and placed each box. <code>position.js</code> went from 383 lines to 151, and what is left only gives each trigger a unique anchor name.</p>
+
+    <h3><code>&lt;dialog closedby&gt;</code></h3>
+    <p>Light dismiss for a dialog, as an attribute. <code>&lt;hs-dialog&gt;</code> sets it, and its <code>persistent</code> attribute narrows it to Escape. It replaced a click handler that tested whether each click landed on the backdrop.</p>
+
+    <h3><code>popover="hint"</code></h3>
+    <p>A tooltip that the browser closes on Escape or on a click elsewhere, and that does not close an open menu. It replaced a manual popover, which gets no light dismiss from the browser.</p>
+
+    <h3><code>contrast-color()</code></h3>
+    <p>Picks black or white text, whichever contrasts more with the fill. On any opaque fill the better of the two is at least 4.58:1, which passes WCAG AA. No brand setting can make a button label unreadable. It replaced a fixed light label, which failed AA on the blue and green brand presets.</p>
+    <div class="swatches" role="group" aria-label="The brand hue at seven lightness steps">
+      <span class="swatch" style="--swatch-l: 0.3">0.3</span>
+      <span class="swatch" style="--swatch-l: 0.4">0.4</span>
+      <span class="swatch" style="--swatch-l: 0.5">0.5</span>
+      <span class="swatch" style="--swatch-l: 0.6">0.6</span>
+      <span class="swatch" style="--swatch-l: 0.7">0.7</span>
+      <span class="swatch" style="--swatch-l: 0.8">0.8</span>
+      <span class="swatch" style="--swatch-l: 0.9">0.9</span>
+    </div>
+    <p class="muted">The brand hue from dark to light, labelled with its OKLCH lightness. The browser picks each label color.</p>
+    <div class="snippet"><pre><code id="pf-contrast">button {
+  --_fill: var(--color-action-primary);
+  background: var(--_fill);
+  color: contrast-color(var(--_fill));
+}
+
+button:hover {
+  --_fill: var(--color-action-hover);
+}</code></pre><hs-copy for="pf-contrast">Copy</hs-copy></div>
+
+    <h3><code>field-sizing: content</code>, with typed <code>attr()</code></h3>
+    <p>A textarea grows with its text, with no script. <code>field-sizing</code> stops <code>rows</code> from setting the height, so typed <code>attr()</code> reads <code>rows</code> back as the minimum. The box starts at the size the author asked for, grows as you type, and scrolls past half the viewport.</p>
+    <label for="pf-grow">Type a few lines. This box has <code>rows="2"</code>.</label>
+    <textarea id="pf-grow" class="demo-field" rows="2"></textarea>
+    <div class="snippet"><pre><code id="pf-field">textarea {
+  field-sizing: content;
+  min-block-size: calc(
+    attr(rows type(&lt;integer&gt;), 2) * 1lh
+    + 2 * (var(--space-component) + var(--border-width))
+  );
+  max-block-size: 50svb;
+}</code></pre><hs-copy for="pf-field">Copy</hs-copy></div>
+
+    <h3>Cross-document view transitions</h3>
+    <p>A same-origin link fades between pages, from one CSS rule and no script. html.style adopted it in 09/2026, before Firefox shipped it, because a browser without it simply navigates. Firefox 162 made it Baseline. <a href="https://github.com/bstoppel/html.style/blob/main/docs/adr/0008-view-transitions.md">ADR-0008</a> has the decision.</p>
+
+    <h2>Queued for 2027</h2>
+    <p>Each of these became Baseline in 2026 and fits html.style, but is not used yet. Each one is a candidate for the 2027 snapshot.</p>
+    <ul>
+      <li><code>text-box</code>: optical centering of text in buttons and badges.</li>
+      <li>Scroll-driven animations: motion with no script, through the motion tokens. Spike <a href="https://github.com/bstoppel/html.style/issues/89">#89</a>.</li>
+      <li>Invoker commands (<code>command</code>, <code>commandfor</code>): a button opens a dialog or popover with no script. Spike <a href="https://github.com/bstoppel/html.style/issues/87">#87</a>.</li>
+      <li><code>:open</code>: style an open <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code>, or <code>&lt;select&gt;</code> by its state.</li>
+      <li><code>ariaNotify()</code>: announcements for <code>&lt;hs-toast&gt;</code> with no live-region element.</li>
+      <li><code>CloseWatcher</code>: Escape and the Android back gesture for menus.</li>
+      <li>Scoped custom element registries: two html.style versions on one page.</li>
+      <li><code>light-dark()</code> for images: background images that follow the theme.</li>
+      <li><code>sibling-index()</code> and <code>sibling-count()</code>: staggered motion with no inline styles.</li>
+    </ul>
+
+    <h2>Decided against</h2>
+    <ul>
+      <li>Container style queries: <a href="https://github.com/bstoppel/html.style/blob/main/docs/adr/0010-container-style-queries.md">ADR-0010</a> records why.</li>
+      <li><code>@scope</code>: <a href="https://github.com/bstoppel/html.style/issues/76">#76</a> records why, and when to look again.</li>
+    </ul>
+
+    <h2>In one or two engines</h2>
+    <p>Customizable <code>&lt;select&gt;</code>, CSS carousels, <code>@function</code>, interest invokers, and more shipped in one or two engines in 2026. They wait for a later floor. The research notes list all of them, with the method and a script to reproduce the data: <a href="https://github.com/bstoppel/html.style/blob/main/docs/research/browser-landings-2026.md">browser landings in 2026</a>.</p>
+    <p><a href="getting-started.html">Get started →</a> · <a href="support.html">Support floor →</a></p>
+  </div></article>
+    </main>
+    <footer class="site-footer">
+      <div class="center center--wide">
+        <div class="footer-grid">
+          <div>
+            <p><strong>html.style</strong></p>
+            <p class="muted">Semantic HTML is the API. Tokens theme it. Fifteen elements extend it. Version 2026.</p>
+          </div>
+          <nav aria-label="Footer">
+            <ul role="list" class="stack">
+              <li><a href="getting-started.html">Get started</a></li><li><a href="extend.html">Extend</a></li><li><a href="cookbook.html">Cookbook</a></li><li><a href="support.html">Support floor</a></li><li><a href="agents.html">For agents</a></li>
+            </ul>
+          </nav>
+          <div>
+            <p class="muted">MIT License. No tracking. No polyfills.</p>
+            <p><a href="https://github.com/bstoppel/html.style">github.com/bstoppel/html.style</a></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="js/html.style.js"></script>
+  <script type="module" src="js/html.style.components.js"></script>
+  <script type="module" src="js/site.js"></script>
+</body>
+</html>
