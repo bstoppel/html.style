@@ -11,6 +11,9 @@ import AxeBuilder from '@axe-core/playwright';
  * (css/css-transitions/no-transition-from-ua-to-blocking-stylesheet.html).
  * Scanning mid-fade reports a contrast failure for a color that lasts one
  * motion duration. Infinite animations are skipped: they never finish.
+ *
+ * It waits only for animations that exist when it runs, so call it after
+ * page.goto, which has already waited for the load event.
  */
 async function settled(page) {
   await page.evaluate(() =>

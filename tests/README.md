@@ -14,6 +14,9 @@ Install Playwright browsers:
 npx playwright install
 ```
 
+Run this again after each Playwright upgrade. Each version tests against its own
+browser build, and an older download does not satisfy a newer version.
+
 ## Running Tests
 
 **Run all tests:**

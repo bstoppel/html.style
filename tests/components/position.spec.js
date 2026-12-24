@@ -6,7 +6,7 @@ import { test, expect } from '@playwright/test';
  *
  * Two things shape these tests.
  *
- * The browser here HAS anchor positioning (Chromium 145; the property has
+ * The browser here HAS anchor positioning (the Playwright-bundled Chromium; the property has
  * placed boxes correctly since 125), so `auto` takes the declarative path and
  * the script fallback would never run. Every fallback test therefore names
  * `strategy: 'script'`. Without that the path written FOR the floor is the one
