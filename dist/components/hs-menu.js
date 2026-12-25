@@ -149,8 +149,10 @@ export class HsMenu extends LitElement {
         border-radius: var(--hs-menu-radius, var(--p-radius-md, 0.375rem));
         padding: var(--hs-menu-trigger-padding-block, var(--space-component, 0.5rem))
           var(--hs-menu-trigger-padding-inline, var(--space-inline, 1rem));
-        background: var(--hs-menu-trigger-background, var(--color-action-primary, currentColor));
-        color: var(--hs-menu-trigger-color, var(--color-text-inverse, canvas));
+        --_fill: var(--hs-menu-trigger-background, var(--color-action-primary, currentColor));
+        background: var(--_fill);
+        /* Black or white against the fill, as the button atom does. */
+        color: var(--hs-menu-trigger-color, contrast-color(var(--_fill)));
         font: inherit;
         font-variation-settings: 'wght' 500;
         cursor: pointer;
@@ -158,7 +160,7 @@ export class HsMenu extends LitElement {
       }
 
       [part='trigger']:hover:not(:disabled) {
-        background: var(--hs-menu-trigger-background-hover, var(--color-action-hover, currentColor));
+        --_fill: var(--hs-menu-trigger-background-hover, var(--color-action-hover, currentColor));
       }
 
       [part='trigger']:disabled {

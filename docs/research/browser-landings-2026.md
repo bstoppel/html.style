@@ -40,8 +40,8 @@ If the floor passes the feature, the fallback can go.
 
 | Feature | Baseline | Versions | Fit | Status |
 |---|---|---|---|---|
-| `contrast-color()` | 04/10/2026 | C147 F146 S26 | Readable text on any brand color a user sets, which supports ADR-0003 | Not used |
-| `field-sizing: content` | 06/16/2026 | C123 F152 S26.2 | Auto-growing `<textarea>` with no JavaScript | Not used; spike [#88](https://github.com/bstoppel/html.style/issues/88) |
+| `contrast-color()` | 04/10/2026 | C147 F146 S26 | Readable text on any brand color a user sets, which supports ADR-0003 | Used for text on action fills (buttons, skip link, `hs-menu`, `hs-copy`, `hs-tooltip`) |
+| `field-sizing: content` | 06/16/2026 | C123 F152 S26.2 | Auto-growing `<textarea>` with no JavaScript | Used for textareas; closes spike [#88](https://github.com/bstoppel/html.style/issues/88) |
 | `text-box` | 08/18/2026 | C133 F154 S18.2 | Optical centering of text in buttons and badges | Not used |
 | Scroll-driven animations | 10/27/2026 | C115 F159 S26 | Motion with no JavaScript, through the motion tokens | Not used; spike [#89](https://github.com/bstoppel/html.style/issues/89) |
 | Cross-document view transitions | 12/08/2026 | C126 F162 S18.2 | Page transitions for static multi-page sites | Used since ADR-0008 |
@@ -51,7 +51,7 @@ If the floor passes the feature, the fallback can go.
 | `@scope` | 03/24/2026 | C143 F146 S26.4 | Scoped light-DOM component styles | Declined in [#76](https://github.com/bstoppel/html.style/issues/76), with revisit criteria |
 | `ariaNotify()` | 09/14/2026 | C141 F150 S27 | Announcements for `hs-toast` with no live-region element | Not used |
 | `CloseWatcher` | 12/14/2026 | C126 F149 S27.3 | Escape and the Android back gesture for menus and popovers | Not used |
-| Typed `attr()` | 12/14/2026 | C133 F155 S27.3 | Attribute values as CSS values, for the CSS-only elements | Only `content: attr()`, which is old |
+| Typed `attr()` | 12/14/2026 | C133 F155 S27.3 | Attribute values as CSS values, for the CSS-only elements | Used for the textarea `rows`/`cols` minimums under `field-sizing` |
 | Scoped custom element registries | 10/27/2026 | C146 F159 S26 | Two html.style versions on one page | Not used |
 | `light-dark()` for images | 09/14/2026 | C150 F150 S27 | Theme-aware background images | Not used |
 | `sibling-index()`, `sibling-count()` | 08/18/2026 | C138 F154 S26.2 | Staggered motion with no inline styles | Not used |

@@ -218,6 +218,71 @@ test.describe('surface tint', () => {
   });
 });
 
+test.describe('text on a fill', () => {
+  test('a button label meets AA on every brand, and on any fill a consumer sets', async ({ page }) => {
+    // The label comes from contrast-color(), so it follows the fill rather than
+    // assuming the default brand's lightness. A fixed light label failed AA on
+    // the blue (3.93:1) and green (4.24:1) presets, and on any pale override.
+    const cases = [
+      ...['', 'blue', 'green', 'red', 'orange'].map((brand) => ({ brand })),
+      { fill: 'oklch(0.85 0.15 95)' }, // pale yellow
+      { fill: 'oklch(0.62 0 0)' }, // mid grey, near the black/white crossover
+      { fill: 'oklch(0.3 0.1 260)' }, // deep navy
+    ];
+
+    for (const colorScheme of ['light', 'dark']) {
+      await page.emulateMedia({ colorScheme });
+      await page.goto('/examples.html');
+
+      const results = await page.evaluate((cases) => {
+        // The brand hue and the button background both transition. Measure
+        // where they come to rest, not a frame of the fade.
+        const still = document.createElement('style');
+        still.textContent = '*, :root { transition: none !important; }';
+        document.head.append(still);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 1;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const luminance = (css) => {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = css;
+          ctx.fillRect(0, 0, 1, 1);
+          const [r, g, b] = [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => {
+            const channel = v / 255;
+            return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+
+        const root = document.documentElement;
+        const button = document.createElement('button');
+        button.textContent = 'Probe';
+        document.body.append(button);
+
+        return cases.map(({ brand, fill }) => {
+          if (brand) root.dataset.brand = brand;
+          else delete root.dataset.brand;
+          if (fill) root.style.setProperty('--color-action-primary', fill);
+          else root.style.removeProperty('--color-action-primary');
+
+          const style = getComputedStyle(button);
+          const text = luminance(style.color);
+          const surface = luminance(style.backgroundColor);
+          const [high, low] = text > surface ? [text, surface] : [surface, text];
+          return { label: brand || fill || 'default', color: style.color, ratio: (high + 0.05) / (low + 0.05) };
+        });
+      }, cases);
+
+      for (const { label, color, ratio } of results) {
+        expect(ratio, `${colorScheme} ${label}`).toBeGreaterThanOrEqual(4.5);
+        // contrast-color() resolves to black or white and nothing between.
+        expect(['rgb(0, 0, 0)', 'rgb(255, 255, 255)'], `${colorScheme} ${label}`).toContain(color);
+      }
+    }
+  });
+});
+
 test.describe(':user-valid / :user-invalid (#74)', () => {
   // #text-input and #email-input are bare atoms - no <hs-field>, no JS of
   // any kind - which is the point: this used to need a hand-rolled
@@ -273,5 +338,90 @@ test.describe(':user-valid / :user-invalid (#74)', () => {
     expect(flagged).toBe(true);
     expect(fixed.invalid).toBe(false);
     expect(fixed.valid).toBe(true);
+  });
+});
+
+test.describe('textarea field-sizing', () => {
+  // field-sizing: content grows the box with its text and no script. It also
+  // stops `rows` from sizing the box, which typed attr() puts back as the
+  // minimum. #textarea in examples.html has rows="4".
+  const height = (page) =>
+    page.locator('#textarea').evaluate((el) => Math.round(el.getBoundingClientRect().height));
+
+  test('starts at the height rows asks for, and grows as text is typed', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/examples.html');
+
+    const lineHeight = await page
+      .locator('#textarea')
+      .evaluate((el) => Number.parseFloat(getComputedStyle(el).lineHeight));
+    const empty = await height(page);
+
+    await page.locator('#textarea').fill(Array.from({ length: 8 }, (_, i) => `line ${i + 1}`).join('\n'));
+    const eight = await height(page);
+
+    // Four rows of text plus padding and border; an unsized field-sizing box
+    // would be one line tall.
+    expect(empty).toBeGreaterThan(4 * lineHeight);
+    expect(empty).toBeLessThan(5 * lineHeight);
+    // Four more lines than rows asked for, four more line heights.
+    expect(eight - empty).toBeCloseTo(4 * lineHeight, -1);
+  });
+
+  test('stops growing at half the viewport, then scrolls', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/examples.html');
+
+    await page.locator('#textarea').fill(Array.from({ length: 60 }, (_, i) => `line ${i + 1}`).join('\n'));
+    const scrolls = await page
+      .locator('#textarea')
+      .evaluate((el) => el.scrollHeight > el.clientHeight);
+
+    expect(await height(page)).toBe(400);
+    expect(scrolls).toBe(true);
+  });
+
+  test('a wide cols floor still fits a narrow container', async ({ page }) => {
+    // min-inline-size beats max-inline-size, so the cols floor has to be
+    // clamped to the container or the field overflows it (WCAG 1.4.10).
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto('/examples.html');
+
+    const sizes = await page.evaluate(() => {
+      const box = document.createElement('div');
+      box.style.cssText = 'display: block; inline-size: 300px';
+      const field = document.createElement('textarea');
+      field.setAttribute('cols', '60');
+      field.style.inlineSize = '100%';
+      box.append(field);
+      document.body.append(box);
+      return {
+        field: field.getBoundingClientRect().width,
+        box: box.getBoundingClientRect().width,
+      };
+    });
+
+    expect(sizes.field).toBeLessThanOrEqual(sizes.box);
+  });
+
+  test('cols still sets the width when there is room', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/examples.html');
+
+    const widths = await page.evaluate(() => {
+      // A plain block box: the page body may stretch its children.
+      const make = (cols) => {
+        const box = document.createElement('div');
+        box.style.cssText = 'display: block; inline-size: 1000px';
+        const field = document.createElement('textarea');
+        field.setAttribute('cols', String(cols));
+        box.append(field);
+        document.body.append(box);
+        return field.getBoundingClientRect().width;
+      };
+      return { narrow: make(20), wide: make(60) };
+    });
+
+    expect(widths.wide).toBeGreaterThan(widths.narrow);
   });
 });

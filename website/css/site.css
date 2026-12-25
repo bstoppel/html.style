@@ -159,6 +159,31 @@
     border-spacing: 0;
   }
 
+  /* platform-2026.html: the contrast-color() demo. Each swatch is the brand
+     hue at one lightness, and the browser picks the label against it. */
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr));
+    gap: var(--p-space-xs);
+  }
+
+  .swatch {
+    --_fill: oklch(var(--swatch-l) 0.14 var(--p-brand-hue));
+    display: grid;
+    place-items: center;
+    min-block-size: 3.5rem;
+    border-radius: var(--p-radius-md);
+    background: var(--_fill);
+    color: contrast-color(var(--_fill));
+    font-variation-settings: "wght" 600;
+  }
+
+  /* A textarea in block flow widens as you type unless something sets its
+     inline size. The demo sets one, as html.style.css advises. */
+  .demo-field {
+    inline-size: min(100%, 36rem);
+  }
+
   .hue-range {
     flex-grow: 1;
     min-inline-size: 12rem;
@@ -226,8 +251,9 @@
     align-items: center;
     justify-content: center;
     gap: var(--p-space-xs);
-    background: var(--color-action-primary);
-    color: var(--color-text-inverse);
+    --_action-fill: var(--color-action-primary);
+    background: var(--_action-fill);
+    color: contrast-color(var(--_action-fill));
     border: none;
     border-radius: var(--p-radius-md);
     padding: var(--space-component) var(--space-inline);
@@ -238,8 +264,7 @@
   }
 
   a.action:hover {
-    background: var(--color-action-hover);
-    color: var(--color-text-inverse);
+    --_action-fill: var(--color-action-hover);
   }
 
   a.action--outline,

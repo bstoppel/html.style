@@ -26,3 +26,4 @@
 - agents.html
 - support.html
 - mission.html
+- platform-2026.html

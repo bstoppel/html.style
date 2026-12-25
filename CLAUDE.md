@@ -66,7 +66,7 @@ npm run types:check    # Compile the generated .d.ts against a consumer fixture
 
 ### Browser Support (2026 Baseline)
 - Chrome/Edge 157+, Firefox 162+, Safari 27.3+
-- Baseline features: Container Queries, OKLCH, light-dark(), Cascade Layers, Relative Color Syntax, Anchor Positioning, `<dialog closedby>`, `popover="hint"`
+- Baseline features: Container Queries, OKLCH, light-dark(), Cascade Layers, Relative Color Syntax, Anchor Positioning, `<dialog closedby>`, `popover="hint"`, `contrast-color()`, `field-sizing`, typed `attr()`
 - Floor is set by what became Baseline in December 2026: anchor positioning (Chrome 157 / Firefox 162) and `closedby` with `popover="hint"` (Safari 27.3). Raising it deleted the script fallbacks for all three. Each year's lock raises the floor again, per [ADR-0004](docs/adr/0004-yearly-standards-snapshot.md); [docs/research/browser-landings-2026.md](docs/research/browser-landings-2026.md) has the 2026 data
 - Do not state the floor as a version count ("current - 4"): Chrome and Firefox ship majors ~4-weekly, Safari annually, and Safari's numbering jumped 18 to 26 in 2025
 - Component APIs (Declarative Shadow DOM, `ElementInternals`, form-associated custom elements) all reached support well below this floor - the component layer needs no floor change

@@ -529,8 +529,14 @@
     align-items: center;
     justify-content: center;
     gap: var(--p-space-xs);
-    background: var(--color-action-primary);
-    color: var(--color-text-inverse);
+    /* Each state sets the fill, not the background, so the label can be
+       chosen against the fill it actually sits on. */
+    --_button-fill: var(--color-action-primary);
+    background: var(--_button-fill);
+    /* contrast-color() picks black or white, whichever contrasts more with
+       the fill. On an opaque fill the better of the two is never below
+       4.58:1, so no brand setting can make the label fail WCAG AA. */
+    color: contrast-color(var(--_button-fill));
     border: none;
     border-radius: var(--p-radius-md);
     padding: var(--space-component) var(--space-inline);
@@ -541,13 +547,15 @@
   }
 
   button:hover {
-    background: var(--color-action-hover);
+    --_button-fill: var(--color-action-hover);
   }
 
   button:active {
-    background: var(--color-action-active);
+    --_button-fill: var(--color-action-active);
   }
 
+  /* The disabled fill is translucent, so the label keeps the colour chosen
+     for the opaque fill beneath. WCAG exempts disabled controls. */
   button:disabled {
     background: var(--color-action-disabled);
     cursor: not-allowed;
@@ -564,10 +572,36 @@
   select {
     background: var(--color-surface-base);
     color: var(--color-text-primary);
-    border: 1px solid var(--color-border-default);
+    border: var(--border-width) solid var(--color-border-default);
     border-radius: var(--p-radius-md);
     padding: var(--space-component);
     transition: border-color var(--motion-duration) var(--motion-ease);
+  }
+
+  /* field-sizing: content grows a textarea with its text, with no script.
+     It also stops `rows` and `cols` from sizing the box, so typed attr()
+     reads them back as minimums: the box starts at the size the author
+     asked for and grows from there. The block cap keeps a long paste from
+     pushing the rest of the form off screen; past it, the textarea scrolls.
+
+     In a block flow a textarea also widens as you type, up to its
+     container. Give it an inline-size to stop that. A form layout that
+     stretches its fields already does.
+
+     The `cols` floor is clamped to the container: a min-inline-size wins
+     over max-inline-size, so an unclamped floor would push a wide `cols`
+     past a narrow viewport and scroll the page sideways (WCAG 1.4.10). */
+  textarea {
+    field-sizing: content;
+    min-block-size: calc(
+      attr(rows type(<integer>), 2) * 1lh + 2 * (var(--space-component) + var(--border-width))
+    );
+    min-inline-size: min(
+      100%,
+      calc(attr(cols type(<integer>), 20) * 1ch + 2 * (var(--space-component) + var(--border-width)))
+    );
+    max-inline-size: 100%;
+    max-block-size: 50svb;
   }
 
   input:focus,
@@ -780,7 +814,7 @@
     inset-block-start: var(--p-space-sm);
     inset-inline-start: var(--p-space-sm);
     background: var(--color-action-primary);
-    color: var(--color-text-inverse);
+    color: contrast-color(var(--color-action-primary));
     padding: var(--space-component) var(--space-inline);
     border-radius: var(--p-radius-md);
     text-decoration: none;
@@ -964,11 +998,11 @@
 
   /* Button Variants */
   .button--secondary {
-    background: var(--color-action-secondary);
+    --_button-fill: var(--color-action-secondary);
   }
 
   .button--secondary:hover {
-    background: oklch(from var(--color-action-secondary) calc(l + 0.1) c h);
+    --_button-fill: oklch(from var(--color-action-secondary) calc(l + 0.1) c h);
   }
 
   .button--outline {
@@ -1065,8 +1099,10 @@
       var(--hs-tooltip-padding-inline, var(--space-component));
     border: none;
     border-radius: var(--hs-tooltip-radius, var(--p-radius-sm));
-    background: var(--hs-tooltip-background, var(--color-text-primary));
-    color: var(--hs-tooltip-color, var(--color-text-inverse));
+    --_tooltip-fill: var(--hs-tooltip-background, var(--color-text-primary));
+    background: var(--_tooltip-fill);
+    /* Derived from the fill, so setting only the background stays readable. */
+    color: var(--hs-tooltip-color, contrast-color(var(--_tooltip-fill)));
     font-size: var(--hs-tooltip-font-size, var(--text-small));
     opacity: 0;
 
@@ -1324,7 +1360,7 @@
     padding: var(--space-component) var(--space-inline);
     border-radius: var(--p-radius-md);
     background: var(--color-action-primary);
-    color: var(--color-text-inverse);
+    color: contrast-color(var(--color-action-primary));
     font-variation-settings: "wght" 500;
   }
 
@@ -1426,8 +1462,8 @@
 
   /* hs-copy renders a real <button>; only the copied state needs styling. */
   hs-copy[data-copied] > button {
-    background: var(--hs-copy-copied-background, var(--color-feedback-success));
-    color: var(--hs-copy-copied-color, var(--color-text-inverse));
+    --_button-fill: var(--hs-copy-copied-background, var(--color-feedback-success));
+    color: var(--hs-copy-copied-color, contrast-color(var(--_button-fill)));
   }
 
   /* Form Group */
