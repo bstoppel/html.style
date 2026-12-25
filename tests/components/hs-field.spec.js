@@ -272,6 +272,9 @@ test.describe('hs-copy', () => {
     await page.goto('/examples.html');
     const before = await page.locator('#copy-demo button').textContent();
     await page.locator('#copy-demo button').click();
+    // The clipboard write is asynchronous, and the status follows it. Wait
+    // for the status before reading the rest, or a busy machine reads too early.
+    await expect(page.locator('#copy-demo [role="status"]')).toHaveText('Copied');
 
     const after = await page.locator('#copy-demo').evaluate((el) => ({
       buttonText: el.querySelector('button').textContent,
