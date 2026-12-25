@@ -3,7 +3,7 @@
 A CSS framework that styles the HTML you already know. Built on OKLCH, container
 queries and cascade layers for 2026 and beyond.
 
-Why it exists, who it is for, and how it keeps pace with the platform:
+Why it exists, who it is for, and how it adopts new standards:
 [Mission and vision](docs/mission.md).
 
 ## The Idea

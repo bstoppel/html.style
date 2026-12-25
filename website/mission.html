@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#b45309">
-  <meta name="description" content="Why html.style exists, who it is for, and how a yearly pinned release keeps it in step with the web platform.">
+  <meta name="description" content="Serve the modern web with clean, intentional markup. Why html.style exists, who it is for, and how its yearly pinned release works.">
   <title>Mission · html.style</title>
   <link rel="canonical" href="https://html.style/mission.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://html.style/mission.html">
   <meta property="og:title" content="Mission · html.style">
-  <meta property="og:description" content="Why html.style exists, who it is for, and how a yearly pinned release keeps it in step with the web platform.">
+  <meta property="og:description" content="Serve the modern web with clean, intentional markup. Why html.style exists, who it is for, and how its yearly pinned release works.">
   <meta property="og:image" content="https://html.style/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="site.webmanifest">
@@ -52,45 +52,26 @@
 <article class="band"><div class="center center--page prose-block">
     <p class="kicker">Mission and vision</p>
     <h1>Why html.style exists</h1>
-    <p class="lede">html.style styles the HTML you already know. Write a page from the HTML specification alone, and it comes out themed, accessible, and ready for dark mode.</p>
 
-    <h2>Who it is for</h2>
-    <p>html.style is for AI agents that write HTML, and for the developers who direct and review that work. A model already knows the HTML specification. html.style makes that knowledge enough to produce a correct page. A developer who reads the result sees plain HTML that they already understand.</p>
-
-    <h2>What it is</h2>
+    <h2>Mission</h2>
+    <p class="lede">Serve the modern web with clean, intentional markup.</p>
+    <p>Semantic HTML, well-structured CSS, and minimal JavaScript are the three pillars of html.style. The browser already provides dialogs, disclosure widgets, form validation, and keyboard focus. html.style builds on those native features and never replaces them. When you start with clean markup, the page is themed, accessible, and ready for dark mode by default. It also works with JavaScript turned off.</p>
+    <p>html.style delivers the three pillars as four disciplines in one project:</p>
     <ul>
-      <li><strong>A CSS framework.</strong> It styles semantic HTML elements, gives layout primitives, and ships <code>hs-*</code> elements for what the platform lacks.</li>
-      <li><strong>An HTML template starter.</strong> Copy <code>dist/</code>, edit <code>index.html</code>, and publish.</li>
-      <li><strong>A design system.</strong> Every value comes from design tokens. You can override any of them with no build step.</li>
-      <li><strong>A CSS methodology.</strong> Cascade layers, atomic tiers, and container queries apply the same way in every file.</li>
+      <li><strong>A CSS framework</strong> that styles semantic HTML elements directly, provides layout primitives, and ships <code>&lt;hs-*&gt;</code> web components.</li>
+      <li><strong>An HTML starter</strong> that needs no build step: copy <code>dist/</code>, edit <code>index.html</code>, and publish.</li>
+      <li><strong>A design system</strong> with three tiers of design tokens, so every visual choice is deliberate.</li>
+      <li><strong>A CSS methodology</strong> that uses cascade layers, atomic tiers, and container queries the same way in every file.</li>
     </ul>
+    <p>html.style is for developers who care about craft, and for the AI agents that write HTML with them. Every AI model already knows the HTML specification. Clean markup is therefore a format that developers and agents both read and write. The result is a correct page that lasts.</p>
 
-    <h2>Where it is going</h2>
-    <p>The web platform improves every year, and html.style moves with it.</p>
-    <p>During the year, html.style adopts new standards as browsers ship them. On 31 December, the newest release of the year becomes the pinned release for that year. A pinned release is a complete standard that does not change under you, apart from bug fixes. The <a href="support.html">support floor</a> lists the browsers that each pinned release needs.</p>
+    <h2>Vision</h2>
+    <p class="lede">Adopt new standards as the platform ships them, and pin a release every year.</p>
+    <p>The web platform gains new features every year, and html.style moves with it. It adopts each standard as soon as every browser engine ships it. It works with the browser and never against it.</p>
+    <p>On December 31, the work of that year becomes its pinned release, and the next year starts from it. <a href="https://github.com/bstoppel/html.style/blob/main/docs/adr/0004-yearly-standards-snapshot.md">ADR-0004</a> defines the process.</p>
+    <p>This cycle serves both kinds of user. A developer gets a complete standard that changes only by bug fixes. An AI agent gets a framework that uses what browsers can do today.</p>
 
-    <h2>Principles</h2>
-    <ol>
-      <li><strong>Plain HTML comes out styled.</strong> The stylesheet styles elements, not classes.</li>
-      <li><strong>Machines read it first.</strong> Names are predictable, and a generated manifest describes every element.</li>
-      <li><strong>Build on the platform.</strong> An element wraps the native element where one exists. If its script does not run, the page gets plainer but does not break.</li>
-      <li><strong>No build step.</strong> One stylesheet link and one script tag are enough.</li>
-      <li><strong>Every value can be overridden.</strong> Each setting is a CSS custom property with a token as its default.</li>
-      <li><strong>Modern standards only.</strong> There are no polyfills. The browser floor moves forward once a year, on purpose.</li>
-      <li><strong>Only the essentials.</strong> When in doubt, html.style leaves it out.</li>
-    </ol>
-
-    <h2>What html.style will not do</h2>
-    <ul>
-      <li>Ask you to learn utility classes. The element carries the meaning.</li>
-      <li>Replace a native element that already works.</li>
-      <li>Ship polyfills.</li>
-      <li>Add runtime dependencies other than Lit.</li>
-      <li>Use the viewport width to lay out a component. Components respond to their container.</li>
-      <li>Use color formats other than OKLCH.</li>
-    </ul>
-
-    <p>Each of these decisions has a written record. Read the <a href="https://github.com/bstoppel/html.style/blob/main/docs/mission.md">full mission</a> and the <a href="https://github.com/bstoppel/html.style/tree/main/docs/adr">decision records</a> on GitHub.</p>
+    <p>The <a href="https://github.com/bstoppel/html.style/blob/main/docs/mission.md">full mission</a> adds the principles, what html.style will not do, and how a change that conflicts with them is decided. Every decision has a <a href="https://github.com/bstoppel/html.style/tree/main/docs/adr">written record</a>.</p>
     <p><a href="getting-started.html">Get started →</a> · <a href="support.html">See the support floor →</a></p>
   </div></article>
     </main>
@@ -99,7 +80,7 @@
         <div class="footer-grid">
           <div>
             <p><strong>html.style</strong></p>
-            <p class="muted">Semantic HTML is the API. Tokens theme it. Fifteen elements extend it. Version 2026.1.</p>
+            <p class="muted">Semantic HTML is the API. Tokens theme it. Fifteen elements extend it. Version 2026.</p>
           </div>
           <nav aria-label="Footer">
             <ul role="list" class="stack">

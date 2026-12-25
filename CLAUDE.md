@@ -23,7 +23,7 @@ it:
 - Platform Native Engineering - semantic HTML maps to browser APIs
 - Delete-key friendly - only include essentials
 
-**Primary Users:** AI agents, and the developers who direct and review their work - every decision prioritizes machine-readability and predictability.
+**Primary Users:** developers who care about craft, and the AI agents that write HTML with them - every decision prioritizes machine-readability and predictability.
 
 ## Project Structure
 
