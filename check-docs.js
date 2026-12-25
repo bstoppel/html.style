@@ -20,6 +20,7 @@ const DOCS = [
   'CLAUDE.md',
   'CONTRIBUTING.md',
   'tests/README.md',
+  'docs/mission.md',
   'docs/frameworks.md',
   'docs/design-system.md',
   'docs/positioning.md',
