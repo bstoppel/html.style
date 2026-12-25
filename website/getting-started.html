@@ -60,13 +60,13 @@
     <div class="snippet"><pre><code id="gs-js">&lt;link rel=&quot;stylesheet&quot; href=&quot;css/html.style.css&quot;&gt;
 &lt;script type=&quot;module&quot; src=&quot;js/html.style.js&quot;&gt;&lt;/script&gt;
 &lt;script type=&quot;module&quot; src=&quot;js/html.style.components.js&quot;&gt;&lt;/script&gt;</code></pre><hs-copy for="gs-js">Copy</hs-copy></div>
-    <p><code>html.style.js</code> is optional enhancements. <code>html.style.components.js</code> registers every <code>hs-*</code> element. Or import one file from <code>html.style/components/hs-dialog.js</code>. On a <code>file://</code> page, load <code>html.style.components.classic.js</code> as a classic script instead of the module bundle.</p>
+    <p><code>html.style.js</code> is optional enhancements. <code>html.style.components.js</code> registers every <code>hs-*</code> element. Or import one file from <code>@bstoppel/html.style/components/hs-dialog.js</code>. On a <code>file://</code> page, load <code>html.style.components.classic.js</code> as a classic script instead of the module bundle.</p>
     <p class="alert alert--warning" role="status"><strong>No build is not no server.</strong> ES modules are blocked from <code>file://</code> by CORS. Serve the folder over HTTP, or use <code>html.style.components.classic.js</code> with a classic script tag.</p>
     <h2>npm, if you already have a bundler</h2>
-    <div class="snippet"><pre><code id="gs-npm">npm install html.style
+    <div class="snippet"><pre><code id="gs-npm">npm install @bstoppel/html.style
 
-import &quot;html.style/dist/css/html.style.css&quot;;
-import &quot;html.style/bundle&quot;;</code></pre><hs-copy for="gs-npm">Copy</hs-copy></div>
+import &quot;@bstoppel/html.style/dist/css/html.style.css&quot;;
+import &quot;@bstoppel/html.style/bundle&quot;;</code></pre><hs-copy for="gs-npm">Copy</hs-copy></div>
     <p>React, Vue, Angular, Svelte, and Solid notes live in the repository <code>docs/frameworks.md</code>.</p>
     <h2>Minimal page</h2>
     <div class="snippet"><pre><code id="gs-min">&lt;!DOCTYPE html&gt;
@@ -99,7 +99,7 @@ import &quot;html.style/bundle&quot;;</code></pre><hs-copy for="gs-npm">Copy</hs
           </div>
           <nav aria-label="Footer">
             <ul role="list" class="stack">
-              <li><a href="getting-started.html">Get started</a></li><li><a href="extend.html">Extend</a></li><li><a href="cookbook.html">Cookbook</a></li><li><a href="support.html">Support floor</a></li><li><a href="agents.html">For agents</a></li>
+              <li><a href="getting-started.html">Get started</a></li><li><a href="extend.html">Extend</a></li><li><a href="cookbook.html">Cookbook</a></li><li><a href="support.html">Support floor</a></li><li><a href="agents.html">For agents</a></li><li><a href="mission.html">Mission</a></li>
             </ul>
           </nav>
           <div>

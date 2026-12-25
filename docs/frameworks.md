@@ -70,7 +70,7 @@ React 19 is required. Earlier versions pass everything to custom elements as
 attributes, which breaks non-string values.
 
 ```jsx
-import 'html.style/components';
+import '@bstoppel/html.style/components';
 
 function Preferences() {
   return (
@@ -130,7 +130,7 @@ export default {
 
 ```vue
 <script setup>
-import 'html.style/components';
+import '@bstoppel/html.style/components';
 </script>
 
 <template>
@@ -152,7 +152,7 @@ Add `CUSTOM_ELEMENTS_SCHEMA`, or Angular treats unknown tags as an error:
 
 ```typescript
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import 'html.style/components';
+import '@bstoppel/html.style/components';
 
 @Component({
   standalone: true,
@@ -181,7 +181,7 @@ Both handle custom elements without configuration.
 
 ```svelte
 <script>
-  import 'html.style/components';
+  import '@bstoppel/html.style/components';
   let el;
   $effect(() => {
     el.addEventListener('hs-dismiss', onDismiss);
