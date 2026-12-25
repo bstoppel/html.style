@@ -95,3 +95,26 @@ no new required feature joins the list.
 Firefox 147 and Safari 26 both sit at or below the floor. At that point the
 script fallback and its `@supports` guard both delete, and the components keep
 working unchanged.
+
+## Outcome, 12/24/2026: the floor passed anchor positioning
+
+The revisit condition is met. The 2026 floor is Chrome 157, Firefox 162, and
+Safari 27.3, under [ADR-0004](adr/0004-yearly-standards-snapshot.md). All three
+engines sit above Chrome 151, Firefox 151, and Safari 27, where
+browser-compat-data records `position-anchor` as fully supported.
+
+The script fallback and the `@supports` guard are deleted.
+`src/components/position.js` keeps the one thing the platform leaves to script:
+a generated anchor name for each trigger and box pair. The components did not
+change.
+
+One change came with the deletion. The placement keywords are now the `self-`
+forms, such as `self-block-end span-self-inline-end`. A plain keyword follows
+the direction of the containing block, which for a popover is the viewport. A
+menu inside a right-to-left section of a left-to-right page therefore lined up
+the wrong edges. Browsers with anchor positioning had this bug since the
+declarative path shipped. The right-to-left test ran only on the script path,
+which computed the edges correctly, so the test did not find it. The `self-`
+keywords have been Baseline since 02/2026.
+
+The text above is the record of the 09/2026 decision. It is kept unchanged.

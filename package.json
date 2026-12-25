@@ -77,12 +77,12 @@
     "node": ">=18.0.0"
   },
   "browserslist": [
-    "chrome >= 131",
-    "edge >= 131",
-    "firefox >= 133",
-    "safari >= 18",
-    "ios_saf >= 18",
-    "and_chr >= 131"
+    "chrome >= 157",
+    "edge >= 157",
+    "firefox >= 162",
+    "safari >= 27.3",
+    "ios_saf >= 27.3",
+    "and_chr >= 157"
   ],
   "devDependencies": {
     "@axe-core/playwright": "^4.9.0",

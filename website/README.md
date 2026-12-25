@@ -16,7 +16,7 @@ redirect so old links keep working.
 | cookbook.html | Article / settings / pricing |
 | compare.html | vs Pico, Open Props, Web Awesome, Tailwind, daisyUI |
 | agents.html | CEM, llms.txt, system prompt |
-| support.html | 2026.1 browser floor |
+| support.html | 2026 browser floor |
 | docs.html / components.html | Redirects for older links |
 | custom-elements.json | CEM for agents and editors |
 | llms.txt | Agent index |

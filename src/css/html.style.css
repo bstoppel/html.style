@@ -793,8 +793,8 @@
   }
 
   /* Cross-document View Transitions. See ADR-0008.
-     Same-origin page-to-page navigations get a transition by default. An
-     unsupported engine (Firefox, at time of writing) just ignores the
+     Same-origin page-to-page navigations get a transition by default. Every
+     engine at the 2026 floor supports it, and an older one ignores the
      at-rule and navigates normally - no feature query, no fallback code.
      Duration and easing are pulled from the existing motion tokens rather
      than left at the browser default, so this follows the one

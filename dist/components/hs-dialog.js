@@ -11,9 +11,8 @@
  *   - `<dialog open>` shows NON-modally. Getting a modal requires calling
  *     showModal() from JavaScript, so there is no declarative way to open one.
  *     The `open` attribute here means modal.
- *   - Backdrop dismissal. Where the browser supports `closedBy` this sets it and
- *     the PLATFORM does the dismissing; the JavaScript fallback below only runs
- *     on browsers at this project's floor, which predate it.
+ *   - Backdrop dismissal, as an attribute. This sets the native `closedBy`, so
+ *     the PLATFORM does the dismissing; `persistent` narrows it to Escape.
  *
  * Children are moved into the <dialog> once, on connect, so consumers write
  * their content directly and `<form method="dialog">` still finds its ancestor:
@@ -47,9 +46,6 @@
 export class HsDialog extends HTMLElement {
   static observedAttributes = ['open', 'persistent'];
 
-  /** Whether the browser can do backdrop dismissal itself. */
-  static #supportsClosedBy = 'closedBy' in HTMLDialogElement.prototype;
-
   #dialog = null;
 
   connectedCallback() {
@@ -61,10 +57,6 @@ export class HsDialog extends HTMLElement {
       this.append(this.#dialog);
 
       this.#dialog.addEventListener('close', this.#onNativeClose);
-      // Only hand-roll dismissal where the platform cannot do it.
-      if (!HsDialog.#supportsClosedBy) {
-        this.#dialog.addEventListener('click', this.#onBackdropClick);
-      }
     }
     this.#syncClosedBy();
     if (this.hasAttribute('open')) this.show();
@@ -87,7 +79,7 @@ export class HsDialog extends HTMLElement {
    * never taken away — a modal the keyboard cannot close is a trap.
    */
   #syncClosedBy() {
-    if (!HsDialog.#supportsClosedBy || !this.#dialog) return;
+    if (!this.#dialog) return;
     this.#dialog.closedBy = this.hasAttribute('persistent') ? 'closerequest' : 'any';
   }
 
@@ -134,21 +126,6 @@ export class HsDialog extends HTMLElement {
         detail: { returnValue: this.#dialog.returnValue },
       })
     );
-  };
-
-  #onBackdropClick = (event) => {
-    if (this.hasAttribute('persistent')) return;
-    // A click on the backdrop targets the dialog itself; a click on anything
-    // inside targets a descendant. The rect check guards against clicks that
-    // began inside and released on the backdrop.
-    if (event.target !== this.#dialog) return;
-    const box = this.#dialog.getBoundingClientRect();
-    const inside =
-      event.clientX >= box.left &&
-      event.clientX <= box.right &&
-      event.clientY >= box.top &&
-      event.clientY <= box.bottom;
-    if (!inside) this.close('backdrop');
   };
 }
 
