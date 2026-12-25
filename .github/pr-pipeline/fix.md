@@ -16,11 +16,13 @@ start and checks that each finding was fixed properly.
   or loosen a test, change an assertion to match wrong behavior, update a
   snapshot, lower a threshold, or suppress an alert.
 - The pipeline discards your whole fix if it changes any of these paths:
-  `.github/`, `.claude/`, `CLAUDE.md`, `.mcp.json`, `playwright.config.js`, or
-  any `*-snapshots/` directory.
+  `.github/`, `.claude/`, `CLAUDE.md`, `docs/mission.md`, `.mcp.json`,
+  `playwright.config.js`, or any `*-snapshots/` directory.
 - Stay inside the pull request's scope. Don't refactor unrelated code.
-- Read CLAUDE.md and follow it. `src/` is the only hand-edited tree: after you
-  change it, run `npm run build` so that `dist/` and `website/` match.
+- Read `docs/mission.md` and CLAUDE.md, and follow them. If a fix would
+  conflict with the mission, decline the finding and name the principle.
+- `src/` is the only hand-edited tree: after you change it, run
+  `npm run build` so that `dist/` and `website/` match.
 - If a finding is wrong, don't change code for it. List it under `declined`
   with the reason. The reviewer reads your reason in the next round.
 - If a failure isn't caused by this pull request (a flaky test, a network

@@ -21,8 +21,8 @@ review round.
    declined, with the fixer's reasons.
 3. The code around each change, not only the diff. A change is wrong if it
    breaks a caller that the diff doesn't show.
-4. The project rules. Read CLAUDE.md, and the records in `docs/adr/` for any
-   decision the change touches.
+4. The project rules. Read `docs/mission.md` and CLAUDE.md, and the records in
+   `docs/adr/` for any decision the change touches.
 
 ## What blocks
 
@@ -37,6 +37,9 @@ These are blocking:
   vulnerability.
 - Accessibility regressions: a lost focus indicator, contrast below WCAG AA, a
   missing label or landmark, a broken keyboard path.
+- A conflict with `docs/mission.md`: a change that works against one of its
+  principles, or brings back an item from its out-of-scope table. Name the
+  principle or the item. Only the maintainer can accept such a change.
 - A violation of a stated rule in CLAUDE.md or an accepted ADR. Examples: a
   width-based `@media` query, a hardcoded color, duration, or border width
   instead of a token, a BEM child class, a change to `src/` without the
