@@ -166,35 +166,77 @@ test.describe('hs-dialog', () => {
   test('DialogEnhancements configures closedBy rather than handling clicks', async ({ page }) => {
     await page.goto('/examples.html');
 
-    // examples.html loads html.style.js, which runs DialogEnhancements. A bare
-    // dialog gets light dismiss from the browser; one an author configured, or
-    // one hs-dialog owns, keeps its own setting.
+    // examples.html loads html.style.js, which runs DialogEnhancements on page
+    // load. Nothing here calls init() before the bare dialog is checked, so this
+    // covers the automatic run. A bare dialog opened modally gets light dismiss
+    // from the browser; one an author configured, or one hs-dialog owns, keeps
+    // its own setting.
     const state = await page.evaluate(async () => {
       await customElements.whenDefined('hs-dialog');
+      const nextToggle = (dialog) =>
+        new Promise((r) => dialog.addEventListener('toggle', r, { once: true }));
+
+      const bare = document.querySelector('#demo-dialog');
+      let opened = nextToggle(bare);
+      bare.showModal();
+      await opened;
+      const modal = bare.closedBy;
+      bare.close();
+
+      const { DialogEnhancements } = await import('/js/html.style.js');
+
+      // Set before init(), so a pass means init() skipped it rather than
+      // hs-dialog correcting the value afterwards.
+      const el = document.querySelector('#dialog-demo');
+      el.setAttribute('persistent', '');
+      const before = el.querySelector('dialog').closedBy;
+      DialogEnhancements.init();
+      const persistent = el.querySelector('dialog').closedBy;
+      el.removeAttribute('persistent');
+
       const authored = document.createElement('dialog');
       authored.setAttribute('closedby', 'none');
       document.body.append(authored);
-      const { DialogEnhancements } = await import('/js/html.style.js');
       DialogEnhancements.init();
-      const result = {
-        bare: document.querySelector('#demo-dialog').closedBy,
-        authored: authored.closedBy,
-        persistent: (() => {
-          const el = document.querySelector('#dialog-demo');
-          el.setAttribute('persistent', '');
-          DialogEnhancements.init();
-          const value = el.querySelector('dialog').closedBy;
-          el.removeAttribute('persistent');
-          return value;
-        })(),
-      };
+      opened = nextToggle(authored);
+      authored.showModal();
+      await opened;
+      const authoredValue = authored.closedBy;
+      authored.close();
       authored.remove();
-      return result;
+
+      return { modal, before, persistent, authored: authoredValue };
     });
 
-    expect(state.bare).toBe('any');
-    expect(state.authored).toBe('none');
+    expect(state.modal).toBe('any');
+    expect(state.before).toBe('closerequest');
     expect(state.persistent).toBe('closerequest');
+    expect(state.authored).toBe('none');
+  });
+
+  test('DialogEnhancements leaves a non-modal dialog open on outside clicks', async ({ page }) => {
+    await page.goto('/examples.html');
+
+    // closedby=any also applies to a dialog opened with show(): any click
+    // outside it would close it. A non-modal panel must survive the user
+    // working with the rest of the page.
+    const closedBy = await page.evaluate(async () => {
+      const dialog = document.querySelector('#demo-dialog');
+      const opened = new Promise((r) => dialog.addEventListener('toggle', r, { once: true }));
+      dialog.show();
+      await opened;
+      return dialog.closedBy;
+    });
+    expect(closedBy).toBe('none');
+
+    // A point on plain page content, provably outside the dialog's box.
+    const point = await page.evaluate(() => {
+      const box = document.querySelector('#demo-dialog').getBoundingClientRect();
+      const y = box.bottom + 20 < innerHeight ? box.bottom + 10 : box.top - 10;
+      return { x: Math.max(1, box.left - 10), y };
+    });
+    await page.mouse.click(point.x, point.y);
+    await expect(page.locator('#demo-dialog')).toHaveAttribute('open', '');
   });
 
   test('only one thing closes the dialog', async ({ page }) => {

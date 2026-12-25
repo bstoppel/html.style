@@ -193,17 +193,28 @@ const SmoothScroll = {
 
 /**
  * Dialog Enhancements
- * Gives bare <dialog> elements light dismiss by configuring the platform.
+ * Gives bare modal <dialog> elements light dismiss by configuring the platform.
  */
+const managedDialogs = new WeakSet();
+
 const DialogEnhancements = {
   init() {
     document.querySelectorAll('dialog').forEach(dialog => {
+      if (managedDialogs.has(dialog)) return;
       // A dialog owned by <hs-dialog> manages its own dismissal, including the
       // `persistent` opt-out. An author who wrote `closedby` has already chosen.
       if (dialog.closest('hs-dialog') || dialog.hasAttribute('closedby')) return;
+      managedDialogs.add(dialog);
 
-      // `any` is light dismiss plus Escape, and the browser does both.
-      dialog.closedBy = 'any';
+      // `any` is light dismiss plus Escape, and the browser does both. Only a
+      // modal dialog gets it: on a dialog opened with show(), `any` would close
+      // it on every click elsewhere on the page. A non-modal dialog keeps the
+      // platform default for its mode, which is `none`. Whether it is modal is
+      // only known once it opens, so this is decided on each open.
+      dialog.addEventListener('toggle', (event) => {
+        if (event.newState !== 'open') return;
+        dialog.closedBy = dialog.matches(':modal') ? 'any' : 'none';
+      });
     });
   }
 };
