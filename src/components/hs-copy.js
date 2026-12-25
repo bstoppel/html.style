@@ -11,7 +11,7 @@
  * who uncommented it got copy buttons injected into every code block whether
  * they wanted them or not.
  *
- *   <pre id="snippet"><code>npm install html.style</code></pre>
+ *   <pre id="snippet"><code>npm install @bstoppel/html.style</code></pre>
  *   <hs-copy for="snippet">Copy</hs-copy>
  *
  */

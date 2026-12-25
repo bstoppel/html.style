@@ -3,6 +3,9 @@
 A CSS framework that styles the HTML you already know. Built on OKLCH, container
 queries and cascade layers for 2026 and beyond.
 
+Why it exists, who it is for, and how it adopts new standards:
+[Mission and vision](docs/mission.md).
+
 ## The Idea
 
 Write plain HTML. It comes out styled.
@@ -86,7 +89,7 @@ styles. None of these vanish.
 
 **Option 2: npm**
 ```bash
-npm install html.style
+npm install @bstoppel/html.style
 ```
 
 **Option 3: Clone the repository**
@@ -175,17 +178,17 @@ The `dist/` folder contains everything you need. Copy it to your project and sta
 ### Using from npm
 
 ```bash
-npm install html.style
+npm install @bstoppel/html.style
 ```
 
 Then import in your project:
 ```javascript
-import 'html.style/dist/css/html.style.css';
+import '@bstoppel/html.style/dist/css/html.style.css';
 ```
 
 Or link directly:
 ```html
-<link rel="stylesheet" href="node_modules/html.style/dist/css/html.style.css">
+<link rel="stylesheet" href="node_modules/@bstoppel/html.style/dist/css/html.style.css">
 ```
 
 ## Usage Examples
@@ -319,7 +322,7 @@ working vanilla page is [src/example-vanilla.html](src/example-vanilla.html).
 Or import just what you need:
 
 ```javascript
-import 'html.style/components/hs-toggle.js';
+import '@bstoppel/html.style/components/hs-toggle.js';
 ```
 
 ### Editor and agent support
@@ -636,7 +639,7 @@ it would sort is ambiguous.
 Light DOM, wrapping a real `<button>` and using the Clipboard API.
 
 ```html
-<pre id="snippet"><code>npm install html.style</code></pre>
+<pre id="snippet"><code>npm install @bstoppel/html.style</code></pre>
 <hs-copy for="snippet">Copy</hs-copy>
 ```
 
@@ -840,9 +843,10 @@ FormEnhancements.init();
 ### Other Modules
 
 - `SmoothScroll` - Smooth scrolling for skip links (respects `prefers-reduced-motion`)
-- `DialogEnhancements` - Sets `closedby="any"` on bare `<dialog>` elements that
-  have no `closedby` of their own, so a backdrop click or Escape closes them. The
-  browser does the dismissing. It skips any dialog owned by an
+- `DialogEnhancements` - Sets `closedby="any"` when a bare `<dialog>` with no
+  `closedby` of its own opens modally, so a backdrop click or Escape closes it.
+  The browser does the dismissing. A dialog opened with `show()` gets
+  `closedby="none"`, so clicks elsewhere on the page leave it open. It skips any dialog owned by an
   [`<hs-dialog>`](#hs-dialog), which configures dismissal itself. Without this
   script, write `closedby="any"` in the HTML.
 - `ClipboardHelper` - Legacy. Not enabled by default (it is commented out of

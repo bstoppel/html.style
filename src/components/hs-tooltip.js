@@ -82,7 +82,7 @@ export class HsTooltip extends HTMLElement {
   disconnectedCallback() {
     this.#release();
     this.removeEventListener('toggle', this.#onToggle);
-    // Scroll and resize listeners outlive the element otherwise.
+    // Release the generated anchor name so it is not left on the trigger.
     this.#detach?.();
     this.#detach = null;
   }
