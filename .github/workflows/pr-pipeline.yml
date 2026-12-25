@@ -468,8 +468,12 @@ jobs:
           # On pull_request runs the action replaces these paths with main's
           # copies before Claude starts, so they differ from HEAD whatever
           # Claude did. Staging them would revert the PR's own changes there.
-          git add --all -- . ':!.claude' ':!.claude-pr' ':!.claude.json' ':!.mcp.json' \
+          # .claude-pr is not in that list: the action gitignores it, and git
+          # add exits 1 when a pathspec names an ignored path, even to exclude
+          # it. Unstaging it afterwards keeps it out whether it is ignored or not.
+          git add --all -- . ':!.claude' ':!.claude.json' ':!.mcp.json' \
             ':!.gitmodules' ':!.ripgreprc' ':!CLAUDE.md' ':!CLAUDE.local.md' ':!.husky'
+          git rm -r --cached --quiet --ignore-unmatch -- .claude-pr
           git diff --cached --stat
           git diff --cached --binary > "$RUNNER_TEMP/fix.patch"
           if [ -s "$RUNNER_TEMP/fix.patch" ]; then has_patch=true; else has_patch=false; fi
