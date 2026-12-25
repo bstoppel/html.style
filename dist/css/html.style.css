@@ -586,14 +586,19 @@
 
      In a block flow a textarea also widens as you type, up to its
      container. Give it an inline-size to stop that. A form layout that
-     stretches its fields already does. */
+     stretches its fields already does.
+
+     The `cols` floor is clamped to the container: a min-inline-size wins
+     over max-inline-size, so an unclamped floor would push a wide `cols`
+     past a narrow viewport and scroll the page sideways (WCAG 1.4.10). */
   textarea {
     field-sizing: content;
     min-block-size: calc(
       attr(rows type(<integer>), 2) * 1lh + 2 * (var(--space-component) + var(--border-width))
     );
-    min-inline-size: calc(
-      attr(cols type(<integer>), 20) * 1ch + 2 * (var(--space-component) + var(--border-width))
+    min-inline-size: min(
+      100%,
+      calc(attr(cols type(<integer>), 20) * 1ch + 2 * (var(--space-component) + var(--border-width)))
     );
     max-inline-size: 100%;
     max-block-size: 50svb;

@@ -380,4 +380,48 @@ test.describe('textarea field-sizing', () => {
     expect(await height(page)).toBe(400);
     expect(scrolls).toBe(true);
   });
+
+  test('a wide cols floor still fits a narrow container', async ({ page }) => {
+    // min-inline-size beats max-inline-size, so the cols floor has to be
+    // clamped to the container or the field overflows it (WCAG 1.4.10).
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto('/examples.html');
+
+    const sizes = await page.evaluate(() => {
+      const box = document.createElement('div');
+      box.style.cssText = 'display: block; inline-size: 300px';
+      const field = document.createElement('textarea');
+      field.setAttribute('cols', '60');
+      field.style.inlineSize = '100%';
+      box.append(field);
+      document.body.append(box);
+      return {
+        field: field.getBoundingClientRect().width,
+        box: box.getBoundingClientRect().width,
+      };
+    });
+
+    expect(sizes.field).toBeLessThanOrEqual(sizes.box);
+  });
+
+  test('cols still sets the width when there is room', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/examples.html');
+
+    const widths = await page.evaluate(() => {
+      // A plain block box: the page body may stretch its children.
+      const make = (cols) => {
+        const box = document.createElement('div');
+        box.style.cssText = 'display: block; inline-size: 1000px';
+        const field = document.createElement('textarea');
+        field.setAttribute('cols', String(cols));
+        box.append(field);
+        document.body.append(box);
+        return field.getBoundingClientRect().width;
+      };
+      return { narrow: make(20), wide: make(60) };
+    });
+
+    expect(widths.wide).toBeGreaterThan(widths.narrow);
+  });
 });
