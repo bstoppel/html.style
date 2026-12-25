@@ -1,5 +1,5 @@
 {
-  "name": "html.style",
+  "name": "@bstoppel/html.style",
   "version": "2026.1789615030.0",
   "description": "Modern web standards CSS framework with OKLCH colors, container queries, and semantic HTML",
   "main": "dist/css/html.style.css",
@@ -26,6 +26,9 @@
     "LICENSE",
     "README.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",
