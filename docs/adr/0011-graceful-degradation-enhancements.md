@@ -3,7 +3,7 @@
 > Decision record. Issue: none yet.
 > Evidence: [typography research note](../research/typography-platform-features.md),
 > section 4 (MDN browser-compat-data at `7944de4`, 2026-12-25), and the
-> non-Baseline table in [browser-landings-2026.md](../research/browser-landings-2026.md).
+> 2026 feature list, [docs/standards/2026.md](../standards/2026.md).
 > Floor: Chrome and Edge 159, Firefox 162, Safari 27.3 (ADR-0012).
 > Status: Accepted. The maintainer updated mission principle 6 to match.
 > Amended 12/26/2026: rule 1 covers the accessibility tree and names

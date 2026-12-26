@@ -106,7 +106,7 @@ December 31.
 set it, and each became Baseline in December 2026: anchor positioning (Chrome
 157, Firefox 162), `<dialog closedby>` (Safari 27.3), and `popover="hint"`
 (Safari 27.3). The floor deleted the script fallback for each one.
-[docs/research/browser-landings-2026.md](../research/browser-landings-2026.md)
+[docs/standards/2026.md](../standards/2026.md) (first published as docs/research/browser-landings-2026.md)
 has the data.
 
 **To publish a release**, the maintainer runs:
