@@ -2,7 +2,9 @@
 
 > Decision record. Issue: none yet.
 > Evidence: [html-a11y.md](../research/baseline-2026/html-a11y.md), section 3,
-> and [media.md](../research/baseline-2026/media.md). Specification: WHATWG
+> [media.md](../research/baseline-2026/media.md), and
+> [hidden-until-found.md](../research/hidden-until-found.md) (tested in
+> Chromium 161, Firefox 162, and WebKit 27.2). Specification: WHATWG
 > HTML, the "invalid value default" of each enumerated attribute.
 > Status: Accepted.
 
