@@ -111,8 +111,9 @@ tests/
 │   └── usage.ts                # Consumer-style fixture for the generated .d.ts
 ├── components/
 │   └── components.spec.js      # Web component behaviour and a11y
-└── performance/
-    └── web-vitals.spec.js      # Core Web Vitals tests
+├── performance/
+│   └── web-vitals.spec.js      # Core Web Vitals tests
+└── settled.js                  # Waits for animations to finish; call before every axe scan
 ```
 
 ## What's Tested

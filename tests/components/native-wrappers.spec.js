@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { settled } from '../settled.js';
 
 /**
  * These two components exist to test the "build on the platform, never
@@ -398,6 +399,7 @@ test.describe('Native wrapper accessibility', () => {
     test(`no violations in ${scheme} mode`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto('/examples.html');
+      await settled(page);
       const results = await new AxeBuilder({ page }).include('#custom-elements').analyze();
       expect(results.violations).toEqual([]);
     });

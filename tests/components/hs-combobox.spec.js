@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { settled } from '../settled.js';
 
 /**
  * One test per acceptance scenario on #29. The scenario name is quoted in each
@@ -131,12 +132,14 @@ test.describe('hs-combobox', () => {
   test('has no axe violations, open or closed', async ({ page }) => {
     await page.goto('/examples.html');
 
+    await settled(page);
     const closed = await new AxeBuilder({ page }).include('#combobox-demo').analyze();
     expect(closed.violations).toEqual([]);
 
     await field(page).click();
     await field(page).press('ArrowDown');
 
+    await settled(page);
     const open = await new AxeBuilder({ page }).include('#combobox-demo').analyze();
     expect(open.violations).toEqual([]);
   });

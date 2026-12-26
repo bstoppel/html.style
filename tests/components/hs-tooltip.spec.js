@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { settled } from '../settled.js';
 
 /**
  * One test per acceptance scenario on #31, with the scenario name quoted in the
@@ -177,12 +178,14 @@ test.describe('hs-tooltip', () => {
   });
 
   test('no accessibility violations, hidden or shown', async ({ page }) => {
+    await settled(page);
     const hidden = await new AxeBuilder({ page }).include('#tooltip-demo').analyze();
     expect(hidden.violations).toEqual([]);
 
     await page.locator(button).hover();
     await settle(page);
 
+    await settled(page);
     const shown = await new AxeBuilder({ page }).include('#tooltip-demo').analyze();
     expect(shown.violations).toEqual([]);
   });
