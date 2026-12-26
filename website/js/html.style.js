@@ -73,36 +73,6 @@ const ThemeManager = {
 };
 
 /**
- * Smooth Scroll for Skip Links
- */
-const SmoothScroll = {
-  init() {
-    // Only if user hasn't requested reduced motion
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-
-        const target = document.querySelector(targetId);
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-
-          // Set focus for keyboard users
-          target.focus();
-        }
-      });
-    });
-  }
-};
-
-/**
  * Dialog Enhancements
  * Gives bare modal <dialog> elements light dismiss by configuring the platform.
  */
@@ -179,7 +149,6 @@ if (document.readyState === 'loading') {
 
 function init() {
   ThemeManager.init();
-  SmoothScroll.init();
   DialogEnhancements.init();
   // ClipboardHelper.init(); // Uncomment if you want copy buttons on code blocks
 }
@@ -234,4 +203,4 @@ customElements.define('site-header', SiteHeader);
 /**
  * Export for use in other modules
  */
-export { ThemeManager, SmoothScroll, DialogEnhancements, ClipboardHelper };
+export { ThemeManager, DialogEnhancements, ClipboardHelper };

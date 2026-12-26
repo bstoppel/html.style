@@ -356,6 +356,15 @@
     background: var(--color-surface-base);
   }
 
+  /* In-page links scroll smoothly, and the browser still updates the hash,
+     :target, history, and the focus starting point. Opt-in by preference, so
+     reduced motion never gets the animation. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     display: flex;
     flex-direction: column;
