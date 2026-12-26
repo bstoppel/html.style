@@ -46,12 +46,14 @@ const COMPONENT_BUNDLE = 'js/html.style.components.js';
 const COMPONENT_BUNDLE_CLASSIC = 'js/html.style.components.classic.js';
 
 /**
- * The browser floor, as esbuild targets. It must match the floor in CLAUDE.md
- * and ADR-0004 (docs/adr/0004-yearly-standards-snapshot.md). With a browser
+ * The browser floor, as esbuild targets: the last stable release of each
+ * browser in the year (docs/adr/0012-floor-is-last-release-of-year.md, added
+ * in PR #141). New JavaScript syntax must be Baseline at the floor
+ * (docs/adr/0014-javascript-features-that-safely-degrade.md). With a browser
  * list, esbuild lowers only the syntax these browsers lack. Each yearly lock
- * raises the floor, and edits this constant with it.
+ * edits this constant.
  */
-const BROWSER_FLOOR = ['chrome157', 'edge157', 'firefox162', 'safari27.3', 'ios27.3'];
+const BROWSER_FLOOR = ['chrome159', 'edge159', 'firefox162', 'safari27.3', 'ios27.3'];
 
 /**
  * The custom elements manifest is what gives editors and agents completion and
