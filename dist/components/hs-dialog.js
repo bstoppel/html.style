@@ -133,8 +133,10 @@ export class HsDialog extends HTMLElement {
     const ownLabelledBy = dialog.getAttribute('aria-labelledby');
     if (dialog.hasAttribute('aria-label') || ownLabelledBy) {
       // aria-labelledby wins over aria-label, so a reflected heading would
-      // hide the consumer's aria-label.
-      if (this.#nameSource === 'heading') dialog.ariaLabelledByElements = null;
+      // hide the consumer's aria-label. A consumer's aria-labelledby attribute
+      // already replaced the reflected heading, and writing null here would
+      // delete that attribute, so leave it.
+      if (this.#nameSource === 'heading' && !ownLabelledBy) dialog.ariaLabelledByElements = null;
       this.#nameSource = null;
       return;
     }

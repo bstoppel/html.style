@@ -374,6 +374,34 @@ test.describe('hs-dialog accessible name', () => {
     `);
   });
 
+  test('aria-labelledby set on .dialog after connect is kept over the heading', async ({ page }) => {
+    await page.goto('/examples.html');
+    const kept = await page.evaluate(async () => {
+      await customElements.whenDefined('hs-dialog');
+      const host = document.createElement('div');
+      host.innerHTML =
+        '<hs-dialog id="own"><h2>Delete?</h2><p id="own-title">Remove the draft</p></hs-dialog>';
+      const el = host.firstElementChild;
+      // Connecting names the dialog from its heading first.
+      document.body.append(el);
+      el.dialog.setAttribute('aria-labelledby', 'own-title');
+      el.show();
+      // A second sync must not take the name back either. The native close
+      // event is async, so wait for it before opening again.
+      const closed = new Promise((resolve) => el.addEventListener('hs-close', resolve, { once: true }));
+      el.close();
+      await closed;
+      el.show();
+      return el.dialog.getAttribute('aria-labelledby');
+    });
+
+    expect(kept).toBe('own-title');
+    await expect(page.locator('#own')).toMatchAriaSnapshot(`
+      - dialog "Remove the draft"
+    `);
+    expect(await chromeHasNamedNode(page, 'dialog', 'Remove the draft')).toBe(true);
+  });
+
   test('the showcase dialog is named and passes axe', async ({ page }) => {
     await page.goto('/examples.html');
     await openAndWaitForModal(page);
