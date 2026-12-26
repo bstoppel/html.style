@@ -215,12 +215,12 @@ test.describe('hs-dialog', () => {
     expect(state.authored).toBe('none');
   });
 
-  test('DialogEnhancements leaves a non-modal dialog open on outside clicks', async ({ page }) => {
+  test('DialogEnhancements: a non-modal dialog survives outside clicks and closes on Escape', async ({ page }) => {
     await page.goto('/examples.html');
 
     // closedby=any also applies to a dialog opened with show(): any click
     // outside it would close it. A non-modal panel must survive the user
-    // working with the rest of the page.
+    // working with the rest of the page, and still close on Escape.
     const closedBy = await page.evaluate(async () => {
       const dialog = document.querySelector('#demo-dialog');
       const opened = new Promise((r) => dialog.addEventListener('toggle', r, { once: true }));
@@ -228,7 +228,7 @@ test.describe('hs-dialog', () => {
       await opened;
       return dialog.closedBy;
     });
-    expect(closedBy).toBe('none');
+    expect(closedBy).toBe('closerequest');
 
     // A point on plain page content, provably outside the dialog's box.
     const point = await page.evaluate(() => {
@@ -238,6 +238,9 @@ test.describe('hs-dialog', () => {
     });
     await page.mouse.click(point.x, point.y);
     await expect(page.locator('#demo-dialog')).toHaveAttribute('open', '');
+
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#demo-dialog')).not.toHaveAttribute('open', '');
   });
 
   test('only one thing closes the dialog', async ({ page }) => {

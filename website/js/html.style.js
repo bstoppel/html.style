@@ -208,12 +208,13 @@ const DialogEnhancements = {
 
       // `any` is light dismiss plus Escape, and the browser does both. Only a
       // modal dialog gets it: on a dialog opened with show(), `any` would close
-      // it on every click elsewhere on the page. A non-modal dialog keeps the
-      // platform default for its mode, which is `none`. Whether it is modal is
-      // only known once it opens, so this is decided on each open.
+      // it on every click elsewhere on the page. A non-modal dialog gets
+      // `closerequest`, so Escape still closes it, as the keydown handler this
+      // replaced did, but clicks elsewhere leave it open. Whether it is modal
+      // is only known once it opens, so this is decided on each open.
       dialog.addEventListener('toggle', (event) => {
         if (event.newState !== 'open') return;
-        dialog.closedBy = dialog.matches(':modal') ? 'any' : 'none';
+        dialog.closedBy = dialog.matches(':modal') ? 'any' : 'closerequest';
       });
     });
   }

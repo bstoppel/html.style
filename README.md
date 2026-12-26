@@ -846,7 +846,8 @@ FormEnhancements.init();
 - `DialogEnhancements` - Sets `closedby="any"` when a bare `<dialog>` with no
   `closedby` of its own opens modally, so a backdrop click or Escape closes it.
   The browser does the dismissing. A dialog opened with `show()` gets
-  `closedby="none"`, so clicks elsewhere on the page leave it open. It skips any dialog owned by an
+  `closedby="closerequest"`: Escape closes it, and clicks elsewhere on the page
+  leave it open. It skips any dialog owned by an
   [`<hs-dialog>`](#hs-dialog), which configures dismissal itself. Without this
   script, write `closedby="any"` in the HTML.
 - `ClipboardHelper` - Legacy. Not enabled by default (it is commented out of
