@@ -46,6 +46,14 @@ const COMPONENT_BUNDLE = 'js/html.style.components.js';
 const COMPONENT_BUNDLE_CLASSIC = 'js/html.style.components.classic.js';
 
 /**
+ * The browser floor, as esbuild targets: the last stable release of each
+ * browser in the year (ADR-0012). New JavaScript syntax must be Baseline at the
+ * floor (ADR-0014), and with a browser list esbuild lowers only what these
+ * browsers lack. The yearly lock edits this constant.
+ */
+const BROWSER_FLOOR = ['chrome159', 'edge159', 'firefox162', 'safari27.3', 'ios27.3'];
+
+/**
  * The custom elements manifest is what gives editors and agents completion and
  * type information for <hs-*>. It is generated from the SHIPPED modules under
  * dist/components/, so the module paths it records are the ones a consumer
@@ -156,7 +164,7 @@ function bundleComponents() {
   const common = {
     entryPoints: [COMPONENT_ENTRY],
     bundle: true,
-    target: 'es2022',
+    target: BROWSER_FLOOR,
     minify: true,
     write: false,
     banner: { js: '/*! html.style components - MIT - https://html.style */' },
