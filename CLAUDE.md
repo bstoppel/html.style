@@ -267,13 +267,8 @@ Tests are run with Playwright and include:
 - All colors in OKLCH format
 
 ### Browser Fallbacks
-Use minimal fallbacks only for critical features:
-```css
-:root {
-  --color: #6b46c1;           /* Fallback */
-  --color: oklch(0.6 0.18 260); /* Modern */
-}
-```
+No fallbacks for Baseline features: OKLCH predates the floor by many versions, so a hex fallback is dead weight (see CONTRIBUTING.md). A feature that safely degrades may use a cascade fallback, a positive `@supports` guard, or negotiation, per the ADRs below.
+
 Do NOT add polyfills, or a fallback built to stand in for a missing feature. A positive `@supports (...)` guard around a feature that safely degrades is allowed ([ADR-0011](docs/adr/0011-graceful-degradation-enhancements.md)).
 
 ### HTML
