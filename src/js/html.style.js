@@ -12,7 +12,6 @@ const ThemeManager = {
   init() {
     this.setupThemeToggle();
     this.listenForSystemChanges();
-    this.checkGPC();
   },
 
   /**
@@ -70,54 +69,6 @@ const ThemeManager = {
         document.documentElement.style.colorScheme = e.matches ? 'dark' : 'light';
       }
     });
-  },
-
-  /**
-   * Check for Global Privacy Control (GPC) signal
-   */
-  checkGPC() {
-    if (navigator.globalPrivacyControl) {
-      console.log('[html.style] GPC signal detected - user has opted out of tracking');
-
-      // Disable any analytics or tracking
-      window.disableAnalytics = true;
-
-      // Could display a confirmation message
-      this.showGPCConfirmation();
-    }
-  },
-
-  /**
-   * Show GPC opt-out confirmation (optional)
-   */
-  showGPCConfirmation() {
-    // Only show if user hasn't dismissed it before
-    if (sessionStorage.getItem('gpc-confirmed')) return;
-
-    const message = document.createElement('div');
-    message.className = 'alert alert--info';
-    message.setAttribute('role', 'alert');
-    message.style.position = 'fixed';
-    message.style.insetBlockEnd = 'var(--space-inline)';
-    message.style.insetInlineEnd = 'var(--space-inline)';
-    message.style.maxInlineSize = '400px';
-    message.style.zIndex = '1000';
-    message.style.boxShadow = 'var(--p-shadow-lg)';
-
-    message.innerHTML = `
-      <div class="stack" style="--space-block: var(--p-space-sm);">
-        <strong>Privacy Preference Honored</strong>
-        <p style="margin: 0; font-size: var(--text-small);">
-          We've detected your opt-out signal (GPC) and have disabled all tracking.
-        </p>
-        <button onclick="this.closest('.alert').remove(); sessionStorage.setItem('gpc-confirmed', 'true');"
-                style="align-self: flex-start; font-size: var(--text-small); padding: var(--p-space-xs) var(--space-component);">
-          Got it
-        </button>
-      </div>
-    `;
-
-    document.body.appendChild(message);
   }
 };
 

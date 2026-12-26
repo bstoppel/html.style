@@ -86,7 +86,8 @@ declaration is dead weight. The framework's own stylesheet carries none.
   stylesheet that reserves its box, so the no-build path has no layout shift
 - Use native APIs over libraries (`<dialog>`, Popover API, `ElementInternals`)
 - Feature detection, not browser sniffing
-- Respect Global Privacy Control (GPC)
+- Add no tracking or analytics. html.style collects no data, so Global Privacy
+  Control (GPC) needs nothing from it
 - ES modules (`import`/`export`)
 
 **Which tier?** No behaviour at all means a CSS-only element — styled by the

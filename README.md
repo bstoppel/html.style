@@ -145,7 +145,7 @@ One caveat worth knowing up front: **no build step is not the same as no server.
 - **Configurable by Design** - Every component setting is a CSS custom property with a default; nothing must be set, anything can be changed
 - **Machine-Readable** - A generated `custom-elements.json` gives editors and agents completion for every element, attribute, slot, event, part and setting
 - **Progressive Enhancement** - Atoms and layout work with no JavaScript at all; components add behaviour on top
-- **Privacy-First** - Global Privacy Control (GPC) detection and compliance
+- **No Tracking** - html.style collects and sends no data, so Global Privacy Control (GPC) needs nothing from it
 - **Additive Components** - `<hs-*>` elements extend the styled baseline rather than replacing it; shadow DOM is reserved for the few that own internal structure the platform gives no element for, so platform behaviour and your own stylesheet keep working inside the rest
 
 ## Basic Usage
@@ -898,10 +898,10 @@ html.style is built with accessibility as a core principle:
 
 ## Privacy
 
-- **Global Privacy Control (GPC)** detection
-- No tracking by default
+- No tracking and no analytics. html.style collects and sends no data, so
+  Global Privacy Control (GPC) needs nothing from it. If your site adds
+  tracking, your site must honour GPC.
 - LocalStorage only for theme preference
-- Optional analytics can be disabled via GPC
 
 ## Contributing
 
