@@ -41,11 +41,48 @@ test.describe('atoms', () => {
   });
 
   test('a description list distinguishes terms from descriptions', async ({ page }) => {
-    const term = await computed(page, 'dt', ['font-variation-settings']);
+    const term = await computed(page, 'dt', ['font-weight']);
     const description = await computed(page, 'dd', ['padding-inline-start']);
 
-    expect(term['font-variation-settings']).toContain('wght');
+    expect(term['font-weight']).toBe('600');
     expect(Number.parseFloat(description['padding-inline-start'])).toBeGreaterThan(0);
+  });
+
+  test('weights apply to a static font, not only to a variable one (#127)', async ({ page }) => {
+    // font-variation-settings: "wght" only moves a font that has a wght axis.
+    // Georgia, Arial and the serif stack have none, so every weight set that
+    // way computed to 400 and drew as body text. font-weight drives the wght
+    // axis on a variable font and picks the nearest face on a static one.
+    const weights = await page.evaluate(() => {
+      const box = document.createElement('div');
+      box.style.fontFamily = 'Georgia, serif';
+      box.innerHTML = `
+        <h2>Heading</h2>
+        <p><strong>strong</strong> <b>b</b></p>
+        <dl><dt>Term</dt><dd>Description</dd></dl>
+        <button type="button">Button</button>
+        <label for="weight-probe">Label</label><input id="weight-probe">
+        <fieldset><legend>Legend</legend></fieldset>
+        <details><summary>Summary</summary></details>
+        <table><tr><th>Header</th></tr></table>`;
+      document.body.append(box);
+      const selectors = ['h2', 'strong', 'b', 'dt', 'button', 'label', 'legend', 'summary', 'th'];
+      return Object.fromEntries(
+        selectors.map((s) => [s, getComputedStyle(box.querySelector(s)).fontWeight])
+      );
+    });
+
+    expect(weights).toEqual({
+      h2: '700',
+      strong: '600',
+      b: '600',
+      dt: '600',
+      button: '500',
+      label: '500',
+      legend: '600',
+      summary: '600',
+      th: '600',
+    });
   });
 
   test('a table caption is aligned with its cells, not centred', async ({ page }) => {
