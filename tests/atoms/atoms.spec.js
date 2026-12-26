@@ -196,6 +196,48 @@ test.describe('media sizing (#130)', () => {
     expect(sizes.img).toEqual({ width: 300, height: 150 });
     expect(sizes.video).toEqual({ width: 300, height: 150 });
   });
+
+  // The attributes map to aspect-ratio: auto W / H, and the "auto" lets the
+  // file's own ratio win once it loads. So block-size: auto drops the height
+  // attribute: a 64x64 img of a 2:1 file draws 64x32, not a 64x64 crop. A
+  // fixed-size crop needs a CSS block-size (or .frame). This pins that
+  // behaviour change so it stays documented.
+  test('a loaded img takes its file ratio over a mismatched attribute ratio', async ({ page }) => {
+    await page.goto('/examples.html');
+
+    const sizes = await page.evaluate(async () => {
+      const src =
+        "data:image/svg+xml," +
+        encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='600'/>");
+      const make = (style) => {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.width = 64;
+        img.height = 64;
+        img.src = src;
+        if (style) img.style.cssText = style;
+        return img;
+      };
+      const auto = make('');
+      const crop = make('block-size: 64px; object-fit: cover');
+      const frame = document.createElement('div');
+      frame.className = 'frame';
+      frame.style.cssText = 'inline-size: 64px; --frame-ratio: 1';
+      const framed = make('');
+      frame.append(framed);
+      document.body.append(auto, crop, frame);
+      await Promise.all([auto.decode(), crop.decode(), framed.decode()]);
+      const size = (el) => {
+        const { width, height } = el.getBoundingClientRect();
+        return { width, height };
+      };
+      return { auto: size(auto), crop: size(crop), framed: size(framed) };
+    });
+
+    expect(sizes.auto).toEqual({ width: 64, height: 32 });
+    expect(sizes.crop).toEqual({ width: 64, height: 64 });
+    expect(sizes.framed).toEqual({ width: 64, height: 64 });
+  });
 });
 
 test.describe('surface tint', () => {

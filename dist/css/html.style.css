@@ -42,9 +42,15 @@
     max-inline-size: 100%;
   }
 
-  /* The width and height attributes map to presentational width and height.
-     max-inline-size shrinks the width but keeps the attribute height, so the
-     box stretches. With block-size: auto the browser uses the attribute ratio.
+  /* The width and height attributes map to presentational width and height,
+     plus aspect-ratio: auto W / H. max-inline-size shrinks the width but keeps
+     the attribute height, so the box stretches. With block-size: auto the
+     height comes from the ratio instead: the attribute ratio until the media
+     loads (so no layout shift), then the file's own ratio, which wins over the
+     attributes by the "auto". The height attribute no longer sets the height,
+     even when nothing shrinks: <img width=64 height=64> of a 2:1 file draws
+     64x32. For a fixed-size crop, set block-size in CSS with object-fit, or
+     wrap the media in .frame.
      Not canvas or svg: an inline svg with no viewBox has no ratio to use. */
   img,
   video {
