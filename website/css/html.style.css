@@ -42,6 +42,15 @@
     max-inline-size: 100%;
   }
 
+  /* The width and height attributes map to presentational width and height.
+     max-inline-size shrinks the width but keeps the attribute height, so the
+     box stretches. With block-size: auto the browser uses the attribute ratio.
+     Not canvas or svg: an inline svg with no viewBox has no ratio to use. */
+  img,
+  video {
+    block-size: auto;
+  }
+
   input,
   button,
   textarea,

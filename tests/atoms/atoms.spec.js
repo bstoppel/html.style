@@ -162,6 +162,42 @@ test.describe('atoms', () => {
  * under Playwright's per-pixel threshold and the screenshots pass unchanged.
  * Asserting the channels directly is what catches it.
  */
+test.describe('media sizing (#130)', () => {
+  // width and height attributes map to presentational width and height. The
+  // reset caps the width at the container; without block-size: auto the
+  // attribute height stays, and a 1200x600 image in a 300px column draws
+  // 300x600.
+  test('img and video keep their attribute ratio in a narrow container', async ({ page }) => {
+    await page.goto('/examples.html');
+
+    const sizes = await page.evaluate(async () => {
+      const box = document.createElement('div');
+      box.style.cssText = 'display: block; inline-size: 300px';
+      const img = document.createElement('img');
+      img.alt = '';
+      img.width = 1200;
+      img.height = 600;
+      img.src =
+        "data:image/svg+xml," +
+        encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='600'/>");
+      const video = document.createElement('video');
+      video.width = 1200;
+      video.height = 600;
+      box.append(img, video);
+      document.body.append(box);
+      await img.decode();
+      const size = (el) => {
+        const { width, height } = el.getBoundingClientRect();
+        return { width, height };
+      };
+      return { img: size(img), video: size(video) };
+    });
+
+    expect(sizes.img).toEqual({ width: 300, height: 150 });
+    expect(sizes.video).toEqual({ width: 300, height: 150 });
+  });
+});
+
 test.describe('surface tint', () => {
   /** Resolve a token to its rendered channels. */
   const channels = (page, token) =>
