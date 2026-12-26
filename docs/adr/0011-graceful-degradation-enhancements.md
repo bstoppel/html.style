@@ -1,0 +1,131 @@
+# Enhancements that degrade to today's page
+
+> Decision record. Issue: none yet.
+> Evidence: [typography research note](../research/typography-platform-features.md),
+> section 4 (MDN browser-compat-data at `7944de4`, 2026-12-25), and the
+> non-Baseline table in [browser-landings-2026.md](../research/browser-landings-2026.md).
+> Floor: Chrome 157, Firefox 162, Safari 27.3 (CLAUDE.md).
+> Status: Proposed. If accepted, mission principle 6 changes to match; the
+> maintainer writes that wording.
+
+Mission principle 6 says the floor rises once a year, to features that newly
+reached Baseline in all three engines ([ADR-0004](0004-yearly-standards-snapshot.md)).
+Read strictly, a feature that one engine lacks cannot ship at all.
+
+The project has not worked that way. Four times it shipped, or approved, a
+feature that an engine at the floor of the time lacked, because that engine
+ignores it:
+
+| Where | Feature | Missing when decided | What the engine without it does |
+|---|---|---|---|
+| [ADR-0008](0008-view-transitions.md) | `@view-transition` | Firefox | Ignores the at-rule and navigates as before |
+| [ADR-0010](0010-container-style-queries.md) | `@container style()` | Firefox | Drops the block because the prelude does not parse |
+| `src/css/html.style.css:403` | `text-wrap: pretty` | Firefox (still missing at 162) | Uses normal line breaks |
+| `src/css/html.style.css:150` | `ui-monospace` | Chrome, Firefox (still missing) | Uses the next family in the stack |
+
+ADR-0008 states the rule in passing: one engine behind "is enough to
+disqualify a hard dependency, but not enough to disqualify a feature-detected
+enhancement." This record writes that rule down once, so each feature is not
+argued from scratch and the mission does not contradict what ships.
+
+## Decision
+
+A feature that is not Baseline at the floor may ship as an **enhancement** when
+all four of these hold.
+
+1. **An engine without the feature renders the page as it is today.** Three
+   mechanisms qualify:
+   - The engine ignores the declaration or at-rule.
+   - A positive `@supports (...)` guard wraps the enhancement.
+   - An earlier declaration falls back through the cascade:
+     `margin-block: 0.5em; margin-block: 1cap;`
+2. **Nothing is built to stand in for the feature.** No polyfill, no
+   JavaScript fallback, and no `@supports not (...)` block that re-creates the
+   effect another way. The fallback is the existing styles, never new code.
+3. **The feature is on the standards track and ships in at least one engine.**
+   In MDN browser-compat-data that means `standard_track: true`,
+   `deprecated: false`, and support with no prefix and no flag. A machine can
+   check this without reading a spec.
+4. **Each pinned release lists its enhancements separately** from its Baseline
+   features. A consumer can see what renders the same everywhere and what does
+   not.
+
+Rule 1 is the test. Rule 2 keeps it cheap: when the floor catches up, delete
+the guard and keep what it wrapped. If an engine renames or drops the feature,
+it stops applying and the page returns to today's rendering. Nothing breaks
+either way (principle 7).
+
+**`@supports` is allowed.** It is CSS, runs no script, and replaces nothing.
+A positive guard also marks enhancement code so that a search finds it, which
+fits principle 2. The limit is on what the unsupported engine gets (rule 2),
+not on the syntax.
+
+**Allowed does not mean wanted.** A feature must still solve a problem the
+project has. ADR-0010 found no use for style queries and shipped nothing.
+This rule removes one reason to refuse a feature. It adds no reason to adopt
+one.
+
+## What it admits
+
+Examples still short of an engine at the 2026 floor:
+
+- **Ignored, with no visible difference or a cosmetic one:** `text-wrap: pretty`,
+  the `ui-*` font families in a stack, `hanging-punctuation`,
+  `font-variant-emoji`, `corner-shape`, gap decorations, and color fonts served
+  per engine with `src: url() tech(color-COLRv1)`.
+- **Qualifies with a guard or a cascade fallback:** `@function` and `if()` in
+  derived tokens, when an earlier declaration gives today's value; container
+  scroll-state queries, whose block an engine without them drops.
+
+It still excludes:
+
+- `initial-letter` with a sized fallback for older engines. The fallback is
+  new code built for the feature (rule 2).
+- Prefixed-only features (rule 3).
+- Any feature whose absence leaves a component broken rather than unchanged
+  (rule 1). Anchor positioning was this case before the 2026 floor: without
+  it, a popover had no position, which is why ADR-0005 carried a script
+  fallback. That fallback is the kind of code rule 2 forbids.
+
+The layout-changing typography features the research note flagged (`text-box`,
+the root font units, the `@font-face` metric overrides) are Baseline at the
+2026 floor and need no rule.
+
+## Shadow-DOM components
+
+The rule holds inside a shadow root as written. A consumer cannot see or
+override guarded code there, but an engine without the feature still gets
+today's component, and rule 1 asks for nothing more. Every enhancement inside
+a component is listed in rule 4's release list in the same way.
+
+## Open: HTML and JavaScript
+
+This record covers CSS. CSS has one failure behavior: an engine drops what it
+does not parse. HTML and JavaScript do not have one:
+
+- An unknown HTML attribute is ignored, but an unknown value of a known
+  attribute can change behavior. An invalid `popover` value falls back to the
+  `manual` state, for example.
+- A JavaScript call to an API that does not exist throws. A feature check
+  that skips the enhancement could count as a guard under rule 1, but it adds
+  a code path to every component that uses it.
+
+The maintainer decides whether to extend the rule to either. Until then,
+components use only Baseline APIs.
+
+## What this changes
+
+If accepted:
+
+- Mission principle 6 and the "How to know it works" check gain the
+  enhancement category. The maintainer writes that text.
+- CLAUDE.md's "Browser Fallbacks" section ("Do NOT add extensive @supports
+  blocks") is reworded to permit positive guards under this record.
+- ADR-0004's yearly process gains a step: list the year's enhancements, and
+  move each one that reached Baseline into the Baseline list.
+- `text-wrap: pretty` and `ui-monospace` become the first listed enhancements.
+
+## Revisit when
+
+An enhancement that met rule 1 is found to break the page in an engine that
+lacks it. That would show the test is too weak to rely on.
