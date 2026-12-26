@@ -389,7 +389,6 @@ var Bt=0,M=class extends HTMLElement{static observedAttributes=["exclusive"];#t=
       align-items: center;
       gap: var(--hs-toggle-gap, var(--space-component, 0.5rem));
       cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
     }
 
     :host([disabled]) {

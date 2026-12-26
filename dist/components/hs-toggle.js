@@ -80,7 +80,6 @@ export class HsToggle extends LitElement {
       align-items: center;
       gap: var(--hs-toggle-gap, var(--space-component, 0.5rem));
       cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
     }
 
     :host([disabled]) {
