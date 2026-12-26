@@ -1541,50 +1541,58 @@
     }
   }
 
-  /* Card Grid */
+  /* The card grid, hero and feature grid change layout at their OWN width,
+     so none of them uses a container query: `@container` in a rule for the
+     container itself resolves against an ANCESTOR container (CLAUDE.md).
+     Each switch is intrinsic instead: `(N - 100%) * 999` is very large below
+     width N and negative above it, so a clamp() around it snaps from one
+     bound to the other at N. In grid tracks 100% is the element's own inline
+     size; in padding it is the containing block's. The container-type stays
+     for descendants to query. */
+
+  /* Card Grid - columns of at least 300px; exactly four past 1200px. */
   .card-grid {
     container-type: inline-size;
     display: grid;
     gap: var(--space-gutter);
-    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(
+        clamp(
+          (100% - 3 * var(--space-gutter)) / 4,
+          (1200px - 100%) * 999,
+          min(300px, 100%)
+        ),
+        1fr
+      )
+    );
   }
 
-  @container (inline-size > 1200px) {
-    .card-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-  /* Hero Section */
+  /* Hero Section - block padding grows by half past 768px. */
   .hero {
     container-type: inline-size;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding-block: var(--p-space-3xl);
+    padding-block: clamp(
+      var(--p-space-3xl),
+      (100% - 768px) * 999,
+      var(--p-space-3xl) * 1.5
+    );
     padding-inline: var(--space-gutter);
   }
 
-  @container (inline-size > 768px) {
-    .hero {
-      padding-block: calc(var(--p-space-3xl) * 1.5);
-    }
-  }
-
-  /* Hero Variants */
+  /* Hero Variants - one column, two past 768px. */
   .hero--split {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(clamp((100% - var(--space-gutter)) / 2, (768px - 100%) * 999, 100%), 1fr)
+    );
     gap: var(--space-gutter);
     text-align: start;
     align-items: center;
-  }
-
-  @container (inline-size > 768px) {
-    .hero--split {
-      grid-template-columns: 1fr 1fr;
-    }
   }
 
   /* Footer */
@@ -1636,24 +1644,23 @@
     }
   }
 
-  /* Feature Grid */
+  /* Feature Grid - one column, two past 600px, three past 1000px. The inner
+     clamp() is the one-to-two switch; the outer one takes over past 1000px. */
   .feature-grid {
     container-type: inline-size;
     display: grid;
     gap: var(--space-gutter);
-    grid-template-columns: 1fr;
-  }
-
-  @container (inline-size > 600px) {
-    .feature-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @container (inline-size > 1000px) {
-    .feature-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(
+        clamp(
+          (100% - 2 * var(--space-gutter)) / 3,
+          (1000px - 100%) * 999,
+          clamp((100% - var(--space-gutter)) / 2, (600px - 100%) * 999, 100%)
+        ),
+        1fr
+      )
+    );
   }
 }
 

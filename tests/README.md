@@ -107,6 +107,8 @@ tests/
 │   └── accessibility.spec.js   # Accessibility tests (axe-core)
 ├── atoms/
 │   └── atoms.spec.js           # Semantic HTML the atoms layer styles
+├── layout/
+│   └── organisms.spec.js       # Organism layouts that switch at their own width
 ├── types/
 │   └── usage.ts                # Consumer-style fixture for the generated .d.ts
 ├── components/
@@ -142,6 +144,12 @@ tests/
   `<blockquote>` that renders exactly like a `<p>` is the failure being guarded
 - Native widgets themed through `accent-color` rather than rebuilt, and `<meter>`
   deliberately keeping its own value-based colouring
+
+### Layout
+- `.card-grid`, `.feature-grid`, `.hero` and `.hero--split` change layout at
+  their own width, also inside a wider ancestor container. A self-query
+  (`@container` in a rule for the container itself) reads the ancestor
+  instead, which is the bug these guard against
 
 ### Components
 - Light-DOM components styled before their JavaScript defines them
