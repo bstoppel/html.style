@@ -22,10 +22,16 @@
  * input in the shadow root can only point at options that are in it too.
  *
  * The listbox is NOT a popover and is deliberately not in the top layer. It
- * sits directly under its input, so ordinary absolute positioning reaches it,
- * and CSS Anchor Positioning is not available at this project's browser floor
- * anyway — see docs/positioning.md. The trade is that an `overflow: hidden`
- * ancestor clips the list; the consumer controls that.
+ * sits directly under its input, so ordinary absolute positioning reaches it
+ * — see docs/positioning.md. The trade is that an `overflow: hidden` ancestor
+ * clips the list; the consumer controls that.
+ *
+ * The input is named by the `label` attribute, which renders a `<label for>`
+ * inside the shadow root. Without it, an outside `<label for>` or a wrapping
+ * `<label>` labels the host, not the input, because the association does not
+ * cross the shadow boundary. The input is then named from the host's labels
+ * through ARIA element reflection, which may point from a shadow root out to
+ * the document.
  *
  * Form participation goes through ElementInternals rather than a hidden input,
  * so the element submits its own value, resets with its form, and restores on
@@ -55,7 +61,8 @@ if (!customElements.get('hs-option')) {
  * @attr {string} name - Field name used when the form is submitted.
  * @attr {string} value - Value of the chosen option. Reflected.
  * @attr {string} label - Visible label. Rendered as a real `<label for>` inside
- *   the shadow root, where the association works.
+ *   the shadow root, where the association works. Without it, an outside
+ *   `<label for>` or a wrapping `<label>` names the input.
  * @attr {string} placeholder - Placeholder text for the input.
  * @attr {boolean} disabled - Inactive and removed from the tab order.
  * @attr {boolean} open - Whether the listbox is showing. Reflected.
@@ -283,6 +290,7 @@ export class HsCombobox extends LitElement {
   }
 
   #onFocus = () => {
+    this.#syncName();
     // Snapshot, so Escape can restore what was committed before this visit.
     this.#valueOnFocus = this.value;
   };
@@ -372,6 +380,22 @@ export class HsCombobox extends LitElement {
     this._query = null;
     this.#hide();
     this.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  updated() {
+    this.#syncName();
+  }
+
+  /**
+   * With no `label` attribute, name the input from the host's own labels. The
+   * labels list is live, but nothing announces a change to it, so this runs
+   * after every render and on focus, which is when a screen reader reads it.
+   */
+  #syncName() {
+    const input = this.renderRoot?.querySelector('input');
+    if (!input) return;
+    const labels = this.label ? [] : [...this.#internals.labels];
+    input.ariaLabelledByElements = labels.length > 0 ? labels : null;
   }
 
   formResetCallback() {
