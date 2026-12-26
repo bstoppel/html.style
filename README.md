@@ -106,7 +106,8 @@ html.style/
 ├── dist/                             # What you copy — everything below is generated
 │   ├── css/html.style.css            # Framework styles
 │   ├── js/
-│   │   ├── html.style.js             # Optional enhancements
+│   │   ├── html.style.js             # Optional enhancements, as an ES module
+│   │   ├── html.style.classic.js     # Same, as a classic script for file:// pages
 │   │   ├── html.style.components.js  # All components, one ES module bundle
 │   │   └── html.style.components.classic.js  # Same, for file:// pages
 │   ├── components/                   # Individual component modules
@@ -170,10 +171,14 @@ The `dist/` folder contains everything you need. Copy it to your project and sta
     <p>Start building with semantic HTML.</p>
     <button>Click Me</button>
   </main>
-  <script type="module" src="js/html.style.js"></script>
+  <script src="js/html.style.classic.js" defer></script>
 </body>
 </html>
 ```
+
+`html.style.classic.js` is a classic script, so the page also works opened
+from `file://`, where browsers block ES modules. To import `ThemeManager` from
+your own module, load `js/html.style.js` with `type="module"` instead.
 
 ### Using from npm
 

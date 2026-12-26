@@ -167,6 +167,30 @@ test.describe('Framework interop primitives', () => {
     expect(errors).toEqual([]);
   });
 
+  test('the starter works from file://, enhancement script included (#132)', async ({ page }) => {
+    // Mission principle 4: copy dist/, open index.html off disk, and it works.
+    // html.style.js used to load as a module here, which file:// blocks, so
+    // nothing in it ran.
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+
+    await page.emulateMedia({ colorScheme: 'light' });
+    const url = new URL('file://' + process.cwd() + '/dist/index.html');
+    await page.goto(url.href);
+
+    // The theme follows the system while the reader has made no choice. That
+    // listener lives in html.style.js, so it only fires if the script ran.
+    const scheme = () => page.evaluate(() => document.documentElement.style.colorScheme);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect.poll(scheme).toBe('dark');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect.poll(scheme).toBe('light');
+
+    await expect(page.locator('hs-toggle').first()).toHaveJSProperty('checked', true);
+    expect(errors).toEqual([]);
+  });
+
   test('works inside a form the framework owns', async ({ page }) => {
     await page.goto('/examples.html');
 

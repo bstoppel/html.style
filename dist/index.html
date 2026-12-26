@@ -28,11 +28,11 @@
   <meta name="twitter:description" content="Modern web standards-based CSS framework leveraging OKLCH colors, container queries, and semantic HTML">
   <meta name="twitter:image" content="https://example.com/og-image.png">
 
-  <!-- Favicons -->
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
+  <!-- Favicons. Relative paths, so they resolve from file:// and from a
+       subdirectory. Every floor browser renders the SVG favicon; to add PNG
+       and .ico fallbacks, see FAVICON_GENERATION.md in the source. -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
 
   <!-- Prevent Flash of Wrong Theme -->
   <script>
@@ -311,12 +311,11 @@
     </div>
   </footer>
 
-  <script type="module" src="js/html.style.js"></script>
-
-  <!-- The classic build rather than the module one, because this file is the
-       starter template: ES modules are blocked from file:// by CORS, so this is
-       what works when you copy dist/ and open the page straight off disk. Over
-       http:// either build works — see docs/frameworks.md. -->
+  <!-- The classic builds rather than the module ones, because this file is the
+       starter template: ES modules are blocked from file:// by CORS, so these
+       are what work when you copy dist/ and open the page straight off disk.
+       Over http:// either build works — see docs/frameworks.md. -->
+  <script src="js/html.style.classic.js" defer></script>
   <script src="js/html.style.components.classic.js" defer></script>
 </body>
 </html>
