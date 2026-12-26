@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { settled } from '../settled.js';
 
 /**
  * One test per acceptance scenario on #30, with the scenario name quoted in the
@@ -243,11 +244,13 @@ test.describe('hs-menu', () => {
   });
 
   test('no accessibility violations, open or closed', async ({ page }) => {
+    await settled(page);
     const closed = await new AxeBuilder({ page }).include('#menu-demo').analyze();
     expect(closed.violations).toEqual([]);
 
     await openMenu(page);
 
+    await settled(page);
     const open = await new AxeBuilder({ page }).include('#menu-demo').analyze();
     expect(open.violations).toEqual([]);
   });

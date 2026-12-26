@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { settled } from '../settled.js';
 
 test.describe('hs-alert (light DOM)', () => {
   test('is styled before its JavaScript defines it', async ({ page }) => {
@@ -455,6 +456,7 @@ test.describe('Component accessibility', () => {
     await page.emulateMedia({ colorScheme: 'light' });
     await page.goto('/examples.html');
 
+    await settled(page);
     const results = await new AxeBuilder({ page }).include('#custom-elements').analyze();
     expect(results.violations).toEqual([]);
   });
@@ -463,6 +465,7 @@ test.describe('Component accessibility', () => {
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto('/examples.html');
 
+    await settled(page);
     const results = await new AxeBuilder({ page }).include('#custom-elements').analyze();
     expect(results.violations).toEqual([]);
   });

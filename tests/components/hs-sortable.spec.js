@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { settled } from '../settled.js';
 
 /**
  * One test per acceptance scenario on #33, with the scenario name quoted in the
@@ -183,11 +184,13 @@ test.describe('hs-sortable', () => {
   });
 
   test('no accessibility violations, unsorted or sorted', async ({ page }) => {
+    await settled(page);
     const unsorted = await new AxeBuilder({ page }).include(demo).analyze();
     expect(unsorted.violations).toEqual([]);
 
     await control(page, 1).click();
 
+    await settled(page);
     const sorted = await new AxeBuilder({ page }).include(demo).analyze();
     expect(sorted.violations).toEqual([]);
   });

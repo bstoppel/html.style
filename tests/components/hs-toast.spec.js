@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { settled } from '../settled.js';
 
 /**
  * One test per acceptance scenario on #32, with the scenario name quoted in the
@@ -194,6 +195,7 @@ test.describe('hs-toast', () => {
   });
 
   test('no accessibility violations, empty or stacked', async ({ page }) => {
+    await settled(page);
     const empty = await new AxeBuilder({ page }).analyze();
     expect(empty.violations).toEqual([]);
 
@@ -202,9 +204,8 @@ test.describe('hs-toast', () => {
 
     // After the entrance animation. Scanned mid-fade, axe blends the text
     // against the page and reports a contrast failure that lasts 200ms and
-    // applies to every fade-in ever written.
-    await page.waitForTimeout(400);
-
+    // applies to every fade-in ever written. settled() waits for it.
+    await settled(page);
     const stacked = await new AxeBuilder({ page }).analyze();
     expect(stacked.violations).toEqual([]);
   });
