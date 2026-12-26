@@ -831,15 +831,6 @@ const newTheme = ThemeManager.toggle();
 ThemeManager.setTheme('dark');  // 'light', 'dark', or 'auto'
 ```
 
-### FormEnhancements
-
-```javascript
-import { FormEnhancements } from './js/html.style.js';
-
-// Add validation feedback
-FormEnhancements.init();
-```
-
 ### Other Modules
 
 - `SmoothScroll` - Smooth scrolling for skip links (respects `prefers-reduced-motion`)
