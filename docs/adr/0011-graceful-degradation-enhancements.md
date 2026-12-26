@@ -5,8 +5,7 @@
 > section 4 (MDN browser-compat-data at `7944de4`, 2026-12-25), and the
 > non-Baseline table in [browser-landings-2026.md](../research/browser-landings-2026.md).
 > Floor: Chrome 157, Firefox 162, Safari 27.3 (CLAUDE.md).
-> Status: Proposed. If accepted, mission principle 6 changes to match; the
-> maintainer writes that wording.
+> Status: Accepted. The maintainer updated mission principle 6 to match.
 
 Mission principle 6 says the floor rises once a year, to features that newly
 reached Baseline in all three engines ([ADR-0004](0004-yearly-standards-snapshot.md)).
@@ -31,7 +30,8 @@ argued from scratch and the mission does not contradict what ships.
 ## Decision
 
 A feature that is not Baseline at the floor may ship as an **enhancement** when
-all four of these hold.
+all four of these hold. The mission calls such a feature one that *safely
+degrades*.
 
 1. **An engine without the feature renders the page as it is today.** Three
    mechanisms qualify:
@@ -46,9 +46,11 @@ all four of these hold.
    In MDN browser-compat-data that means `standard_track: true`,
    `deprecated: false`, and support with no prefix and no flag. A machine can
    check this without reading a spec.
-4. **Each pinned release lists its enhancements separately** from its Baseline
-   features. A consumer can see what renders the same everywhere and what does
-   not.
+4. **The feature list for the year marks each enhancement separately** from
+   the Baseline features, with the reason it was adopted or skipped. A
+   consumer can see what renders the same everywhere and what does not. These
+   choices go in the list, not in decision records: each one expires when the
+   floor catches up.
 
 Rule 1 is the test. Rule 2 keeps it cheap: when the floor catches up, delete
 the guard and keep what it wrapped. If an engine renames or drops the feature,
@@ -98,7 +100,7 @@ override guarded code there, but an engine without the feature still gets
 today's component, and rule 1 asks for nothing more. Every enhancement inside
 a component is listed in rule 4's release list in the same way.
 
-## Open: HTML and JavaScript
+## HTML and JavaScript get their own records
 
 This record covers CSS. CSS has one failure behavior: an engine drops what it
 does not parse. HTML and JavaScript do not have one:
@@ -106,19 +108,15 @@ does not parse. HTML and JavaScript do not have one:
 - An unknown HTML attribute is ignored, but an unknown value of a known
   attribute can change behavior. An invalid `popover` value falls back to the
   `manual` state, for example.
-- A JavaScript call to an API that does not exist throws. A feature check
-  that skips the enhancement could count as a guard under rule 1, but it adds
-  a code path to every component that uses it.
+- A JavaScript call to an API that does not exist throws.
 
-The maintainer decides whether to extend the rule to either. Until then,
-components use only Baseline APIs.
+Each gets a separate decision record. Until one is accepted, components use
+only Baseline HTML and JavaScript APIs.
 
 ## What this changes
 
-If accepted:
-
-- Mission principle 6 and the "How to know it works" check gain the
-  enhancement category. The maintainer writes that text.
+- Mission principle 6, the vision, and the "How to know it works" check
+  include features that safely degrade. Done with this record.
 - CLAUDE.md's "Browser Fallbacks" section ("Do NOT add extensive @supports
   blocks") is reworded to permit positive guards under this record.
 - ADR-0004's yearly process gains a step: list the year's enhancements, and

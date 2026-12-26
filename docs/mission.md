@@ -37,8 +37,9 @@ write. The result is a correct page that lasts.
 year.**
 
 The web platform gains new features every year, and html.style moves with it.
-It adopts each standard as soon as every browser engine ships it. It works with
-the browser and never against it.
+It adopts each standard as soon as it can safely do so: when every browser
+engine ships it, or earlier if it safely degrades. It works with the browser
+and never against it.
 
 On December 31, the work of that year becomes its pinned release, and the next
 year starts from it. [ADR-0004](adr/0004-yearly-standards-snapshot.md) defines
@@ -54,8 +55,10 @@ Check two things every year:
 
 1. A pinned release for the year exists, and it was published by December 31.
 2. The release adopts the standards that every browser engine shipped that
-   year. Where it does not adopt one, a decision record says why.
-   [ADR-0010](adr/0010-container-style-queries.md) is an example.
+   year, plus the features that safely degrade. The feature list for the year
+   records each feature that the release adopts or skips, and the reason.
+   [browser-landings-2026.md](research/browser-landings-2026.md) is the list
+   for 2026.
 
 ## Principles
 
@@ -84,10 +87,14 @@ Each principle links to the record that explains it.
    JavaScript.
    Source: [ADR-0003](adr/0003-overridable-design-system.md).
 6. **Modern standards only.** html.style uses no polyfills. The browser floor
-   rises once a year, to the features that newly reached Baseline. Baseline
-   means that all three browser engines ship the feature: Blink, Gecko, and
-   WebKit.
+   is the last release of each browser in a year. It rises every year, and
+   html.style does not choose it. html.style then uses the features that are
+   Baseline at the browser floor, plus the features that safely degrade.
+   Baseline means that all three browser engines ship the feature: Blink,
+   Gecko, and WebKit. A feature safely degrades when a browser without it
+   shows the page as it was before, and no code stands in for it.
    Sources: [ADR-0004](adr/0004-yearly-standards-snapshot.md),
+   [ADR-0011](adr/0011-graceful-degradation-enhancements.md),
    [CLAUDE.md](../CLAUDE.md#browser-support-2026-baseline).
 7. **Delete-key friendly.** Include only what is essential. When you are not
    sure, choose the option that is cheaper to undo.
@@ -105,7 +112,7 @@ unless you have new information.
 | BEM child classes such as `.card__title` | Flat names are easier to read and predict | [CLAUDE.md](../CLAUDE.md#do-not) |
 | A component that replaces a working native element | The platform already gives behavior, accessibility, and form support | [CLAUDE.md](../CLAUDE.md#do-not) |
 | Runtime dependencies other than Lit | Each dependency is a cost for every user | [CONTRIBUTING.md](../CONTRIBUTING.md#what-we-dont-accept) |
-| Polyfills | The floor moves forward instead | [CLAUDE.md](../CLAUDE.md#browser-fallbacks) |
+| Polyfills, including a fallback built to stand in for a feature that safely degrades | The floor moves forward instead. A feature that safely degrades needs no stand-in | [CLAUDE.md](../CLAUDE.md#browser-fallbacks), [ADR-0011](adr/0011-graceful-degradation-enhancements.md) |
 | Width-based media queries | Components respond to their container, not the viewport | [CLAUDE.md](../CLAUDE.md#container-queries-not-media-queries) |
 | Color formats other than OKLCH | OKLCH gives even lightness steps and wide gamut | [CONTRIBUTING.md](../CONTRIBUTING.md#what-we-dont-accept) |
 | Build-time complexity without a clear benefit | The main path has no build step | [CONTRIBUTING.md](../CONTRIBUTING.md#what-we-dont-accept) |
