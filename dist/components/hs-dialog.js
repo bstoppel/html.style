@@ -129,4 +129,4 @@ export class HsDialog extends HTMLElement {
   };
 }
 
-customElements.define('hs-dialog', HsDialog);
+if (!customElements.get('hs-dialog')) customElements.define('hs-dialog', HsDialog);

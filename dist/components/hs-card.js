@@ -36,4 +36,4 @@
  */
 export class HsCard extends HTMLElement {}
 
-customElements.define('hs-card', HsCard);
+if (!customElements.get('hs-card')) customElements.define('hs-card', HsCard);

@@ -215,4 +215,4 @@ export class HsToggle extends LitElement {
   }
 }
 
-customElements.define('hs-toggle', HsToggle);
+if (!customElements.get('hs-toggle')) customElements.define('hs-toggle', HsToggle);

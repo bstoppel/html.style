@@ -439,4 +439,4 @@ export class HsCombobox extends LitElement {
   }
 }
 
-customElements.define('hs-combobox', HsCombobox);
+if (!customElements.get('hs-combobox')) customElements.define('hs-combobox', HsCombobox);

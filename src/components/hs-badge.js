@@ -24,4 +24,4 @@
  */
 export class HsBadge extends HTMLElement {}
 
-customElements.define('hs-badge', HsBadge);
+if (!customElements.get('hs-badge')) customElements.define('hs-badge', HsBadge);

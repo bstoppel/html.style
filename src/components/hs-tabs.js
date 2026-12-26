@@ -253,4 +253,4 @@ export class HsTabs extends LitElement {
   }
 }
 
-customElements.define('hs-tabs', HsTabs);
+if (!customElements.get('hs-tabs')) customElements.define('hs-tabs', HsTabs);

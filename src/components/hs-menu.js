@@ -487,4 +487,4 @@ export class HsMenu extends LitElement {
   }
 }
 
-customElements.define('hs-menu', HsMenu);
+if (!customElements.get('hs-menu')) customElements.define('hs-menu', HsMenu);
