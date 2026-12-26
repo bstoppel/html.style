@@ -81,6 +81,7 @@ npm run types:check    # Compile the generated .d.ts against a consumer fixture
 - **A build step is acceptable inside another framework** (React, Vue, Solid, Svelte), where the consumer already has one.
 - **No build step is not the same as no server.** ES modules are blocked from `file://` by CORS, so a page opened off disk cannot load a `type="module"` script at all. Components therefore ship a classic-script build alongside the module bundle; that is the one that works from `file://`.
 - This is why components ship three ways: an ES module bundle with Lit inlined, a classic-script bundle for `file://`, and unbundled modules for consumers who bundle. Never point a browser at `dist/components/*.js` directly — those import `lit` by bare specifier.
+- **Every script the starter loads has a classic build.** The starter pages load classic scripts only, so they work from `file://`. A module build may ship beside it for consumers who import from it.
 
 ### Color System: OKLCH
 All colors use OKLCH format for:
