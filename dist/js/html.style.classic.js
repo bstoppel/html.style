@@ -118,29 +118,47 @@
       const nav1 = getSlot("nav1", "Features");
       const nav2 = getSlot("nav2", "Components");
       const nav3 = getSlot("nav3", "Docs");
-      this.innerHTML = `
-      <header class="site-header">
-        <div class="center">
-          <div class="cluster" style="justify-content: space-between;">
-            <div>
-              <h1 style="margin: 0; font-size: var(--text-heading-lg);">${title}</h1>
-              <p style="margin: 0; font-size: var(--text-small); color: var(--color-text-secondary);">
-                ${subtitle}
-              </p>
-            </div>
-
-            <nav class="site-nav" aria-label="Main navigation">
-              <ul>
-                <li><a href="#features">${nav1}</a></li>
-                <li><a href="#components">${nav2}</a></li>
-                <li><a href="#docs">${nav3}</a></li>
-              </ul>
-            </nav>
-          </div>
-        </div>
-      </header>
-    `;
+      const h = (tag, attributes, ...children) => {
+        const node = document.createElement(tag);
+        for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+        node.append(...children);
+        return node;
+      };
+      const item = (href, text) => h("li", {}, h("a", { href }, text));
+      this.replaceChildren(
+        h(
+          "header",
+          { class: "site-header" },
+          h(
+            "div",
+            { class: "center" },
+            h(
+              "div",
+              { class: "cluster", style: "justify-content: space-between;" },
+              h(
+                "div",
+                {},
+                h("h1", { style: "margin: 0; font-size: var(--text-heading-lg);" }, title),
+                h("p", { style: "margin: 0; font-size: var(--text-small); color: var(--color-text-secondary);" }, subtitle)
+              ),
+              h(
+                "nav",
+                { class: "site-nav", "aria-label": "Main navigation" },
+                h(
+                  "ul",
+                  {},
+                  item("#features", nav1),
+                  item("#components", nav2),
+                  item("#docs", nav3)
+                )
+              )
+            )
+          )
+        )
+      );
     }
   };
-  customElements.define("site-header", SiteHeader);
+  if (!customElements.get("site-header")) {
+    customElements.define("site-header", SiteHeader);
+  }
 })();

@@ -7,12 +7,13 @@
  * behaviour the platform lacks — reading the stored preference, flipping
  * `color-scheme`, and keeping its pressed state honest.
  *
- * This replaces a pattern the README used to document and which never worked:
+ * This replaces wiring a plain button to ThemeManager from a classic script,
+ * which never worked:
  *
- *   <button onclick="ThemeManager.toggle()">Toggle Theme</button>
+ *   button.addEventListener('click', () => ThemeManager.toggle());
  *
- * ThemeManager is a module export, not a global, so an inline handler can never
- * see it. A custom element has no such problem.
+ * ThemeManager is a module export, not a global, so only a module that imports
+ * it can call it. A custom element has no such problem.
  *
  *   <hs-theme-toggle></hs-theme-toggle>
  */

@@ -110,7 +110,9 @@ tests/
 ├── types/
 │   └── usage.ts                # Consumer-style fixture for the generated .d.ts
 ├── components/
-│   └── components.spec.js      # Web component behaviour and a11y
+│   ├── components.spec.js      # Web component behaviour and a11y
+│   ├── csp.spec.js             # Starter and every component under a strict CSP (ADR-0015)
+│   └── html-style-js.spec.js   # The optional enhancement script, html.style.js
 ├── performance/
 │   └── web-vitals.spec.js      # Core Web Vitals tests
 └── settled.js                  # Waits for animations to finish; call before every axe scan

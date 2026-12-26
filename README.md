@@ -108,6 +108,7 @@ html.style/
 │   ├── js/
 │   │   ├── html.style.js             # Optional enhancements, as an ES module
 │   │   ├── html.style.classic.js     # Same, as a classic script for file:// pages
+│   │   ├── html.style.theme.js       # Applies the stored theme before first paint
 │   │   ├── html.style.components.js  # All components, one ES module bundle
 │   │   └── html.style.components.classic.js  # Same, for file:// pages
 │   ├── components/                   # Individual component modules

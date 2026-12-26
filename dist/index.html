@@ -34,19 +34,10 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="site.webmanifest">
 
-  <!-- Prevent Flash of Wrong Theme -->
-  <script>
-    (function() {
-      const theme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-      if (theme) {
-        document.documentElement.style.colorScheme = theme;
-      } else if (prefersDark) {
-        document.documentElement.style.colorScheme = 'dark';
-      }
-    })();
-  </script>
+  <!-- Prevent Flash of Wrong Theme. A classic, blocking script in a file,
+       not inline, so the page works under a strict Content Security Policy
+       and from file://. -->
+  <script src="js/html.style.theme.js"></script>
 
   <link rel="stylesheet" href="css/html.style.css">
 
