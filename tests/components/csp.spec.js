@@ -56,6 +56,22 @@ async function enforce(page, fixtures = {}) {
 }
 
 /**
+ * Remove inline <script> elements and inline event handlers. One pass can
+ * leave a new match behind (removing the inner part of `<scr<script></script>ipt>`
+ * joins the outer part into a new tag), so repeat until nothing changes.
+ */
+function stripInlineScripts(html) {
+  let previous;
+  do {
+    previous = html;
+    html = html
+      .replace(/<script(?![^>]*\ssrc=)[^>]*>[\s\S]*?<\/script\s*>/gi, '')
+      .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+  } while (html !== previous);
+  return html;
+}
+
+/**
  * Prove the policy is really in force, so a passing test cannot mean the
  * header never arrived. Run it last: the refusal is itself a violation.
  */
@@ -98,10 +114,7 @@ test.describe('Strict CSP and Trusted Types (ADR-0015)', () => {
       '/csp-components.html': {
         from: '/examples.html',
         transform: (html) =>
-          html
-            .replace(/<script(?![^>]*\ssrc=)[^>]*>[\s\S]*?<\/script>/g, '')
-            .replace(/\son[a-z]+="[^"]*"/g, '')
-            .replace(
+          stripInlineScripts(html).replace(
               '</body>',
               `<site-header><span slot="title">&lt;img src=x&gt;</span></site-header>
               <script src="js/html.style.classic.js" defer></script>
