@@ -6,6 +6,11 @@
 > non-Baseline table in [browser-landings-2026.md](../research/browser-landings-2026.md).
 > Floor: Chrome 157, Firefox 162, Safari 27.3 (CLAUDE.md).
 > Status: Accepted. The maintainer updated mission principle 6 to match.
+> Amended 12/26/2026: rule 1 covers the accessibility tree and names
+> negotiation; rule 3 covers file formats; prefixed properties are not
+> allowed. HTML and JavaScript have their own records:
+> [ADR-0013](0013-html-features-that-safely-degrade.md) and
+> [ADR-0014](0014-javascript-features-that-safely-degrade.md).
 
 Mission principle 6 says the floor rises once a year, to features that newly
 reached Baseline in all three engines ([ADR-0004](0004-yearly-standards-snapshot.md)).
@@ -33,19 +38,30 @@ A feature that is not Baseline at the floor may ship as an **enhancement** when
 all four of these hold. The mission calls such a feature one that *safely
 degrades*.
 
-1. **An engine without the feature renders the page as it is today.** Three
-   mechanisms qualify:
-   - The engine ignores the declaration or at-rule.
+1. **A browser without the feature renders the page as it is today.** "The
+   page" includes the accessibility tree. A feature whose absence loses a
+   role, a state, or an accessible name does not qualify, even when the page
+   looks the same. Four mechanisms qualify:
+   - The browser ignores the declaration or at-rule.
    - A positive `@supports (...)` guard wraps the enhancement.
    - An earlier declaration falls back through the cascade:
-     `margin-block: 0.5em; margin-block: 1cap;`
+     `margin-block: 0.5em; margin-block: 1cap;`. This works only for a
+     declaration that the browser rejects at parse time.
+   - **Negotiation.** The page lists more than one resource, and the browser
+     uses the first one it supports: an `@font-face` `src` list with
+     `tech()` or `format()`, a `font-family` stack, or `image-set()` with
+     `type()`. The last entry must be one that every browser at the floor
+     supports.
 2. **Nothing is built to stand in for the feature.** No polyfill, no
    JavaScript fallback, and no `@supports not (...)` block that re-creates the
    effect another way. The fallback is the existing styles, never new code.
-3. **The feature is on the standards track and ships in at least one engine.**
-   In MDN browser-compat-data that means `standard_track: true`,
+3. **The feature is on the standards track and ships in at least one
+   browser.** In MDN browser-compat-data that means `standard_track: true`,
    `deprecated: false`, and support with no prefix and no flag. A machine can
-   check this without reading a spec.
+   check this without reading a spec. For a file format (image, font, audio,
+   or video), BCD's flag does not apply: it marks JPEG XL and ICO
+   `standard_track: false`. A format qualifies when an ISO, W3C, or IETF
+   standard defines it, or when IANA registers its media type.
 4. **The feature list for the year marks each enhancement separately** from
    the Baseline features, with the reason it was adopted or skipped. A
    consumer can see what renders the same everywhere and what does not. These
@@ -56,6 +72,11 @@ Rule 1 is the test. Rule 2 keeps it cheap: when the floor catches up, delete
 the guard and keep what it wrapped. If an engine renames or drops the feature,
 it stops applying and the page returns to today's rendering. Nothing breaks
 either way (principle 7).
+
+**Prefixed properties are not allowed.** html.style writes no vendor-prefixed
+property or value, not even as an alias next to the standard one. A feature
+that a browser at the floor supports only with a prefix is not Baseline, and
+it fails rule 3. This keeps one rule that an agent can check with a search.
 
 **`@supports` is allowed.** It is CSS, runs no script, and replaces nothing.
 A positive guard also marks enhancement code so that a search finds it, which
@@ -105,18 +126,13 @@ override guarded code there, but an engine without the feature still gets
 today's component, and rule 1 asks for nothing more. Every enhancement inside
 a component is listed in rule 4's release list in the same way.
 
-## HTML and JavaScript get their own records
+## HTML and JavaScript
 
-This record covers CSS. CSS has one failure behavior: an engine drops what it
-does not parse. HTML and JavaScript do not have one:
-
-- An unknown HTML attribute is ignored, but an unknown value of a known
-  attribute can change behavior. An invalid `popover` value falls back to the
-  `manual` state, for example.
-- A JavaScript call to an API that does not exist throws.
-
-Each gets a separate decision record. Until one is accepted, components use
-only Baseline HTML and JavaScript APIs.
+This record covers CSS. CSS has one failure behavior: a browser drops what it
+does not parse. HTML and JavaScript fail in other ways, so each has its own
+record: [ADR-0013](0013-html-features-that-safely-degrade.md) for HTML and
+[ADR-0014](0014-javascript-features-that-safely-degrade.md) for JavaScript.
+Both use rules 2 to 4 of this record and replace rule 1 with their own test.
 
 ## What this changes
 

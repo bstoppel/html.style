@@ -68,7 +68,9 @@ npm run types:check    # Compile the generated .d.ts against a consumer fixture
 - Chrome/Edge 159+, Firefox 162+, Safari 27.3+
 - Baseline features: Container Queries, OKLCH, light-dark(), Cascade Layers, Relative Color Syntax, Anchor Positioning, `<dialog closedby>`, `popover="hint"`, `contrast-color()`, `field-sizing`, typed `attr()`
 - The floor is the last stable release of each browser in the year, per [ADR-0012](docs/adr/0012-floor-is-last-release-of-year.md). html.style does not choose it. For 2026 that is Chrome and Edge 159, Firefox 162, and Safari 27.3. Raising it from Chrome 131 / Firefox 133 / Safari 18 deleted the script fallbacks for anchor positioning, `closedby`, and `popover="hint"`; [docs/research/browser-landings-2026.md](docs/research/browser-landings-2026.md) has the 2026 data
-- A feature that is not Baseline at the floor may ship if it safely degrades, per [ADR-0011](docs/adr/0011-graceful-degradation-enhancements.md) (CSS only, for now)
+- Baseline at the floor means every floor browser (Chrome, Edge, Firefox, Safari) ships the feature turned on, not every engine ([ADR-0012](docs/adr/0012-floor-is-last-release-of-year.md))
+- A feature that is not Baseline at the floor may ship if it safely degrades: [ADR-0011](docs/adr/0011-graceful-degradation-enhancements.md) (CSS), [ADR-0013](docs/adr/0013-html-features-that-safely-degrade.md) (HTML), [ADR-0014](docs/adr/0014-javascript-features-that-safely-degrade.md) (JavaScript). New JavaScript syntax must always be Baseline. No vendor-prefixed properties, not even as aliases
+- Every platform area is tracked yearly in [docs/standards/](docs/standards/README.md), not only HTML, CSS, and JavaScript
 - Do not state the floor as a version count ("current - 4"): Chrome and Firefox ship majors ~4-weekly, Safari annually, and Safari's numbering jumped 18 to 26 in 2025
 - Component APIs (Declarative Shadow DOM, `ElementInternals`, form-associated custom elements) all reached support well below this floor - the component layer needs no floor change
 - No polyfills
@@ -285,6 +287,7 @@ Do NOT add polyfills, or a fallback built to stand in for a missing feature. A p
 - Add JavaScript for things CSS or semantic HTML can handle
 - Reimplement a platform element instead of wrapping one - a `<div>` with `role="button"`, a custom focus ring, a hidden input standing in for `ElementInternals`
 - Name by appearance (`--blue-500`) - name by role (`--color-action-primary`)
+- Write inline scripts, inline event handlers (`onclick=`), or HTML string sinks (`innerHTML`, `insertAdjacentHTML`, `unsafeHTML`). Everything shipped works under a strict CSP and Trusted Types ([ADR-0015](docs/adr/0015-strict-csp-and-trusted-types.md))
 
 ## Files to Understand
 

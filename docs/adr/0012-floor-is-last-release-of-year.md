@@ -20,7 +20,6 @@ and html.style follows them.
 that calendar year.** html.style does not choose it.
 
 - **Browsers:** Chrome, Edge, Firefox, and Safari, desktop and mobile.
-  Engines still count as ADR-0004 says: Chrome and Edge are one engine.
 - **Source:** the `release_date` of each stable release in MDN
   browser-compat-data, read when the final PRs of the year are prepared.
   ADR-0004's amendment already moves the stated floor into those PRs.
@@ -29,6 +28,14 @@ that calendar year.** html.style does not choose it.
   it. The pinned release does not change after it ships.
 - **The floor always moves.** ADR-0004's rule "if no feature qualifies, the
   floor holds" no longer applies.
+
+**Baseline at the floor means every browser at the floor ships the feature
+and turns it on.** This replaces ADR-0004's "three independent engines, not
+three browsers". Engines still matter for counting how widely a feature is
+implemented, but visitors use browsers, and a browser can turn off what its
+engine ships. Edge turns off JPEG XL, which Blink ships. Under the engine
+count, JPEG XL would be Baseline, and an Edge visitor would see a broken
+image. web-features computes Baseline the same way, per browser.
 
 Inside that floor, html.style uses the features that are Baseline at the floor,
 plus the features that safely degrade
@@ -71,8 +78,9 @@ before the final publish, it becomes the 2026 floor for Safari.
 - CLAUDE.md's "Browser Support" section states the 2026 floor as Chrome and
   Edge 159, Firefox 162, and Safari 27.3, with this record as the reason.
 - ADR-0004 keeps its cadence, lock date, versioning, and npm mechanics. Its
-  "criterion for what moves the floor" paragraph and the "If no feature
-  qualifies" paragraph are replaced by this record.
+  "criterion for what moves the floor", "Baseline here means three
+  independent engines", and "If no feature qualifies" paragraphs are replaced
+  by this record.
 
 ## Revisit when
 

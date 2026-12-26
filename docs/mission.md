@@ -37,8 +37,21 @@ write. The result is a correct page that lasts.
 year.**
 
 The web platform gains new features every year, and html.style moves with it.
-It adopts each standard as soon as it can safely do so: when every browser
-engine ships it, or earlier if it safely degrades. It works with the browser
+The modern web platform includes:
+
+- HTML, with accessibility
+- CSS
+- JavaScript and Web APIs
+- typography and internationalization
+- fonts, images, audio and video, and SVG
+- user preferences and media features
+- input and devices
+- navigation and transitions
+- printing
+- delivery, security and privacy, and installability
+
+html.style adopts each standard as soon as it can safely do so: when every
+browser ships it, or earlier if it safely degrades. It works with the browser
 and never against it.
 
 On December 31, the work of that year becomes its pinned release, and the next
@@ -57,8 +70,7 @@ Check two things every year:
 2. The release adopts the standards that every browser engine shipped that
    year, plus the features that safely degrade. The feature list for the year
    records each feature that the release adopts or skips, and the reason.
-   [browser-landings-2026.md](research/browser-landings-2026.md) is the list
-   for 2026.
+   [docs/standards/2026.md](standards/2026.md) is the list for 2026.
 
 ## Principles
 
@@ -90,11 +102,12 @@ Each principle links to the record that explains it.
    is the last release of each browser in a year. It rises every year, and
    html.style does not choose it. html.style then uses the features that are
    Baseline at the browser floor, plus the features that safely degrade.
-   Baseline means that all three browser engines ship the feature: Blink,
-   Gecko, and WebKit. A feature safely degrades when a browser without it
+   Baseline means that every browser at the floor ships the feature and
+   turns it on: Chrome, Edge, Firefox, and Safari. A feature safely degrades when a browser without it
    shows the page as it was before, and no code stands in for it.
    Sources: [ADR-0004](adr/0004-yearly-standards-snapshot.md),
    [ADR-0011](adr/0011-graceful-degradation-enhancements.md),
+   [ADR-0012](adr/0012-floor-is-last-release-of-year.md),
    [CLAUDE.md](../CLAUDE.md#browser-support-2026-baseline).
 7. **Delete-key friendly.** Include only what is essential. When you are not
    sure, choose the option that is cheaper to undo.
