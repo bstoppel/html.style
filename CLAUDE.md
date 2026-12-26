@@ -65,9 +65,10 @@ npm run types:check    # Compile the generated .d.ts against a consumer fixture
 ## Key Technical Decisions
 
 ### Browser Support (2026 Baseline)
-- Chrome/Edge 157+, Firefox 162+, Safari 27.3+
+- Chrome/Edge 159+, Firefox 162+, Safari 27.3+
 - Baseline features: Container Queries, OKLCH, light-dark(), Cascade Layers, Relative Color Syntax, Anchor Positioning, `<dialog closedby>`, `popover="hint"`, `contrast-color()`, `field-sizing`, typed `attr()`
-- Floor is set by what became Baseline in December 2026: anchor positioning (Chrome 157 / Firefox 162) and `closedby` with `popover="hint"` (Safari 27.3). Raising it deleted the script fallbacks for all three. Each year's lock raises the floor again, per [ADR-0004](docs/adr/0004-yearly-standards-snapshot.md); [docs/research/browser-landings-2026.md](docs/research/browser-landings-2026.md) has the 2026 data
+- The floor is the last stable release of each browser in the year, per [ADR-0012](docs/adr/0012-floor-is-last-release-of-year.md). html.style does not choose it. For 2026 that is Chrome and Edge 159, Firefox 162, and Safari 27.3. Raising it from Chrome 131 / Firefox 133 / Safari 18 deleted the script fallbacks for anchor positioning, `closedby`, and `popover="hint"`; [docs/research/browser-landings-2026.md](docs/research/browser-landings-2026.md) has the 2026 data
+- A feature that is not Baseline at the floor may ship if it safely degrades, per [ADR-0011](docs/adr/0011-graceful-degradation-enhancements.md) (CSS only, for now)
 - Do not state the floor as a version count ("current - 4"): Chrome and Firefox ship majors ~4-weekly, Safari annually, and Safari's numbering jumped 18 to 26 in 2025
 - Component APIs (Declarative Shadow DOM, `ElementInternals`, form-associated custom elements) all reached support well below this floor - the component layer needs no floor change
 - No polyfills
@@ -271,7 +272,7 @@ Use minimal fallbacks only for critical features:
   --color: oklch(0.6 0.18 260); /* Modern */
 }
 ```
-Do NOT add extensive @supports blocks or polyfills.
+Do NOT add polyfills, or a fallback built to stand in for a missing feature. A positive `@supports (...)` guard around a feature that safely degrades is allowed ([ADR-0011](docs/adr/0011-graceful-degradation-enhancements.md)).
 
 ### HTML
 - Semantic elements first (articles, sections, headers)

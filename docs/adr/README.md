@@ -17,6 +17,7 @@ for why this exists.
 | [0009](0009-register-property-brand-hue.md) | Register @property for --p-brand-hue | Accepted | [#73](https://github.com/bstoppel/html.style/issues/73) |
 | [0010](0010-container-style-queries.md) | Container style queries | Accepted | [#75](https://github.com/bstoppel/html.style/issues/75) |
 | [0011](0011-graceful-degradation-enhancements.md) | Enhancements that degrade to today's page | Accepted | — |
+| [0012](0012-floor-is-last-release-of-year.md) | The browser floor is the last release of the year | Accepted | — |
 
 ADR-0005 predates this directory and has real cross-references — README,
 several component source files, a test file — so it stays at

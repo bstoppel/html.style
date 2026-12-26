@@ -1,7 +1,8 @@
 # Yearly standards snapshot
 
 > Decision record for [#61](https://github.com/bstoppel/html.style/issues/61).
-> Status: Accepted.
+> Status: Accepted. The floor criterion is replaced by
+> [ADR-0012](0012-floor-is-last-release-of-year.md).
 
 CLAUDE.md states the browser floor — currently "2026 Baseline" — as a fixed
 fact. Nothing says what happens in 2027, or any year after: whether the floor
