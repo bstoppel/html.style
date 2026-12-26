@@ -75,15 +75,20 @@ Examples still short of an engine at the 2026 floor:
   the `ui-*` font families in a stack, `hanging-punctuation`,
   `font-variant-emoji`, `corner-shape`, gap decorations, and color fonts served
   per engine with `src: url() tech(color-COLRv1)`.
-- **Qualifies with a guard or a cascade fallback:** `@function` and `if()` in
-  derived tokens, when an earlier declaration gives today's value; container
-  scroll-state queries, whose block an engine without them drops.
+- **Qualifies because the engine drops the block:** container scroll-state
+  queries.
 
 It still excludes:
 
 - `initial-letter` with a sized fallback for older engines. The fallback is
   new code built for the feature (rule 2).
 - Prefixed-only features (rule 3).
+- `@function` and `if()` in a custom property. A custom property accepts any
+  value when the browser parses it, so an unsupported function only fails at
+  computed-value time. The earlier declaration has already lost the cascade,
+  and the property becomes invalid: in Firefox, fills built from the token
+  turn transparent. A cascade fallback only works for a declaration that the
+  engine rejects at parse time (rule 1).
 - Any feature whose absence leaves a component broken rather than unchanged
   (rule 1). Anchor positioning was this case before the 2026 floor: without
   it, a popover had no position, which is why ADR-0005 carried a script
