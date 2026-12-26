@@ -500,9 +500,10 @@ Fires `change` when the value changes, plus `hs-open` and `hs-close`. Exposes
 `::part(option-active)`.
 
 The listbox is deliberately **not** a popover and not in the top layer. It sits
-directly under its input, so ordinary absolute positioning reaches it. CSS
-Anchor Positioning is Baseline at the floor, but the list needs no top layer,
-so plain positioning stays simpler — see [docs/positioning.md](docs/positioning.md). The trade is that an
+directly under its input, so ordinary absolute positioning reaches it. It was
+built this way when CSS Anchor Positioning was above the floor. Anchor
+positioning is now Baseline, so moving the list to it is open work — see
+[docs/positioning.md](docs/positioning.md). The trade is that an
 `overflow: hidden` ancestor clips the list; you control that.
 
 ### hs-menu
