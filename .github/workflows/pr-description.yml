@@ -7,6 +7,9 @@ name: PR description
 # The repository ruleset requires it. GitHub holds this workflow for approval
 # after a push made with GITHUB_TOKEN, so on a dispatched run pr-pipeline.yml
 # calls it instead.
+#
+# A pull request can show both a check and a commit status with this name. That
+# is intended; the comment at createCommitStatus says why.
 
 on:
   pull_request:
@@ -40,7 +43,9 @@ jobs:
         with:
           script: |
             const { data: pull } = await github.rest.pulls.get({ ...context.repo, pull_number: Number(process.env.PR) });
-            // Dependabot writes its own descriptions.
+            // Dependabot writes its own descriptions. This is not a condition on
+            // the job, because a called run's event has no pull request to test,
+            // and a skipped job could not post the status that the ruleset needs.
             const isBot = pull.user.type === 'Bot';
 
             // Comments go first: the template's hints name what is looked for.

@@ -31,15 +31,15 @@ name: PR pipeline
 # weekly limits, not API credit.
 #
 # `result` (check name "Pipeline result") is a required status check, and so is
-# "PR description" from pr-description.yml. A repository ruleset on main sets both. Merging stays manual: merging to main deploys the
-# site.
+# "PR description" from pr-description.yml. A repository ruleset on main sets
+# both. Merging stays manual: merging to main deploys the site.
 
 on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
-  # Fixes are pushed with GITHUB_TOKEN, and its pushes never trigger
-  # `pull_request`. A dispatch is the one event GITHUB_TOKEN can start.
+  # Fixes are pushed with GITHUB_TOKEN, and GitHub holds the `pull_request` runs
+  # of such a push until a person approves them. A dispatched run starts at once.
   workflow_dispatch:
     inputs:
       pr:
@@ -181,6 +181,8 @@ jobs:
 
   # GitHub holds pr-description.yml after a push made with GITHUB_TOKEN, and
   # the ruleset requires its result. On other runs it starts by itself.
+  # An edit to the description can cancel this job. That is harmless: `result`
+  # does not wait for it, and the edit's own run posts the status.
   description:
     name: Description
     needs: context
