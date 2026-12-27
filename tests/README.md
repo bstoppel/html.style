@@ -107,6 +107,8 @@ tests/
 │   └── accessibility.spec.js   # Accessibility tests (axe-core)
 ├── atoms/
 │   └── atoms.spec.js           # Semantic HTML the atoms layer styles
+├── layout/
+│   └── organisms.spec.js       # Organism layouts that switch at their own width
 ├── types/
 │   └── usage.ts                # Consumer-style fixture for the generated .d.ts
 ├── components/
@@ -143,6 +145,12 @@ tests/
 - Native widgets themed through `accent-color` rather than rebuilt, and `<meter>`
   deliberately keeping its own value-based colouring
 
+### Layout
+- `.card-grid`, `.feature-grid`, `.hero` and `.hero--split` change layout at
+  their own width, also inside a wider ancestor container. A self-query
+  (`@container` in a rule for the container itself) reads the ancestor
+  instead, which is the bug these guard against
+
 ### Components
 - Light-DOM components styled before their JavaScript defines them
 - Dismiss behaviour, cancelable events, and role handling
@@ -152,9 +160,9 @@ tests/
 - axe scan of the component section in both colour schemes
 - The custom elements manifest documents every registered element and its
   public API (parts, attributes, slots)
-- Anchor positioning on both paths — the declarative one and the script
-  fallback the browser floor needs, which must agree on where a box lands,
-  centred alignment and its shift back into view included
+- Anchor positioning: where a box lands, centred alignment, and its shift
+  back into view (the script fallback was deleted when the floor passed
+  anchor positioning)
 - Live-region wiring, timeout pausing and stacking order for transient messages.
   Whether a screen reader actually speaks them is not automatable here and still
   needs a human with VoiceOver or NVDA

@@ -4,6 +4,10 @@
 > Evidence: caniuse (mdn-css_at-rules_view-transition,
 > mdn-api_document_startviewtransition), checked 2026-09-24.
 > Status: Accepted.
+> Update 12/26/2026: Firefox shipped cross-document view transitions in 162,
+> so `@view-transition` is Baseline at the 2026 floor (Chrome and Edge 159,
+> Firefox 162, Safari 27.3). The rule stays additive; nothing changes. The
+> support table below is the record of the 09/2026 decision.
 
 One of this framework's stated jobs is showcasing what's newly possible on the
 web platform, not just using what's safely old (#72). View Transitions is the

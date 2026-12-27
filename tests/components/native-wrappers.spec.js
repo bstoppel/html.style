@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { settled } from '../settled.js';
+import { chromeHasNamedNode } from '../ax-query.js';
 
 /**
  * These two components exist to test the "build on the platform, never
@@ -296,6 +297,120 @@ test.describe('hs-dialog', () => {
       return seen;
     });
     expect(events).toEqual(['open', 'close:done']);
+  });
+});
+
+/**
+ * A dialog with no accessible name is announced as just "dialog" (#137). The
+ * wrapped <dialog> takes its name from its first heading, unless the consumer
+ * named the host with aria-label or aria-labelledby.
+ */
+test.describe('hs-dialog accessible name', () => {
+  /** Append an hs-dialog built from markup and open it as a modal. */
+  const openDialog = (page, markup) =>
+    page.evaluate(async (html) => {
+      await customElements.whenDefined('hs-dialog');
+      const host = document.createElement('div');
+      host.innerHTML = html;
+      const el = host.firstElementChild;
+      document.body.append(el);
+      el.show();
+    }, markup);
+
+  test('is named from its first heading', async ({ page }) => {
+    await page.goto('/examples.html');
+    await openDialog(
+      page,
+      '<hs-dialog id="named"><h2>Delete this draft?</h2><p>It cannot be undone.</p></hs-dialog>'
+    );
+
+    await expect(page.locator('#named')).toMatchAriaSnapshot(`
+      - dialog "Delete this draft?"
+    `);
+    expect(await chromeHasNamedNode(page, 'dialog', 'Delete this draft?')).toBe(true);
+  });
+
+  test('a later heading added before show() still names it', async ({ page }) => {
+    await page.goto('/examples.html');
+    await page.evaluate(async () => {
+      await customElements.whenDefined('hs-dialog');
+      const el = document.createElement('hs-dialog');
+      el.id = 'late';
+      document.body.append(el);
+      // Content arrives after connect, as a framework render may do.
+      const heading = document.createElement('h2');
+      heading.textContent = 'Rendered later';
+      el.dialog.append(heading);
+      el.show();
+    });
+
+    await expect(page.locator('#late')).toMatchAriaSnapshot(`
+      - dialog "Rendered later"
+    `);
+  });
+
+  test('aria-label on the host names the dialog instead of the heading', async ({ page }) => {
+    await page.goto('/examples.html');
+    await openDialog(
+      page,
+      '<hs-dialog id="labelled" aria-label="Confirm deletion"><h2>Delete?</h2></hs-dialog>'
+    );
+
+    await expect(page.locator('#labelled')).toMatchAriaSnapshot(`
+      - dialog "Confirm deletion"
+    `);
+    expect(await chromeHasNamedNode(page, 'dialog', 'Confirm deletion')).toBe(true);
+  });
+
+  test('aria-labelledby on the host names the dialog instead of the heading', async ({ page }) => {
+    await page.goto('/examples.html');
+    await openDialog(
+      page,
+      '<hs-dialog id="by" aria-labelledby="by-title"><h2>Delete?</h2><p id="by-title">Remove the draft</p></hs-dialog>'
+    );
+
+    await expect(page.locator('#by')).toMatchAriaSnapshot(`
+      - dialog "Remove the draft"
+    `);
+  });
+
+  test('aria-labelledby set on .dialog after connect is kept over the heading', async ({ page }) => {
+    await page.goto('/examples.html');
+    const kept = await page.evaluate(async () => {
+      await customElements.whenDefined('hs-dialog');
+      const host = document.createElement('div');
+      host.innerHTML =
+        '<hs-dialog id="own"><h2>Delete?</h2><p id="own-title">Remove the draft</p></hs-dialog>';
+      const el = host.firstElementChild;
+      // Connecting names the dialog from its heading first.
+      document.body.append(el);
+      el.dialog.setAttribute('aria-labelledby', 'own-title');
+      el.show();
+      // A second sync must not take the name back either. The native close
+      // event is async, so wait for it before opening again.
+      const closed = new Promise((resolve) => el.addEventListener('hs-close', resolve, { once: true }));
+      el.close();
+      await closed;
+      el.show();
+      return el.dialog.getAttribute('aria-labelledby');
+    });
+
+    expect(kept).toBe('own-title');
+    await expect(page.locator('#own')).toMatchAriaSnapshot(`
+      - dialog "Remove the draft"
+    `);
+    expect(await chromeHasNamedNode(page, 'dialog', 'Remove the draft')).toBe(true);
+  });
+
+  test('the showcase dialog is named and passes axe', async ({ page }) => {
+    await page.goto('/examples.html');
+    await openAndWaitForModal(page);
+    const heading = await page.locator('#dialog-demo dialog').locator('h1, h2, h3, h4, h5, h6').first().textContent();
+    await expect(page.getByRole('dialog', { name: heading.trim() })).toBeVisible();
+
+    await settled(page);
+    const results = await new AxeBuilder({ page }).include('#dialog-demo').analyze();
+    expect(results.violations).toEqual([]);
   });
 });
 

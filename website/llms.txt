@@ -13,7 +13,7 @@
 - Layout atoms when needed: .stack .cluster .switcher .center .grid .card-grid
 - hs-* only to add behaviour the platform lacks.
 - Theme with --p-brand-hue and --color-* custom properties.
-- Browsers: Chrome/Edge 157+, Firefox 162+, Safari 27.3+. No polyfills.
+- Browsers: Chrome/Edge 159+, Firefox 162+, Safari 27.3+ (the last release of each in 2026). No polyfills.
 
 ## Site
 - index.html

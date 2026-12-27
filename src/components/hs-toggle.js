@@ -80,7 +80,6 @@ export class HsToggle extends LitElement {
       align-items: center;
       gap: var(--hs-toggle-gap, var(--space-component, 0.5rem));
       cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
     }
 
     :host([disabled]) {
@@ -122,9 +121,16 @@ export class HsToggle extends LitElement {
     }
 
     /* Derived from the sizes above rather than hardcoded, so resizing the track
-       actually moves the thumb the right distance. */
+       actually moves the thumb the right distance. translate is physical, and
+       the thumb starts at the inline start, which is the right edge in
+       right-to-left text, so there it travels the other way. */
     :host([checked]) .thumb {
-      translate: calc(var(--_track-inline) - var(--_thumb) - 2 * var(--_track-pad)) 0;
+      --_travel: calc(var(--_track-inline) - var(--_thumb) - 2 * var(--_track-pad));
+      translate: var(--_travel) 0;
+    }
+
+    :host([checked]:dir(rtl)) .thumb {
+      translate: calc(-1 * var(--_travel)) 0;
     }
 
     /* No reduced-motion block here. --motion-duration is a custom property, and
@@ -215,4 +221,4 @@ export class HsToggle extends LitElement {
   }
 }
 
-customElements.define('hs-toggle', HsToggle);
+if (!customElements.get('hs-toggle')) customElements.define('hs-toggle', HsToggle);

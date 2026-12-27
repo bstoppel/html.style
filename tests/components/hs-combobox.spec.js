@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { settled } from '../settled.js';
+import { chromeHasNamedNode } from '../ax-query.js';
 
 /**
  * One test per acceptance scenario on #29. The scenario name is quoted in each
@@ -143,4 +144,70 @@ test.describe('hs-combobox', () => {
     const open = await new AxeBuilder({ page }).include('#combobox-demo').analyze();
     expect(open.violations).toEqual([]);
   });
+});
+
+/**
+ * The focusable input lives in the shadow root, so an outside <label for> on
+ * the host does not reach it (#137). With no `label` attribute the input is
+ * named from the host's labels through ariaLabelledByElements, which may point
+ * from a shadow root out to the document.
+ */
+test.describe('hs-combobox accessible name', () => {
+  const mount = (page, markup) =>
+    page.evaluate(async (html) => {
+      await customElements.whenDefined('hs-combobox');
+      const wrap = document.createElement('form');
+      wrap.id = 'name-test';
+      wrap.innerHTML = html;
+      document.body.append(wrap);
+      await wrap.querySelector('hs-combobox').updateComplete;
+    }, markup);
+
+  test('an outside <label for> names the inner input', async ({ page }) => {
+    await page.goto('/examples.html');
+    // Control: the CDP query finds nothing before the combobox exists.
+    expect(await chromeHasNamedNode(page, 'combobox', 'Home town')).toBe(false);
+    await mount(
+      page,
+      '<label for="town">Home town</label>' +
+        '<hs-combobox id="town" name="town"><hs-option>Berlin</hs-option></hs-combobox>'
+    );
+
+    await expect(page.locator('#town')).toMatchAriaSnapshot(`
+      - combobox "Home town"
+    `);
+    expect(await chromeHasNamedNode(page, 'combobox', 'Home town')).toBe(true);
+  });
+
+  test('a wrapping <label> names the inner input', async ({ page }) => {
+    await page.goto('/examples.html');
+    await mount(
+      page,
+      '<label>Destination <hs-combobox id="dest" name="dest"><hs-option>Hamburg</hs-option></hs-combobox></label>'
+    );
+
+    await expect(page.locator('#dest')).toMatchAriaSnapshot(`
+      - combobox "Destination"
+    `);
+  });
+
+  test('the label attribute still names it, and wins over an outside label', async ({ page }) => {
+    await page.goto('/examples.html');
+    await mount(
+      page,
+      '<label for="both">Outside</label>' +
+        '<hs-combobox id="both" name="both" label="Inside"><hs-option>Berlin</hs-option></hs-combobox>'
+    );
+
+    await expect(page.locator('#both').locator('input')).toMatchAriaSnapshot(`
+      - combobox "Inside"
+    `);
+    expect(await chromeHasNamedNode(page, 'combobox', 'Inside')).toBe(true);
+  });
+
+  // No axe assertion for the outside-label case. axe 4.11 reads only the
+  // aria-labelledby ATTRIBUTE, and element reflection leaves that empty, so axe
+  // reports "Form elements must have labels" for an input that Chrome and
+  // Playwright both name. The Chrome accessibility-tree check above is the
+  // stronger evidence.
 });

@@ -188,4 +188,4 @@ export class HsTooltip extends HTMLElement {
   };
 }
 
-customElements.define('hs-tooltip', HsTooltip);
+if (!customElements.get('hs-tooltip')) customElements.define('hs-tooltip', HsTooltip);
