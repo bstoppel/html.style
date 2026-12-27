@@ -106,6 +106,8 @@
     container-type: inline-size;
   }
 
+  /* The link holds only the logo image. The color and weight still apply:
+     they style the alt text "html.style" when logo.svg fails to load. */
   .site-header .brand {
     display: flex;
     align-items: center;
