@@ -1,7 +1,8 @@
 # Yearly standards snapshot
 
 > Decision record for [#61](https://github.com/bstoppel/html.style/issues/61).
-> Status: Accepted.
+> Status: Accepted. The floor criterion is replaced by
+> [ADR-0012](0012-floor-is-last-release-of-year.md).
 
 CLAUDE.md states the browser floor — currently "2026 Baseline" — as a fixed
 fact. Nothing says what happens in 2027, or any year after: whether the floor
@@ -101,11 +102,14 @@ its own documentation, so the pinned release must state its own floor. The
 floor text therefore changes in the final PRs before the lock, not on
 December 31.
 
-**The 2026 floor** is Chrome 157, Firefox 162, and Safari 27.3. These features
-set it, and each became Baseline in December 2026: anchor positioning (Chrome
-157, Firefox 162), `<dialog closedby>` (Safari 27.3), and `popover="hint"`
-(Safari 27.3). The floor deleted the script fallback for each one.
-[docs/research/browser-landings-2026.md](../research/browser-landings-2026.md)
+**The 2026 floor** was first set at Chrome 157, Firefox 162, and Safari 27.3.
+These features set it, and each became Baseline in December 2026: anchor
+positioning (Chrome 157, Firefox 162), `<dialog closedby>` (Safari 27.3), and
+`popover="hint"` (Safari 27.3). The floor deleted the script fallback for each
+one. [ADR-0012](0012-floor-is-last-release-of-year.md) then replaced this
+criterion and moved the floor to Chrome and Edge 159, Firefox 162, and Safari
+27.3, the last stable release of each browser in 2026.
+[docs/standards/2026.md](../standards/2026.md) (first published as docs/research/browser-landings-2026.md)
 has the data.
 
 **To publish a release**, the maintainer runs:

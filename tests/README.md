@@ -152,9 +152,9 @@ tests/
 - axe scan of the component section in both colour schemes
 - The custom elements manifest documents every registered element and its
   public API (parts, attributes, slots)
-- Anchor positioning on both paths — the declarative one and the script
-  fallback the browser floor needs, which must agree on where a box lands,
-  centred alignment and its shift back into view included
+- Anchor positioning: where a box lands, centred alignment, and its shift
+  back into view (the script fallback was deleted when the floor passed
+  anchor positioning)
 - Live-region wiring, timeout pausing and stacking order for transient messages.
   Whether a screen reader actually speaks them is not automatable here and still
   needs a human with VoiceOver or NVDA

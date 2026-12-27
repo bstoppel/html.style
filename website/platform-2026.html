@@ -52,8 +52,8 @@
 <article class="band"><div class="center center--page prose-block">
     <p class="kicker">Yearly snapshot</p>
     <h1>The 2026 platform</h1>
-    <p class="lede">Each December, html.style raises its browser floor to what became Baseline that year, then deletes the code that was waiting for it. These are the 2026 features, what html.style does with each one, and what is queued for 2027.</p>
-    <p>Baseline means all three browser engines ship the feature: Blink, Gecko, and WebKit. The 2026 floor is Chrome 157, Firefox 162, and Safari 27.3. <a href="support.html">See the support floor →</a></p>
+    <p class="lede">Each December, html.style raises its browser floor to the last browser releases of that year, then deletes the code that was waiting for it. These are the 2026 features, what html.style does with each one, and what is queued for 2027.</p>
+    <p>Baseline means every browser at the floor ships the feature: Chrome, Edge, Firefox, and Safari. The 2026 floor is Chrome and Edge 159, Firefox 162, and Safari 27.3. <a href="support.html">See the support floor →</a></p>
 
     <h2>Now in html.style</h2>
 
@@ -109,10 +109,10 @@ button:hover {
     <ul>
       <li><code>text-box</code>: optical centering of text in buttons and badges.</li>
       <li>Scroll-driven animations: motion with no script, through the motion tokens. Spike <a href="https://github.com/bstoppel/html.style/issues/89">#89</a>.</li>
-      <li>Invoker commands (<code>command</code>, <code>commandfor</code>): a button opens a dialog or popover with no script. Spike <a href="https://github.com/bstoppel/html.style/issues/87">#87</a>.</li>
       <li><code>:open</code>: style an open <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code>, or <code>&lt;select&gt;</code> by its state.</li>
-      <li><code>ariaNotify()</code>: announcements for <code>&lt;hs-toast&gt;</code> with no live-region element.</li>
-      <li><code>CloseWatcher</code>: Escape and the Android back gesture for menus.</li>
+      <li>Invoker commands (<code>command</code>, <code>commandfor</code>): a button opens a dialog or popover with no script. Baseline since Safari 26.2, inside the floor. Spike <a href="https://github.com/bstoppel/html.style/issues/87">#87</a>.</li>
+      <li><code>ariaNotify()</code>: announcements with no live-region element. A first fit is <code>&lt;hs-copy&gt;</code>. In <code>&lt;hs-toast&gt;</code> it would need the region's live role removed, or every toast is announced twice.</li>
+      <li><code>CloseWatcher</code>: Escape and the Android back gesture for <code>&lt;hs-combobox&gt;</code>. Menus already get this from the popover, so they need nothing.</li>
       <li>Scoped custom element registries: two html.style versions on one page.</li>
       <li><code>light-dark()</code> for images: background images that follow the theme.</li>
       <li><code>sibling-index()</code> and <code>sibling-count()</code>: staggered motion with no inline styles.</li>
@@ -125,7 +125,7 @@ button:hover {
     </ul>
 
     <h2>In one or two engines</h2>
-    <p>Customizable <code>&lt;select&gt;</code>, CSS carousels, <code>@function</code>, interest invokers, and more shipped in one or two engines in 2026. They wait for a later floor. The research notes list all of them, with the method and a script to reproduce the data: <a href="https://github.com/bstoppel/html.style/blob/main/docs/research/browser-landings-2026.md">browser landings in 2026</a>.</p>
+    <p>Customizable <code>&lt;select&gt;</code>, CSS carousels, <code>@function</code>, interest invokers, and more shipped in one or two engines in 2026. They wait for a later floor, unless they safely degrade. The 2026 feature list records each one, with the reason it was adopted or skipped: <a href="https://github.com/bstoppel/html.style/blob/main/docs/standards/2026.md">the 2026 feature list</a>.</p>
     <p><a href="getting-started.html">Get started →</a> · <a href="support.html">Support floor →</a></p>
   </div></article>
     </main>
