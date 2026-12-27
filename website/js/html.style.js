@@ -12,7 +12,6 @@ const ThemeManager = {
   init() {
     this.setupThemeToggle();
     this.listenForSystemChanges();
-    this.checkGPC();
   },
 
   /**
@@ -69,124 +68,6 @@ const ThemeManager = {
       if (!localStorage.getItem('theme')) {
         document.documentElement.style.colorScheme = e.matches ? 'dark' : 'light';
       }
-    });
-  },
-
-  /**
-   * Check for Global Privacy Control (GPC) signal
-   */
-  checkGPC() {
-    if (navigator.globalPrivacyControl) {
-      console.log('[html.style] GPC signal detected - user has opted out of tracking');
-
-      // Disable any analytics or tracking
-      window.disableAnalytics = true;
-
-      // Could display a confirmation message
-      this.showGPCConfirmation();
-    }
-  },
-
-  /**
-   * Show GPC opt-out confirmation (optional)
-   */
-  showGPCConfirmation() {
-    // Only show if user hasn't dismissed it before
-    if (sessionStorage.getItem('gpc-confirmed')) return;
-
-    const message = document.createElement('div');
-    message.className = 'alert alert--info';
-    message.setAttribute('role', 'alert');
-    message.style.position = 'fixed';
-    message.style.insetBlockEnd = 'var(--space-inline)';
-    message.style.insetInlineEnd = 'var(--space-inline)';
-    message.style.maxInlineSize = '400px';
-    message.style.zIndex = '1000';
-    message.style.boxShadow = 'var(--p-shadow-lg)';
-
-    message.innerHTML = `
-      <div class="stack" style="--space-block: var(--p-space-sm);">
-        <strong>Privacy Preference Honored</strong>
-        <p style="margin: 0; font-size: var(--text-small);">
-          We've detected your opt-out signal (GPC) and have disabled all tracking.
-        </p>
-        <button onclick="this.closest('.alert').remove(); sessionStorage.setItem('gpc-confirmed', 'true');"
-                style="align-self: flex-start; font-size: var(--text-small); padding: var(--p-space-xs) var(--space-component);">
-          Got it
-        </button>
-      </div>
-    `;
-
-    document.body.appendChild(message);
-  }
-};
-
-/**
- * Form Enhancements
- * Progressive enhancement for forms
- */
-const FormEnhancements = {
-  init() {
-    this.setupFormValidation();
-  },
-
-  /**
-   * On a failed submit, focus the first invalid field.
-   *
-   * The border feedback this used to hand-roll here (blur sets a
-   * success/error border, focus clears it) is gone - that was exactly the
-   * "touched" tracking :user-valid/:user-invalid now do natively, below
-   * this project's floor in every engine (see #74). The
-   * :user-valid/:user-invalid rule in the atoms layer of html.style.css
-   * replaces it with zero JS, for every form on the page, not just this
-   * one's.
-   */
-  setupFormValidation() {
-    const forms = document.querySelectorAll('form');
-
-    forms.forEach(form => {
-      // Use native HTML5 validation, just enhance the UX
-      form.addEventListener('submit', (e) => {
-        if (!form.checkValidity()) {
-          e.preventDefault();
-
-          // Find first invalid field and focus it
-          const firstInvalid = form.querySelector(':invalid');
-          if (firstInvalid) {
-            firstInvalid.focus();
-          }
-        }
-      });
-    });
-  }
-};
-
-/**
- * Smooth Scroll for Skip Links
- */
-const SmoothScroll = {
-  init() {
-    // Only if user hasn't requested reduced motion
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-
-        const target = document.querySelector(targetId);
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-
-          // Set focus for keyboard users
-          target.focus();
-        }
-      });
     });
   }
 };
@@ -268,8 +149,6 @@ if (document.readyState === 'loading') {
 
 function init() {
   ThemeManager.init();
-  FormEnhancements.init();
-  SmoothScroll.init();
   DialogEnhancements.init();
   // ClipboardHelper.init(); // Uncomment if you want copy buttons on code blocks
 }
@@ -293,35 +172,47 @@ class SiteHeader extends HTMLElement {
     const nav2 = getSlot('nav2', 'Components');
     const nav3 = getSlot('nav3', 'Docs');
 
-    // Replace content with rendered header
-    this.innerHTML = `
-      <header class="site-header">
-        <div class="center">
-          <div class="cluster" style="justify-content: space-between;">
-            <div>
-              <h1 style="margin: 0; font-size: var(--text-heading-lg);">${title}</h1>
-              <p style="margin: 0; font-size: var(--text-small); color: var(--color-text-secondary);">
-                ${subtitle}
-              </p>
-            </div>
+    // Built with DOM methods, not an HTML string: append() adds strings as
+    // text, so slot content is never parsed as markup, and the page works
+    // under Trusted Types (ADR-0015).
+    const h = (tag, attributes, ...children) => {
+      const node = document.createElement(tag);
+      for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+      node.append(...children);
+      return node;
+    };
+    const item = (href, text) => h('li', {}, h('a', { href }, text));
 
-            <nav class="site-nav" aria-label="Main navigation">
-              <ul>
-                <li><a href="#features">${nav1}</a></li>
-                <li><a href="#components">${nav2}</a></li>
-                <li><a href="#docs">${nav3}</a></li>
-              </ul>
-            </nav>
-          </div>
-        </div>
-      </header>
-    `;
+    // Replace content with rendered header
+    this.replaceChildren(
+      h('header', { class: 'site-header' },
+        h('div', { class: 'center' },
+          h('div', { class: 'cluster', style: 'justify-content: space-between;' },
+            h('div', {},
+              h('h1', { style: 'margin: 0; font-size: var(--text-heading-lg);' }, title),
+              h('p', { style: 'margin: 0; font-size: var(--text-small); color: var(--color-text-secondary);' }, subtitle)
+            ),
+            h('nav', { class: 'site-nav', 'aria-label': 'Main navigation' },
+              h('ul', {},
+                item('#features', nav1),
+                item('#components', nav2),
+                item('#docs', nav3)
+              )
+            )
+          )
+        )
+      )
+    );
   }
 }
 
-customElements.define('site-header', SiteHeader);
+// Guarded, so loading the script twice (the module and the classic build, or
+// one of them twice) does not throw on the second define.
+if (!customElements.get('site-header')) {
+  customElements.define('site-header', SiteHeader);
+}
 
 /**
  * Export for use in other modules
  */
-export { ThemeManager, FormEnhancements, SmoothScroll, DialogEnhancements, ClipboardHelper };
+export { ThemeManager, DialogEnhancements, ClipboardHelper };

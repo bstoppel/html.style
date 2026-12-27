@@ -106,7 +106,9 @@ html.style/
 ├── dist/                             # What you copy — everything below is generated
 │   ├── css/html.style.css            # Framework styles
 │   ├── js/
-│   │   ├── html.style.js             # Optional enhancements
+│   │   ├── html.style.js             # Optional enhancements, as an ES module
+│   │   ├── html.style.classic.js     # Same, as a classic script for file:// pages
+│   │   ├── html.style.theme.js       # Applies the stored theme before first paint
 │   │   ├── html.style.components.js  # All components, one ES module bundle
 │   │   └── html.style.components.classic.js  # Same, for file:// pages
 │   ├── components/                   # Individual component modules
@@ -145,7 +147,7 @@ One caveat worth knowing up front: **no build step is not the same as no server.
 - **Configurable by Design** - Every component setting is a CSS custom property with a default; nothing must be set, anything can be changed
 - **Machine-Readable** - A generated `custom-elements.json` gives editors and agents completion for every element, attribute, slot, event, part and setting
 - **Progressive Enhancement** - Atoms and layout work with no JavaScript at all; components add behaviour on top
-- **Privacy-First** - Global Privacy Control (GPC) detection and compliance
+- **No Tracking** - html.style collects and sends no data, so Global Privacy Control (GPC) needs nothing from it
 - **Additive Components** - `<hs-*>` elements extend the styled baseline rather than replacing it; shadow DOM is reserved for the few that own internal structure the platform gives no element for, so platform behaviour and your own stylesheet keep working inside the rest
 
 ## Basic Usage
@@ -170,10 +172,14 @@ The `dist/` folder contains everything you need. Copy it to your project and sta
     <p>Start building with semantic HTML.</p>
     <button>Click Me</button>
   </main>
-  <script type="module" src="js/html.style.js"></script>
+  <script src="js/html.style.classic.js" defer></script>
 </body>
 </html>
 ```
+
+`html.style.classic.js` is a classic script, so the page also works opened
+from `file://`, where browsers block ES modules. To import `ThemeManager` from
+your own module, load `js/html.style.js` with `type="module"` instead.
 
 ### Using from npm
 
@@ -834,18 +840,8 @@ const newTheme = ThemeManager.toggle();
 ThemeManager.setTheme('dark');  // 'light', 'dark', or 'auto'
 ```
 
-### FormEnhancements
-
-```javascript
-import { FormEnhancements } from './js/html.style.js';
-
-// Add validation feedback
-FormEnhancements.init();
-```
-
 ### Other Modules
 
-- `SmoothScroll` - Smooth scrolling for skip links (respects `prefers-reduced-motion`)
 - `DialogEnhancements` - Sets `closedby="any"` when a bare `<dialog>` with no
   `closedby` of its own opens modally, so a backdrop click or Escape closes it.
   The browser does the dismissing. A dialog opened with `show()` gets
@@ -901,10 +897,10 @@ html.style is built with accessibility as a core principle:
 
 ## Privacy
 
-- **Global Privacy Control (GPC)** detection
-- No tracking by default
+- No tracking and no analytics. html.style collects and sends no data, so
+  Global Privacy Control (GPC) needs nothing from it. If your site adds
+  tracking, your site must honour GPC.
 - LocalStorage only for theme preference
-- Optional analytics can be disabled via GPC
 
 ## Contributing
 

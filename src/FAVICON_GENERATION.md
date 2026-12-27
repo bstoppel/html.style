@@ -59,10 +59,11 @@ inkscape favicon.svg --export-filename=android-chrome-512x512.png -w 512 -h 512
 
 ## Required Files
 
-After generation, you should have:
+After generation, put the files next to `favicon.svg` in your copy of `dist/`
+(see [Link the Fallbacks](#link-the-fallbacks)). You should have:
 
 ```
-src/
+dist/
 ├── favicon.svg              # Modern browsers (with dark mode)
 ├── favicon.ico              # Legacy browsers (16x16, 32x32)
 ├── favicon-16x16.png        # Fallback
@@ -75,3 +76,23 @@ src/
 ## Dark Mode Note
 
 The PNG files will render the light theme version. The SVG favicon automatically adapts to the user's color scheme preference in browsers that support SVG favicons (Chrome 80+, Firefox 41+, Safari 9+).
+
+## Link the Fallbacks
+
+The starter links only `favicon.svg`, which every floor browser renders. It
+links no file that it does not ship. `build.js` copies only `favicon.svg` from
+`src/`, so put the generated files next to it in your copy of `dist/`. Then
+add them to each page's `<head>`, with relative paths so they also resolve
+from `file://`:
+
+```html
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+```
+
+And to the `icons` list in `site.webmanifest`:
+
+```json
+{ "src": "android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+{ "src": "android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+```

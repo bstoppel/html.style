@@ -402,7 +402,8 @@ test.describe(':user-valid / :user-invalid (#74)', () => {
   // #text-input and #email-input are bare atoms - no <hs-field>, no JS of
   // any kind - which is the point: this used to need a hand-rolled
   // blur/focus listener pair to get this feedback (removed from
-  // html.style.js's FormEnhancements). Native pseudo-classes now cover any
+  // html.style.js, along with the rest of FormEnhancements, #135). Native
+  // pseudo-classes now cover any
   // input/select/textarea on the page for free.
   test('an untouched required field is not flagged on load', async ({ page }) => {
     await page.goto('/examples.html');
