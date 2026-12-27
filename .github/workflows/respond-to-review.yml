@@ -32,6 +32,9 @@ on:
       CLAUDE_CODE_OAUTH_TOKEN:
         required: true
     outputs:
+      work:
+        description: Whether there was anything to answer
+        value: ${{ jobs.respond.outputs.work }}
       pushed:
         description: Whether a commit was pushed
         value: ${{ jobs.publish.outputs.pushed }}
@@ -40,6 +43,24 @@ on:
         value: ${{ jobs.publish.outputs.rejected }}
 
 permissions: {}
+
+# One run at a time per pull request for reviews from people. The lock covers
+# the whole run, because a review counts as answered only once `publish` posts
+# its marker. GitHub keeps only the newest waiting run and cancels the others,
+# which is safe here: each run answers every review that has no answer yet.
+#
+# Two kinds of run get a group of their own, so that they can't cancel a waiting
+# one: reviews that the `respond` job ignores, and calls from the pipeline, which
+# answer only the review they were given. A pipeline call can therefore overlap
+# with a person's review. They answer different threads, and `publish` applies
+# its patch to the branch tip and reports a conflict instead of overwriting.
+concurrency:
+  group: >-
+    respond-${{ inputs.review_id || (
+      github.event.review.user.type == 'User' &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.review.author_association) &&
+      github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: false
 
 defaults:
   run:
@@ -60,12 +81,6 @@ jobs:
         github.event.pull_request.head.repo.full_name == github.repository &&
         github.event.review.user.type == 'User' &&
         contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.review.author_association))
-    # One at a time per pull request. GitHub keeps only the newest waiting run
-    # and cancels the others, which is safe: each run answers every review that
-    # has no answer yet, not only the one that started it.
-    concurrency:
-      group: respond-${{ inputs.review_id || github.event.pull_request.number }}
-      cancel-in-progress: false
     # Same runner as test.yml: the visual baselines only match on 24.04.
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -288,8 +303,8 @@ jobs:
           HEAD_REF: ${{ steps.branch.outputs.ref }}
           AI_REVIEW: ${{ inputs.review_id }}
         run: |
-          # AI-Fix counts against the pipeline's fix budget. An answer to a
-          # person does not carry it, and so starts a fresh budget.
+          # AI-Fix counts against the pipeline's fix budget. A commit that
+          # answers a person does not carry it, and so starts a fresh budget.
           if [ -n "$AI_REVIEW" ]; then
             subject='fix: address adversarial review findings'
             trailer='AI-Fix: review'

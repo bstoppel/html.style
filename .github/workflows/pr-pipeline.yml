@@ -13,8 +13,8 @@ name: PR pipeline
 # every fix is reviewed from the top.
 #
 # The trailers are the fix budget: each stage gets MAX_*_FIXES fixes since the
-# last commit without a trailer, so a push or a review from a person starts a
-# fresh budget. When a stage fails with its budget spent, `result` labels the
+# last commit without a trailer, so a person's push, or a commit that answers a
+# person's review, starts a fresh budget. When a stage fails with its budget spent, `result` labels the
 # pull request needs-human and the pipeline stops.
 #
 # Claude never holds a token that can push. `review` gets read-only tools.
@@ -690,7 +690,8 @@ jobs:
             }
 
             const responded = needs.respond.outputs?.pushed === 'true';
-            if (needs.respond.result === 'success' && needs.review.outputs.approved === 'true') rows.review += ' Suggestions answered.';
+            const answered = needs.respond.result === 'success' && needs.respond.outputs?.work === 'true';
+            if (answered && needs.review.outputs.approved === 'true') rows.review += ' Suggestions answered.';
             const pushed = responded || needs['push-fix'].result === 'success';
             let state;
             let next;
@@ -714,7 +715,7 @@ jobs:
                 next = `The fix changed protected paths (${rejected}) and was discarded. Fix the ${failed} stage by hand.`;
               } else if (needs['push-fix'].result === 'failure') {
                 next = 'The fix could not be pushed, most likely because the branch moved. Re-run the failed jobs, or push again.';
-              } else if (failed === 'review' && needs.respond.result === 'success') {
+              } else if (failed === 'review' && answered) {
                 next = 'The responder made no changes; its replies say why. Reply in a thread or push a fix.';
               } else if (failed === 'review' && needs.respond.result === 'failure') {
                 next = 'The response to the review did not finish. Re-run the failed jobs, or push a fix.';
