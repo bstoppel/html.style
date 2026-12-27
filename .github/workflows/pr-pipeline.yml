@@ -154,6 +154,10 @@ jobs:
         run: |
           # Newest first, stopping at the first commit without a trailer: that
           # one came from a person, or answers one, so older fixes don't count.
+          #
+          # Keep `separator`. Without it git ends each trailer with a newline of
+          # its own, so a blank line follows every fix. sed would stop there,
+          # the count would never pass 1, and the fix loop would never end.
           trailers=$(git log --first-parent --format='%(trailers:key=AI-Fix,valueonly,separator=%x2C)' "$BASE..$HEAD" | sed '/^$/,$d')
           count() { printf '%s\n' "$trailers" | grep -cx "$1" || true; }
           review=$(count review)
@@ -800,7 +804,8 @@ jobs:
 
             // GitHub leaves the checks of a dispatched run out of the pull
             // request, so the required check would never arrive there. A commit
-            // status with the same name counts.
+            // status with the same name counts. The ruleset accepts it only from
+            // the GitHub Actions app, so it must be posted with GITHUB_TOKEN.
             if (context.eventName === 'workflow_dispatch') {
               await github.rest.repos.createCommitStatus({
                 ...context.repo,

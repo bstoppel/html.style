@@ -29,7 +29,8 @@ jobs:
             // Comments go first: the template's hints name what is looked for.
             const body = (context.payload.pull_request.body ?? '')
               .replace(/\r/g, '')
-              .replace(/<!--[\s\S]*?-->/g, '');
+              .replace(/<!--[\s\S]*?-->/g, '')
+              .replace(/[ \t]+$/gm, '');
             const section = (title) => body.split(/^## /m).find((s) => s.startsWith(`${title}\n`)) ?? '';
 
             const problems = [];

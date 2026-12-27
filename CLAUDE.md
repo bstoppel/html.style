@@ -341,8 +341,8 @@ you create the PR with `gh pr create --body`, which skips the template. The
 **Comment the why.** When a reader could ask "why is this here?", answer in a
 comment next to the code. Don't describe what the code does.
 
-**Reviews are answered automatically.** When the maintainer or the adversarial
-reviewer submits a review, `.github/workflows/respond-to-review.yml` replies to
+**Reviews are answered automatically.** When the maintainer, a collaborator, or
+the adversarial reviewer submits a review, `.github/workflows/respond-to-review.yml` replies to
 each comment and pushes a change where one is appropriate. Pull before you
 continue work on a branch with an open PR.
 
