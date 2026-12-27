@@ -41,7 +41,7 @@ flowchart LR
 | **Replace** | What can I stop using? | One page for each task, and one for what is still missing |
 | **Platform** | What can the browser do now? | One page for each year, and browser support |
 | **Reference** | What is the exact name? | Elements, tokens, layout, extending, for agents |
-| **Why** | Why should I trust this? | Mission, how it is released |
+| **Why** | Why should I trust this? | Mission, and how it is released, which is new |
 
 The navigation shows these five, then GitHub.
 
@@ -83,7 +83,7 @@ Each fact has one source. The build writes every other copy, and
 
 | Fact | Source | Written into |
 |---|---|---|
-| Attributes, events, slots, and properties of an element | Comments in `src/components/` | A reference page for each element |
+| Attributes, events, slots, and properties of an element | JSDoc tags on each class in `src/components/`, which the build already collects into `custom-elements.json` | A reference page for each element |
 | Number of elements | `src/components/` | Any page that states it |
 | Browser floor | `docs/standards/<year>.md` | Browser support, `llms.txt`, README |
 | Features of a year | `docs/standards/<year>.md` | The Platform page for the year |
@@ -93,6 +93,11 @@ Each fact has one source. The build writes every other copy, and
 
 The site keeps its rule: the published pages are plain HTML files that work
 without a build step. Only this repository runs the build.
+
+The mission rules out build-time complexity without a clear benefit. Here the
+benefit is ending the drift described above: the README and the site already
+disagree on the number of elements. The build writes its copies into committed
+files, so nobody who uses html.style needs a build step.
 
 ### The README
 
@@ -111,6 +116,7 @@ change html.style, not for people who use it.
 | `platform-2026.html`, `support.html` | Platform |
 | `elements.html`, `style.html`, `extend.html`, `agents.html` | Reference |
 | `mission.html` | Why |
+| `components.html`, `docs.html` | Nothing. They stay redirects to `elements.html` and `getting-started.html`, and get no header |
 | README usage and component sections | Reference |
 | `docs/frameworks.md` | Start: Use it in a framework |
 
@@ -123,7 +129,10 @@ Each step is one pull request that leaves the site better by itself.
 1. **Make Get started work.** Add a download of the files, and remove the npm
    steps until the package is published.
 2. **One header, navigation, and footer,** built from a partial, with the five
-   sections.
+   sections. Today the partials in `src/partials/` fill only `src/*.html`, which
+   the build writes into `dist/`. This step extends `build.js` to write the
+   header into the pages in `website/` as well, so they stay committed plain
+   HTML.
 3. **Reference generated from the components.** The README sections go.
 4. **The first Replace page: dialogs.** Agree on its shape before writing more.
 5. **The other three tasks, Still missing, and the new home page.**
