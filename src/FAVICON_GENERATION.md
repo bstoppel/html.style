@@ -1,6 +1,8 @@
 # Favicon Generation Guide
 
-The `favicon.svg` file includes modern features like OKLCH colors and dark mode support. To generate PNG fallbacks for broader compatibility, use one of these methods:
+The `favicon.svg` file is "hs" in a circle, set in [Nabla](https://fonts.google.com/specimen/Nabla), a color font under the SIL Open Font License 1.1. The letters are outlines, not text, because an SVG used as an icon cannot load a web font. Colors are OKLCH. The letters run past the edge of the circle, which clips them. The website header uses the full name in the same font, in `website/logo.svg`.
+
+To generate PNG fallbacks for broader compatibility, use one of these methods:
 
 ## Option 1: Using Sharp (Node.js)
 
@@ -64,7 +66,7 @@ After generation, put the files next to `favicon.svg` in your copy of `dist/`
 
 ```
 dist/
-├── favicon.svg              # Modern browsers (with dark mode)
+├── favicon.svg              # Modern browsers
 ├── favicon.ico              # Legacy browsers (16x16, 32x32)
 ├── favicon-16x16.png        # Fallback
 ├── favicon-32x32.png        # Fallback
@@ -75,7 +77,7 @@ dist/
 
 ## Dark Mode Note
 
-The PNG files will render the light theme version. The SVG favicon automatically adapts to the user's color scheme preference in browsers that support SVG favicons (Chrome 80+, Firefox 41+, Safari 9+).
+The icon has its own dark circle, so it looks the same in light and dark mode. The SVG and the PNG files match.
 
 ## Link the Fallbacks
 
