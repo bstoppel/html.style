@@ -4,8 +4,8 @@
  * `<hs-menu>` and `<hs-tooltip>` both need a box placed against a trigger and
  * moved when it would leave the viewport. CSS Anchor Positioning does both:
  * `position-area` places the box, and `position-try-fallbacks` flips it. It is
- * inside the 2026 browser floor, so the platform does all of the placing.
- * docs/positioning.md has the decision record.
+ * inside the browser floor, so the platform does all of the placing.
+ * docs/positioning.md explains the choices.
  *
  * What is left for script is the pairing. Anchor names are idents, every
  * trigger and box pair needs its own, and a light-DOM component cannot know

@@ -11,19 +11,18 @@ it:
 
 @docs/mission.md
 
-**html.style** is a modern web standards-based CSS framework combining:
-- CSS Framework/Library with pre-built components
-- HTML Template Starter with best practices
-- Design System with comprehensive styles and guidelines
-- CSS Methodology for maintainable CSS
+**html.style** shows what the web platform can do, so that people need
+frameworks less every year. The site teaches it. The library proves it: styled
+semantic HTML, design tokens, and `<hs-*>` web components.
 
 **Core Philosophy:**
 - Modern web standards first (no polyfills)
 - AI-friendly architecture for machine-readability
 - Platform Native Engineering - semantic HTML maps to browser APIs
 - Delete-key friendly - only include essentials
+- Honest about the gaps - never claim the platform does what it doesn't
 
-**Primary Users:** developers who care about craft, and the AI agents that write HTML with them - every decision prioritizes machine-readability and predictability.
+**Primary Users:** developers who care about craft. AI agents write HTML with them, so when two options are otherwise equal, choose the one a machine can read and predict.
 
 ## Project Structure
 
@@ -67,9 +66,9 @@ npm run types:check    # Compile the generated .d.ts against a consumer fixture
 ### Browser Support (2026 Baseline)
 - Chrome/Edge 159+, Firefox 162+, Safari 27.3+
 - Baseline features: Container Queries, OKLCH, light-dark(), Cascade Layers, Relative Color Syntax, Anchor Positioning, `<dialog closedby>`, `popover="hint"`, `contrast-color()`, `field-sizing`, typed `attr()`
-- The floor is the last stable release of each browser in the year, per [ADR-0012](docs/adr/0012-floor-is-last-release-of-year.md). html.style does not choose it. For 2026 that is Chrome and Edge 159, Firefox 162, and Safari 27.3. Raising it from Chrome 131 / Firefox 133 / Safari 18 deleted the script fallbacks for anchor positioning, `closedby`, and `popover="hint"`; [docs/standards/2026.md](docs/standards/2026.md) has the 2026 data
-- Baseline at the floor means every floor browser (Chrome, Edge, Firefox, Safari) ships the feature turned on, not every engine ([ADR-0012](docs/adr/0012-floor-is-last-release-of-year.md))
-- A feature that is not Baseline at the floor may ship if it safely degrades: [ADR-0011](docs/adr/0011-graceful-degradation-enhancements.md) (CSS), [ADR-0013](docs/adr/0013-html-features-that-safely-degrade.md) (HTML), [ADR-0014](docs/adr/0014-javascript-features-that-safely-degrade.md) (JavaScript). New JavaScript syntax must always be Baseline. No vendor-prefixed properties, not even as aliases
+- The floor is the last stable release of each browser in the year ([ADR-0004](docs/adr/0004-browser-floor-and-yearly-release.md)). html.style does not choose it. [docs/standards/2026.md](docs/standards/2026.md) has the versions, their dates, and the choice made for each feature
+- Baseline at the floor means every floor browser (Chrome, Edge, Firefox, Safari) ships the feature turned on, not every engine ([ADR-0004](docs/adr/0004-browser-floor-and-yearly-release.md))
+- A feature that is not Baseline at the floor may ship if it safely degrades ([ADR-0005](docs/adr/0005-features-that-safely-degrade.md)). New JavaScript syntax must always be Baseline. No vendor-prefixed properties, not even as aliases
 - Every platform area is tracked yearly in [docs/standards/](docs/standards/README.md), not only HTML, CSS, and JavaScript
 - Do not state the floor as a version count ("current - 4"): Chrome and Firefox ship majors ~4-weekly, Safari annually, and Safari's numbering jumped 18 to 26 in 2025
 - Component APIs (Declarative Shadow DOM, `ElementInternals`, form-associated custom elements) all reached support well below this floor - the component layer needs no floor change
@@ -177,7 +176,7 @@ what the platform does, and does it deliver value in understanding or design?"
 ### Web Components
 
 - Custom elements are prefixed `hs-`, one element per file under `src/components/`.
-- **Lit** is the base class for shadow-DOM components - the single sanctioned runtime dependency (see CONTRIBUTING.md for the rationale). Light-DOM components may extend `HTMLElement` directly where Lit buys nothing.
+- **Lit** is the base class for the shadow-DOM components that use it today. The goal is to remove it ([ADR-0002](docs/adr/0002-component-model.md)): do not add it to another component. Light-DOM components may extend `HTMLElement` directly where Lit buys nothing.
 - **Declarative Shadow DOM is a consumer capability, not one this framework can provide.** DSD needs a server render to emit `<template shadowrootmode>`; the primary path is static HTML with no build step, where nothing exists to emit it. Components must be DSD-*compatible* so a consumer's SSR (Next, Nuxt, Astro) can use it — do not claim the framework delivers it.
 - **Cover the pre-upgrade gap with `:defined` instead.** A shadow component renders nothing until its module upgrades it, so the global stylesheet reserves its box via `hs-*:not(:defined)`. The selector stops matching the moment the element upgrades, handing off with no layout shift. Light-DOM components need none of this.
 - **Every shadow component restates the reset it needs.** `box-sizing` and anything else declared as a plain rule stops at the shadow boundary. Omitting `box-sizing: border-box` silently resizes the component and surfaces as a layout shift on upgrade.
@@ -268,9 +267,9 @@ Tests are run with Playwright and include:
 - All colors in OKLCH format
 
 ### Browser Fallbacks
-No fallbacks for Baseline features: OKLCH predates the floor by many versions, so a hex fallback is dead weight (see CONTRIBUTING.md). A feature that safely degrades may use a cascade fallback, a positive `@supports` guard, or negotiation, per the ADRs below.
+No fallbacks for Baseline features: OKLCH predates the floor by many versions, so a hex fallback is dead weight (see CONTRIBUTING.md). A feature that safely degrades may use a cascade fallback, a positive `@supports` guard, or negotiation, per ADR-0005.
 
-Do NOT add polyfills, or a fallback built to stand in for a missing feature. A positive `@supports (...)` guard around a feature that safely degrades is allowed ([ADR-0011](docs/adr/0011-graceful-degradation-enhancements.md)).
+Do NOT add polyfills, or a fallback built to stand in for a missing feature. A positive `@supports (...)` guard around a feature that safely degrades is allowed ([ADR-0005](docs/adr/0005-features-that-safely-degrade.md)).
 
 ### HTML
 - Semantic elements first (articles, sections, headers)
@@ -283,11 +282,11 @@ Do NOT add polyfills, or a fallback built to stand in for a missing feature. A p
 - Add JavaScript for things CSS or semantic HTML can handle
 - Reimplement a platform element instead of wrapping one - a `<div>` with `role="button"`, a custom focus ring, a hidden input standing in for `ElementInternals`
 - Name by appearance (`--blue-500`) - name by role (`--color-action-primary`)
-- Write inline scripts, inline event handlers (`onclick=`), or HTML string sinks (`innerHTML`, `insertAdjacentHTML`, `unsafeHTML`). Everything shipped works under a strict CSP and Trusted Types ([ADR-0015](docs/adr/0015-strict-csp-and-trusted-types.md))
+- Write inline scripts, inline event handlers (`onclick=`), or HTML string sinks (`innerHTML`, `insertAdjacentHTML`, `unsafeHTML`). Everything shipped works under a strict CSP and Trusted Types ([ADR-0006](docs/adr/0006-strict-csp-and-trusted-types.md))
 
 ## Files to Understand
 
-- [docs/adr/](docs/adr/README.md) - Architecture Decision Records. The foundational knowledge mechanism for why the project is built the way it is, not just how. Start here before assuming a stated rule has no rationale behind it.
+- [docs/adr/](docs/adr/README.md) - Architecture Decision Records: why the project is built the way it is. They are living documents. Edit a record in place, raise its version, and add a change log line; never add a record for one platform feature or put a year or browser version in one ([ADR-0001](docs/adr/0001-living-decision-records.md)). Start here before assuming a stated rule has no rationale behind it.
 - [README.md](README.md) - Public documentation, usage examples, and the design token chain
 - [src/css/](src/css/) - CSS source files
 - [src/examples.html](src/examples.html) - Component showcase covering every pattern

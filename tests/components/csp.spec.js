@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 
 /**
- * ADR-0015: everything html.style ships works under a strict Content Security
+ * ADR-0006: everything html.style ships works under a strict Content Security
  * Policy with Trusted Types. These tests serve pages with that policy as a
  * response header and fail on any violation.
  *
@@ -90,7 +90,7 @@ async function expectTrustedTypesEnforced(page) {
   expect(outcome).toBe('TypeError');
 }
 
-test.describe('Strict CSP and Trusted Types (ADR-0015)', () => {
+test.describe('Strict CSP and Trusted Types (ADR-0006)', () => {
   test('the starter runs with no violation', async ({ page }) => {
     const collect = await enforce(page);
     // A stored choice, so the theme script in <head> has something to apply.

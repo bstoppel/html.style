@@ -1,12 +1,14 @@
 # Platform feature lists
 
-Mission check 2 asks two questions each year. Does the release adopt the
-standards that every floor browser shipped that year, plus the features that
-safely degrade? Does a record give the reason for each one it adopts or skips?
-This folder is that record. It holds one list per year and this method file.
-Adopt and skip choices live in the list, not in decision records. Each choice
-expires when the floor catches up ([ADR-0011](../adr/0011-graceful-degradation-enhancements.md)
-rule 4).
+This folder records, for each year, which platform features the library uses and
+why. It holds one list per year and this method file. Choices about a single
+feature live here, not in an ADR
+([ADR-0001](../adr/0001-living-decision-records.md)), and so does everything
+tied to a date, such as the browser floor.
+
+A `Skipped` row means that the library does not use the feature. The feature may
+still belong on the site, which teaches more than the library uses (mission
+principle 9).
 
 | File | Content |
 |---|---|
@@ -16,7 +18,7 @@ rule 4).
 ## The floor and Baseline
 
 - **Floor:** the last stable release of each browser in the calendar year
-  ([ADR-0012](../adr/0012-floor-is-last-release-of-year.md)). Read it from
+  ([ADR-0004](../adr/0004-browser-floor-and-yearly-release.md)). Read it from
   `browsers.*.releases` in MDN browser-compat-data (BCD).
 - **Baseline at the floor:** every floor browser ships the feature enabled at
   or below the floor. The floor browsers are Chrome, Edge, Firefox, and Safari,
@@ -36,7 +38,7 @@ html.style tracks 15 platform areas. The area names are the maintainer's.
 | Area | What html.style uses today | How a missing feature degrades | Data source |
 |---|---|---|---|
 | HTML with accessibility | Every atom; `src/*.html`; `popover`; `<dialog closedby>`; ARIA in every component; `axe` tests in `tests/a11y` | An unknown attribute is ignored. An unknown value takes the spec's invalid-value default, which is safe only if it is today's state. A missing reference target loses an accessible name, which is not safe | web-features `html`; BCD `html.*`, `api.Element.aria*`, `api.ElementInternals.*`; hand check: screen readers |
-| CSS | `src/css/html.style.css`; shadow styles in `src/components/` | The engine drops what it does not parse. Positive `@supports` and cascade fallbacks also qualify (ADR-0011) | web-features `css`; BCD `css.*` |
+| CSS | `src/css/html.style.css`; shadow styles in `src/components/` | The engine drops what it does not parse. Positive `@supports` and cascade fallbacks also qualify (ADR-0005) | web-features `css`; BCD `css.*` |
 | JavaScript and Web APIs | `src/js/html.style.js`; `src/components/*.js`; Lit; `navigator.clipboard` (`hs-copy.js:84`); `localStorage` (`hs-theme-toggle.js:76`) | New syntax fails to parse and stops the whole script: never safe. A missing method throws unless a guard with no `else` skips it. A missing property reads `undefined`; an unknown dictionary member is ignored | web-features `javascript`, `dom`, `web-components`, `custom-elements`, `storage`, `clipboard`, `fetch`, `selection`; BCD `javascript.*`, `api.*` |
 | Typography and internationalization | Logical properties; `text-wrap` (`html.style.css:376`, `:403`); `Intl.Collator` (`hs-sortable.js:59`) | CSS drops. A missing hyphenation dictionary gives no hyphens. A missing `Intl` constructor throws | web-features `text`, `text-wrap`, `white-space`, `ruby`, `intl`; BCD `css.properties.hyphens.*`, `javascript.builtins.Intl.*`; hand check: locale data |
 | Fonts | Three system stacks (`html.style.css:148-150`); `ui-monospace`; no `@font-face` | Negotiation: the engine skips a `src` item whose `format()` or `tech()` it lacks, then walks the `font-family` stack. A color font with no `tech()` draws monochrome outlines, which is not safe | web-features `fonts` and children, plus `font-loading`, `font-family-system`, `local-fonts` (no group); BCD `css.at-rules.font-face.*`, `css.properties.font*`, `api.FontFace*`; hand checks: system fonts, `tech()` keywords |
@@ -45,10 +47,10 @@ html.style tracks 15 platform areas. The area names are the maintainer's.
 | SVG | `favicon.svg`; reset for `svg` (`html.style.css:44`) | Drop | web-features `svg`; BCD `svg.*` |
 | User preferences and media features | `forced-colors`, `prefers-contrast`, `prefers-reduced-motion`, `print` (`html.style.css:319-336`); `prefers-color-scheme` in `favicon.svg` and `theme-color` | An unknown media feature evaluates false, so its block does not apply | web-features `media-queries`; BCD `css.at-rules.media.*` |
 | Input and devices | Keyboard handling and roving focus in `hs-tabs`, `hs-menu`, `hs-combobox` | Drop for attributes and CSS; guard for APIs | web-features `reading-order`; BCD `api.PointerEvent.*`, `api.CloseWatcher`, `html.global_attributes.{inputmode,enterkeyhint,autocorrect,focusgroup}`, `css.properties.touch-action` |
-| Navigation and transitions | `@view-transition` (`html.style.css:837`, [ADR-0008](../adr/0008-view-transitions.md)) | Drop. An unknown `<script type>` is a data block: not run, no error | web-features `view-transitions`, `navigation`, `text-fragments`, `speculation-rules`; BCD `css.at-rules.view-transition`, `api.Navigation*`, `html.elements.link.rel.expect` |
+| Navigation and transitions | `@view-transition` ([design-system.md](../design-system.md#page-transitions)) | Drop. An unknown `<script type>` is a data block: not run, no error | web-features `view-transitions`, `navigation`, `text-fragments`, `speculation-rules`; BCD `css.at-rules.view-transition`, `api.Navigation*`, `html.elements.link.rel.expect` |
 | Printing | `@media print` (`html.style.css:336`) | Drop | web-features `print`; BCD `css.at-rules.page.*` |
 | Delivery | `dist/` as static files; the classic `file://` component bundle; the starter's `<head>` | Drop: an unknown `rel`, `<script type>`, or header is ignored. Host-only headers get a row with the reason "host decides" | web-features `resource-hints`, `http`, `js-modules`, `import-maps`; BCD `http.*`, `html.elements.link.rel.*`, `html.elements.script.type.*`; hand check: `file://` |
-| Security and privacy | Constraint, not adoption: html.style must work under a strict CSP and Trusted Types (security ADR, being written). Today: inline theme script (`src/index.html:37-49`), `innerHTML` (`html.style.js:107`, `:297`) | An unknown CSP directive is ignored. An enforced Trusted Types policy makes `innerHTML` throw. A security feature never degrades safely, because its fallback is the hole it closes | web-features `security`, `permissions-policy`, `integrity`, `gpc`, `trusted-types`, `csp`; BCD `http.headers.Content-Security-Policy.*`, `api.TrustedType*`; hand checks: storage rules, strict CSP |
+| Security and privacy | Constraint, not adoption: html.style must work under a strict CSP and Trusted Types ([ADR-0006](../adr/0006-strict-csp-and-trusted-types.md)) | An unknown CSP directive is ignored. An enforced Trusted Types policy makes `innerHTML` throw. A security feature never degrades safely, because its fallback is the hole it closes | web-features `security`, `permissions-policy`, `integrity`, `gpc`, `trusted-types`, `csp`; BCD `http.headers.Content-Security-Policy.*`, `api.TrustedType*`; hand checks: storage rules, strict CSP |
 | Installability | `src/site.webmanifest`; `<link rel="manifest">`, `<meta name="theme-color">`, icons (`src/index.html:8-9`, `:32-35`) | An unknown manifest member or `<meta name>` is ignored. Check mobile browsers only where desktop has no use | web-features `progressive-web-app`, `manifest`, `meta-theme-color`; BCD `manifests.webapp.*`, `html.elements.link.rel.{icon,manifest}`, `html.elements.meta.name.theme-color` |
 
 ### Not tracked
@@ -139,7 +141,7 @@ Statuses:
 | Status | Meaning |
 |---|---|
 | `Adopted` | Baseline at the floor, used from this release |
-| `Enhancement` | Not Baseline at the floor. Used because it safely degrades: ADR-0011 for CSS, the HTML and JavaScript records for those |
+| `Enhancement` | Not Baseline at the floor. Used because it safely degrades (ADR-0005) |
 | `Already used` | Used in the previous pinned release, and still Baseline. No reason needed |
 | `Fallback deleted` | Baseline at the floor, and this release deleted a stand-in that waited for it |
 | `Skipped` | No use for it, or it fails a rule. The reason says which |
@@ -181,9 +183,8 @@ next to the standard property.
    year, needs a row only when html.style adopts, plans, or declines it in
    that year.
 
-The rule gives stable IDs, so a script can check it. When the scanner from
-[ADR-0004](../adr/0004-yearly-standards-snapshot.md) exists, it reads these
-tables and fails if a required ID is missing.
+The rule gives stable IDs, so a script can check it. A future scanner can read
+these tables and fail if a required ID is missing.
 
 ## Start next year's file
 
@@ -193,11 +194,11 @@ On January 1, create `<year>.md` with the sections of the previous file.
 2. During the year, add a row when html.style adopts, plans, or declines a
    feature.
 3. When the final PRs of the year are prepared, read the floor from BCD:
-   the last stable release of each browser in the year (ADR-0012).
+   the last stable release of each browser in the year (ADR-0004).
 4. Run the completeness query below for the year. Give each new ID a row and
    a status.
 5. Promote each `Enhancement` that is now Baseline at the floor. It becomes
-   `Adopted` in "Baseline at the floor", and its guard is deleted (ADR-0011
+   `Adopted` in "Baseline at the floor", and its guard is deleted (ADR-0005
    rule 2).
 6. Recheck each `Later` row. Carry it, adopt it, or skip it.
 7. List removals: BCD entries whose `version_removed` falls between the old

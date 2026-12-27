@@ -296,7 +296,7 @@
 
   /* The list itself carries `popover`. At this width the popover is
      neutralized back into normal flow — display and position overridden
-     unconditionally, regardless of open/closed state. See ADR-0006. */
+     unconditionally, regardless of open/closed state. See docs/navigation.md. */
   .site-header .site-nav ul[popover] {
     display: flex;
     flex-direction: row;

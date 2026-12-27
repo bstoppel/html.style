@@ -174,7 +174,7 @@ class SiteHeader extends HTMLElement {
 
     // Built with DOM methods, not an HTML string: append() adds strings as
     // text, so slot content is never parsed as markup, and the page works
-    // under Trusted Types (ADR-0015).
+    // under Trusted Types (ADR-0006).
     const h = (tag, attributes, ...children) => {
       const node = document.createElement(tag);
       for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);

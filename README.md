@@ -126,7 +126,7 @@ html.style/
 │   ├── css/, js/, components/        # Sources for the above
 │   ├── partials/                     # Build-time HTML partials
 │   └── *.html                        # Page sources
-└── docs/                             # frameworks.md, design-system.md, positioning.md
+└── docs/                             # Guides, decisions (adr/), and yearly feature lists (standards/)
 ```
 
 ### Quick Start: Just Open and Edit
@@ -805,9 +805,9 @@ html.style targets modern evergreen browsers:
 - **Firefox**: 162+
 - **Safari**: 27.3+
 
-These are hard floors, not a rolling window. The floor is the last stable release of each browser in the year ([ADR-0012](docs/adr/0012-floor-is-last-release-of-year.md)); html.style does not choose it. The framework assumes every feature listed below is present, with no polyfills.
+These are hard floors, not a rolling window. The floor is the last stable release of each browser in the year ([ADR-0004](docs/adr/0004-browser-floor-and-yearly-release.md)); html.style does not choose it. The framework assumes every feature listed below is present, with no polyfills.
 
-A few features that are not yet in every floor browser ship as enhancements, because a browser without them shows the same page ([ADR-0011](docs/adr/0011-graceful-degradation-enhancements.md), [ADR-0013](docs/adr/0013-html-features-that-safely-degrade.md), [ADR-0014](docs/adr/0014-javascript-features-that-safely-degrade.md)). [docs/standards/2026.md](docs/standards/2026.md) lists them.
+A few features that are not yet in every floor browser ship as enhancements, because a browser without them shows the same page ([ADR-0005](docs/adr/0005-features-that-safely-degrade.md)). [docs/standards/2026.md](docs/standards/2026.md) lists them.
 
 The floor rises once a year, with the pinned release. See [Version](#version).
 
@@ -929,7 +929,7 @@ Install a pinned year with a version range:
 npm install @bstoppel/html.style@2026
 ```
 
-[ADR-0004](docs/adr/0004-yearly-standards-snapshot.md) records the decision.
+[ADR-0004](docs/adr/0004-browser-floor-and-yearly-release.md) records the decision.
 
 ---
 

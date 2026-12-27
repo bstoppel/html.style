@@ -58,7 +58,7 @@ The brand ramp is generated from one hue, so changing it is a single line:
 
 ```css
 :root {
-  --p-brand-hue: 200; /* blue instead of purple */
+  --p-brand-hue: 200; /* blue instead of the default amber */
 }
 ```
 
@@ -131,6 +131,34 @@ Under `prefers-reduced-motion: reduce` the framework collapses
 boundary**, so this reaches inside components — a media query in the global
 stylesheet cannot. A component that builds its transitions from the token needs
 no reduced-motion rule of its own.
+
+### Animating the brand hue
+
+`--p-brand-hue` is registered with `@property`, so it can be animated. `:root`
+has a transition on it, and every colour built from it follows with no
+transition of its own.
+
+- **Write a bare number:** `--p-brand-hue: 210`, not `210deg`.
+- **An invalid value is ignored as a whole.** The element keeps the hue it
+  inherits, or the default at the root. Without the registration, each colour
+  that uses the hue would fail in its own way.
+- **The hue changes in a straight line.** Going from 350 to 10 passes through
+  180, not through 0.
+
+No other primitive is registered, because nothing animates one. Register a token
+when something does.
+
+### Page transitions
+
+A link to another page on the same site fades between the two, from one CSS rule
+(`@view-transition`) and no script. Its duration and easing come from the motion
+tokens, so reduced motion applies to it like everything else.
+
+Transitions inside a page (`document.startViewTransition()`) are left to the
+consumer. They help when something moves or changes size. For a change that only
+fades, the component's own transition is enough. A `view-transition-name` inside
+a shadow root also does not work reliably
+([csswg-drafts#11273](https://github.com/w3c/csswg-drafts/issues/11273)).
 
 ## Colour schemes
 

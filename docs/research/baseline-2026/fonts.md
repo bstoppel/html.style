@@ -1,8 +1,13 @@
 # 2026 baseline proposal: fonts as a platform capability
 
+> **Note:** this report is evidence from 2026-12-26, before the ADRs were
+> merged and renumbered. The ADR numbers were updated; see the note in
+> [README.md](README.md) for the old numbers. Comments about what an ADR says
+> or should change refer to the earlier text.
+
 > Agent proposal, not a decision. Written 12/26/2026 on branch
 > `typography-research` (HEAD `0347dab`, with the working-tree CLAUDE.md that
-> states the 159/162/27.3 floor and ADR-0012).
+> states the 159/162/27.3 floor and ADR-0004).
 > Data: MDN browser-compat-data (BCD) 8.1.14 and web-features 3.51.0, read as
 > local JSON. Scripts:
 > `/private/tmp/claude-501/s/698379469220/scratchpad/agents-scripts/fonts_bcd.py`
@@ -28,9 +33,9 @@
 - Color fonts are still not interoperable at the format level. COLRv1 lacks
   WebKit; OpenType-SVG lacks Blink. A `src` list with `tech()` serves each
   engine a format it can draw, with no script. That is an enhancement under
-  ADR-0011, and it is a consumer recipe, not something html.style ships.
+  ADR-0005, and it is a consumer recipe, not something html.style ships.
 - Fonts degrade through the platform's own fallback lists (`src`, the
-  `font-family` stack, per-glyph fallback). ADR-0011 rule 1 names three
+  `font-family` stack, per-glyph fallback). ADR-0005 rule 1 names three
   mechanisms and none of them is this one. Proposal: add it.
 - web-features hides three non-interoperable font formats inside features
   marked Baseline (`svg`, `font-face`). Font tracking must read BCD keys, not
@@ -95,7 +100,7 @@ shipped it in a 2026 release.
 
 | Note says | Data now says | Effect |
 |---|---|---|
-| Lock floor Chrome 157 | Chrome 159 (ADR-0012) | None for fonts. No font key changes in Chrome 158 or 159 |
+| Lock floor Chrome 157 | Chrome 159 (ADR-0004) | None for fonts. No font key changes in Chrome 158 or 159 |
 | `font-variant-position: sub/super` is at both floors | BCD marks Chrome 117 and Safari 9.1 partial; web-features `font-variant-position` is not Baseline | Not Baseline. Hand to the CSS agent |
 | OpenType-SVG, sbix, CBDT appear only as BCD rows | web-features places `OpenType_SVG` in the `svg` feature and sbix and CBDT in `font-face`. Both features are Baseline "high" | A tracker that reads web-features feature status would call all three Baseline. Read the BCD key, or web-features `by_compat_key` |
 | `tech()` selection works "with no script, at both floors" | True for keywords an engine parses. WebKit has no `drop_invalid_item`: a `src` item it cannot parse invalidates the whole `src` descriptor | The recipe needs a cascade fallback for any keyword WebKit may not parse (section 5, recipe C) |
@@ -107,17 +112,17 @@ Failure mode is what an engine without the feature shows.
 
 | Candidate | Missing at floor | Failure mode | Decision |
 |---|---|---|---|
-| `ui-monospace` first in `--p-font-mono` (already shipped, `:150`) | Blink, Gecko | Next family in the stack | **Adopt** (keep). List it as an enhancement, as ADR-0011 already says |
+| `ui-monospace` first in `--p-font-mono` (already shipped, `:150`) | Blink, Gecko | Next family in the stack | **Adopt** (keep). List it as an enhancement, as ADR-0005 already says |
 | Color font recipe: `src` with `tech(color-COLRv1)`, then `tech(color-SVG)`, then a plain outline file | None, if all three files exist | Each engine takes the first item it supports. No script | **Adopt** as a documented consumer recipe. html.style ships no font |
 | Single-format color font, annotated with `tech()` | WebKit (COLRv1) or Blink (SVG) | Engine skips the only item, the face fails, the `font-family` stack applies: the page as it is today | **Adopt** as recipe guidance: always annotate `tech()` |
-| Single-format color font, not annotated | Same | Engine loads the file and draws the monochrome outlines in `color`. That is a third rendering, neither today's page nor the design | **Skip**. It fails ADR-0011 rule 1 read strictly |
+| Single-format color font, not annotated | Same | Engine loads the file and draws the monochrome outlines in `color`. That is a third rendering, neither today's page nor the design | **Skip**. It fails ADR-0005 rule 1 read strictly |
 | `font-palette` with `@font-palette-values` in the recipe | None (properties are Baseline) | Where the served file has no `CPAL` table (Google Fonts' Safari file), the default artwork | **Adopt** in the recipe, with the note's caveat that palette colors must be literals |
 | `ui-serif`, `ui-sans-serif`, `ui-rounded` in the shipped stacks | Blink, Gecko | Next family | **Skip**. `system-ui` already gives the Apple face for sans; `ui-serif` would change only Safari's serif. Allowed is not wanted |
-| Incremental Font Transfer, `tech(incremental)` | No BCD key | If WebKit does not parse the keyword, the whole `src` drops (section 3) | **Later**. Fails ADR-0011 rule 3: no BCD key to check |
+| Incremental Font Transfer, `tech(incremental)` | No BCD key | If WebKit does not parse the keyword, the whole `src` drops (section 3) | **Later**. Fails ADR-0005 rule 3: no BCD key to check |
 | `font-variation-settings` descriptor | WebKit | Default axis values unless the property also sets them | **Skip**. html.style ships no faces; the property does the job |
 | `font-width` descriptor or property | Gecko (descriptor), Blink (property) | Normal width | **Skip**. `font-stretch` is the Baseline spelling |
 | `palette-mix()`, animated `font-palette` | Gecko, WebKit | Earlier `font-palette` applies | **Skip**. One engine, no use |
-| `<meta name="text-scale" content="scale">` in the starter | Gecko, WebKit | Unknown `name` ignored; text stays at browser size | **Later**. It is HTML; ADR-0011 covers CSS only. **Judgment:** the strongest font item for the HTML record, because the rem-based type scale would follow the OS text size in Chrome |
+| `<meta name="text-scale" content="scale">` in the starter | Gecko, WebKit | Unknown `name` ignored; text stays at browser size | **Later**. It is HTML; ADR-0005 covers CSS only. **Judgment:** the strongest font item for the HTML record, because the rem-based type scale would follow the OS text size in Chrome |
 | `env(preferred-text-scale)` | Gecko, WebKit | Declaration invalid; earlier declaration applies | **Skip**. The meta tag gives the effect without new CSS |
 | Local Font Access | Gecko, WebKit | A call throws | **Skip**. JavaScript, permission prompt, no use |
 | `FontFaceSetLoadEvent`, `loadingdone` | WebKit | Listener never fires with the data | **Skip**. If a component ever waits for fonts, `document.fonts.ready` is Baseline |
@@ -162,7 +167,7 @@ stylesheet, after `html.style.css`:
   the smaller file with palettes. For any keyword WebKit may not parse (today:
   `incremental`), write a safe `src` first and the enhanced `src` second in
   the same rule; WebKit keeps the first when it rejects the second. That is
-  ADR-0011's cascade fallback applied to a descriptor.
+  ADR-0005's cascade fallback applied to a descriptor.
 - **D. Palettes.** `@font-palette-values --brand { font-family: …;
   override-colors: 0 oklch(…); }` with literal OKLCH colors, selected by
   `font-palette: var(--hs-…-palette, normal)`. State that palette colors do
@@ -176,7 +181,7 @@ Recipes stay out of `dist/`, so the delete-key cost is zero.
 ### How fonts degrade
 
 CSS has one failure behavior: an engine drops what it does not parse. Fonts
-add a second one, which ADR-0011 rule 1 does not name. The platform walks a
+add a second one, which ADR-0005 rule 1 does not name. The platform walks a
 fallback list and takes the first entry it can use:
 
 1. **`src` list.** The engine skips an item whose `format()` or `tech()` it
@@ -190,10 +195,10 @@ When the list ends at a family the page already used, the result is the page
 as it is today, and no code stands in for the feature. The mechanism is the
 same one `<picture>`/`<source type>` and `image-set(type())` use for media.
 
-**Proposal: add a fourth mechanism to ADR-0011 rule 1**, "the engine skips an
+**Proposal: add a fourth mechanism to ADR-0005 rule 1**, "the engine skips an
 entry in a platform fallback list (`src`, `font-family`, `image-set()`) and
 uses the next." Rule 3's BCD check applies to the entry's own key (for example
-`OpenType_COLRv1`). **Judgment:** amend ADR-0011 rather than write a fonts
+`OpenType_COLRv1`). **Judgment:** amend ADR-0005 rather than write a fonts
 record, because `@font-face` is CSS syntax. `<source type>` for media goes in
 the HTML record and cites the same mechanism.
 
@@ -224,7 +229,7 @@ scripts named at the top do this and could seed the scanner ADR-0004 asks for.
 | Capability | Why it matters | Source today | Handling |
 |---|---|---|---|
 | Support per `tech()` keyword (does WebKit report `color-COLRv1` unsupported, does it parse `incremental`) | Recipe C depends on it | BCD has one `tech_keyword` row for all keywords | **Judgment:** a one-page fixture that logs `CSS.supports("font-tech(…)")` for each keyword, run once a year in Playwright's three engines. **Later**: only if recipe C ships |
-| Incremental Font Transfer | Smaller CJK and large-family downloads | No BCD key | Re-check each year. Fails ADR-0011 rule 3 until a key exists |
+| Incremental Font Transfer | Smaller CJK and large-family downloads | No BCD key | Re-check each year. Fails ADR-0005 rule 3 until a key exists |
 | Variable-font table versions (`avar` 2) and layout tech (`features-aat`, `features-graphite`) | Affects whether a variable or complex-script font renders as designed | No BCD key; `font-variation-settings` is the only proxy | Record as unknown |
 | `emoji`, `fangsong` generics, `generic()` | Generic stacks | Not in BCD `font-family` | Record as unknown |
 | Which local fonts exist per OS, and what `system-ui` resolves to | Recipe B's `local()`, the shipped stacks | None; not a standards question | State the limit in the recipe |
@@ -238,7 +243,7 @@ scripts named at the top do this and could seed the scanner ADR-0004 asks for.
 | `docs/research/browser-landings-2026.md` | Add a Fonts section: font metric overrides (Baseline 12/14/2026), `font-family: math` (03/24/2026), `FontFace.width`; enhancement `ui-monospace`; not adopted: COLRv1, OpenType-SVG, `text-scale` | **Adopt**. The 2026 list omits font metric overrides |
 | `docs/research/typography-platform-features.md` | Add a dated note with the section 3 corrections and the 159 floor | **Adopt** |
 | `docs/design-system.md` | New "Fonts" section with recipes A to D | **Adopt** |
-| `docs/adr/0011-graceful-degradation-enhancements.md` | Rule 1 gains the fallback-list mechanism; "What it admits" names the color-font recipe with its `tech()` annotation | **Adopt**, as an amendment for the maintainer to accept |
+| `docs/adr/0005-features-that-safely-degrade.md` | Rule 1 gains the fallback-list mechanism; "What it admits" names the color-font recipe with its `tech()` annotation | **Adopt**, as an amendment for the maintainer to accept |
 | `src/css/html.style.css:148` | Drop `-apple-system, BlinkMacSystemFont` | **Adopt**, separate PR |
 | `src/css/html.style.css:36-37` | Font-smoothing properties | **Later**, ask the maintainer |
 | `docs/mission.md` | The mission names three pillars: HTML, CSS, JavaScript. Fonts and media are platform resources that none of the three covers | **Later**. The maintainer writes the wording; I flag the gap only |

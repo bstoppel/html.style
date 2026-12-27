@@ -81,8 +81,8 @@ declaration is dead weight. The framework's own stylesheet carries none.
   what the `:not(:defined)` rule below covers. Do not describe the component
   layer as working without JS.
 - Components are custom elements prefixed `hs-`, one per file in `src/components/`
-- Shadow-DOM components extend Lit; light-DOM components may extend
-  `HTMLElement` directly
+- Components extend `HTMLElement`. Four shadow-DOM components still extend Lit
+  (see [Dependencies](#dependencies))
 - Shadow components must restate the reset they need (`box-sizing`,
   `prefers-reduced-motion`) — the global reset stops at the shadow boundary
 - Give every shadow component a `hs-*:not(:defined)` rule in the global
@@ -192,22 +192,21 @@ test: add visual regression tests
 
 ### Dependencies
 
-**Lit is the single sanctioned runtime dependency**, for shadow-DOM components only.
+**Lit is the only runtime dependency, and the goal is to remove it.** Four
+shadow-DOM components use it for reactive attributes and template updates.
+[ADR-0002](docs/adr/0002-component-model.md) has the reasons.
 
-Writing reactive attributes and efficient template updates by hand is several
-hundred lines of infrastructure before the first component ships. Lit is ~5KB,
-and building on it keeps the shadow components Declarative Shadow DOM
-*compatible*, so a consumer who does have a server render (Next, Nuxt, Astro)
-can emit `<template shadowrootmode>` for them. The framework's own no-build path
-never can — nothing exists to do the emitting, which is why the global
-stylesheet reserves each shadow component's box instead. This is a deliberate,
-bounded exception to the no-dependency rule - not a precedent.
-
-Proposals for any other runtime dependency should expect to be rejected.
+- Do not add Lit to a component that does not use it. A new component extends
+  `HTMLElement`.
+- Do not propose another runtime dependency.
+- Keep shadow components compatible with Declarative Shadow DOM, so that a
+  consumer with a server render can emit `<template shadowrootmode>`. The
+  no-build path has no server to do that, which is why the global stylesheet
+  reserves each shadow component's box.
 
 ### What We Don't Accept
 
-- Runtime dependencies other than Lit (see above)
+- New runtime dependencies, or more use of Lit (see above)
 - Non-standard color formats (prefer OKLCH)
 - Utility class frameworks (we use semantic HTML)
 - Build-time complexity without clear benefit

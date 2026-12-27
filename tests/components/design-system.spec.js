@@ -37,7 +37,7 @@ test.describe('Token layer', () => {
     // The whole point of the primitive tier: one hue drives the brand.
     await page.evaluate(() => document.documentElement.style.setProperty('--p-brand-hue', '140'));
     // --p-brand-hue is registered via @property and :root transitions it
-    // (ADR-0009), so the new value is not readable synchronously — same
+    // (docs/design-system.md), so the new value is not readable synchronously — same
     // reason the resize and recolour tests below wait.
     await page.waitForTimeout(350);
     const after = await backgroundColor();

@@ -1,5 +1,10 @@
 # 2026 baseline proposal: document and delivery platform
 
+> **Note:** this report is evidence from 2026-12-26, before the ADRs were
+> merged and renumbered. The ADR numbers were updated; see the note in
+> [README.md](README.md) for the old numbers. Comments about what an ADR says
+> or should change refer to the earlier text.
+
 Area: what the starter template and the `dist/` delivery touch beyond element,
 CSS and JS APIs. That is `<meta>`, `<link>` and `<script type>` features,
 module loading and `file://`, navigation plumbing, the web app manifest,
@@ -7,7 +12,7 @@ security a static page can set, HTTP features a static host decides, and
 Global Privacy Control.
 
 Floor: Chrome and Edge 159, Firefox 162, Safari 27.3, desktop and mobile
-(ADR-0012). The previous stated floor was Chrome 157.
+(ADR-0004). The previous stated floor was Chrome 157.
 
 Data: MDN browser-compat-data 8.1.14 and web-features 3.51.0, local copies.
 A version below means the first release with plain support: no prefix, no
@@ -33,7 +38,7 @@ All rows are Baseline at C159 F162 S27.3 on desktop and mobile.
 
 | Feature | Versions | Baseline | Used today | Proposal |
 |---|---|---|---|---|
-| Cross-document view transitions: `@view-transition`, `navigation`, `types` | C126 F162 S18.2 | 12/08/2026 | Yes, `src/css/html.style.css:837` | Keep. Update ADR-0008's table: Firefox shipped it in 162 |
+| Cross-document view transitions: `@view-transition`, `navigation`, `types` | C126 F162 S18.2 | 12/08/2026 | Yes, `src/css/html.style.css:837` | Keep. Update the former view transitions record's table: Firefox shipped it in 162 |
 | `pageswap` / `pagereveal` events | C124 F162 S26.4 | 12/2026 | No | **Skip**: no named transitions or types to set from script |
 | `blocking="render"` on `<link>`, `<script>`, `<style>` | C105 F162 S18.2 | 12/08/2026 | No | **Skip** on scripts: `hs-*:not(:defined)` already covers the upgrade gap, and blocking costs LCP |
 | `<link rel="expect">` | C124 F162 S18.2 | 12/08/2026 | No | **Later**: spike #116 owns it. The only transition today is the root, with no named elements to wait for |
@@ -74,12 +79,12 @@ All rows are Baseline at C159 F162 S27.3 on desktop and mobile.
 
 ## 5. Features that safely degrade
 
-These are HTML-shaped, so ADR-0011 does not cover them. Each needs the HTML
+These are HTML-shaped, so ADR-0005 does not cover them. Each needs the HTML
 decision record. The failure mode column is what that record must state.
 
 | Feature | Versions | BCD rule 3 | Engine without it | Proposal |
 |---|---|---|---|---|
-| Speculation rules, `prefetch` with `eagerness` and `where` | C121 S27.3; no Firefox | standard track, not deprecated, two engines | A `<script>` with an unknown `type` is a data block: not executed, no error, no request. Navigation works as today | **Adopt** in the starter and the website after the HTML record: `{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}`. Multi-page static sites are the main path, and prefetch makes the ADR-0008 transition start without a network wait |
+| Speculation rules, `prefetch` with `eagerness` and `where` | C121 S27.3; no Firefox | standard track, not deprecated, two engines | A `<script>` with an unknown `type` is a data block: not executed, no error, no request. Navigation works as today | **Adopt** in the starter and the website after the HTML record: `{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}`. Multi-page static sites are the main path, and prefetch makes the the former view transitions record transition start without a network wait |
 | Speculation rules, `prerender` | Chrome only, `experimental: true` | standard track | As above | **Skip**: one engine, and it runs page script early, which the starter's theme script and `localStorage` reads do not expect |
 | `<meta name="theme-color">` with `media` | Chrome Android 92, Safari 15; no Chrome desktop, no Firefox | standard track | Ignores the meta. Browser chrome keeps its default color | Keep, already used (`src/index.html:8-9`). **List** it as an enhancement |
 | Web app manifest | Chrome 39, Safari 17; no Firefox desktop | standard track | Ignores `<link rel="manifest">`. The page is not installable | Keep after the section 4 fixes. **List** it as an enhancement |
@@ -128,9 +133,9 @@ it. Leave installability as a human check while the starter has only one icon.
 
 | File | Change |
 |---|---|
-| `README.md:797-801` | Floor still says Chrome 157 and names the features that set it. Change to 159 and to the ADR-0012 reason |
+| `README.md:797-801` | Floor still says Chrome 157 and names the features that set it. Change to 159 and to the ADR-0004 reason |
 | `website/support.html:8`, `:15`, `:59`; `website/platform-2026.html:56` | Chrome 157 to 159 |
-| `docs/adr/0008-view-transitions.md` | Support table says Firefox has not shipped. Firefox 162 did, and the whole plumbing (`pageswap`, `pagereveal`, `types`) is Baseline. Its "Revisit when Firefox ships" item is now due |
+| the former view transitions record | Support table says Firefox has not shipped. Firefox 162 did, and the whole plumbing (`pageswap`, `pagereveal`, `types`) is Baseline. Its "Revisit when Firefox ships" item is now due |
 | `docs/research/browser-landings-2026.md` | Add the 157 to 159 delta (GPC and the media pseudo-classes). Move speculation rules to the enhancement list |
 | `CLAUDE.md` Delivery Model | After the classic build lands, say that `html.style.js` also ships a classic build. Until then, say it is module-only and fails from `file://` |
 | `CONTRIBUTING.md:89` | "Respect Global Privacy Control" has no stated meaning. Replace with: html.style ships no tracking; a consumer who adds analytics reads `navigator.globalPrivacyControl` before loading it |

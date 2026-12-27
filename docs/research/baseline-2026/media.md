@@ -1,5 +1,10 @@
 # Media in the 2026 baseline
 
+> **Note:** this report is evidence from 2026-12-26, before the ADRs were
+> merged and renumbered. The ADR numbers were updated; see the note in
+> [README.md](README.md) for the old numbers. Comments about what an ADR says
+> or should change refer to the earlier text.
+
 Proposal for html.style's 2026 pinned release. Area: images, video, audio,
 captions, SVG, favicons, HDR and wide gamut, and how the yearly feature list
 tracks them.
@@ -102,19 +107,19 @@ These are Baseline features that html.style uses wrongly or not at all.
 
 ## 4. Candidates that safely degrade
 
-ADR-0011 (`/Users/brett/Projects/html.style/docs/adr/0011-graceful-degradation-enhancements.md`)
+ADR-0005 (`docs/adr/0005-features-that-safely-degrade.md`)
 covers CSS only. HTML enhancements wait for their own record. Most media
 enhancements are HTML, so the table marks which record each depends on.
 
 | Feature | Mechanism | Failure mode in a browser without it | Record | Verdict |
 |---|---|---|---|---|
 | `sizes="auto, <fallback list>"` with `loading="lazy"` | HTML: the parser skips the unknown `auto` entry and uses the rest of the list | The `sizes` list chooses the source, as today | HTML ADR | **Later.** Wait for the HTML ADR. Note the Safari 27 bug with SVG plus `object-fit`, which `.frame` uses. Judgment: this is the media version of a container query, because it picks the source from layout size instead of viewport width. |
-| `<source type="image/jxl">` before an AVIF `<img>` | HTML: `<picture>` skips a `<source>` with an unknown type | AVIF loads | HTML ADR | **Later** (docs only). Fails ADR-0011 rule 3 as a machine check, because BCD has `standard_track: false` for JPEG XL (no spec URL; the standard is ISO/IEC 18181). See section 5. |
+| `<source type="image/jxl">` before an AVIF `<img>` | HTML: `<picture>` skips a `<source>` with an unknown type | AVIF loads | HTML ADR | **Later** (docs only). Fails ADR-0005 rule 3 as a machine check, because BCD has `standard_track: false` for JPEG XL (no spec URL; the standard is ISO/IEC 18181). See section 5. |
 | `loading="lazy"` on `<video>`/`<audio>` | HTML: unknown attribute ignored | Media loads as `preload` says | HTML ADR | **Later.** One engine, marked experimental. |
 | `<img controls>` for animated images | HTML: unknown attribute ignored | Animation plays without controls | HTML ADR | **Skip.** Safari only, partial, experimental. |
-| `dynamic-range-limit` on `img, video` | CSS: ignored | HDR media shows at full brightness, as today | ADR-0011 | **Later.** Qualifies. Judgment: a framework default would clamp HDR for everyone, and a hook that does nothing by default is code with no problem. Document it as a one-liner for consumers who mix HDR photos with UI. |
-| `object-view-box` | CSS: ignored | Full image shows | ADR-0011 | **Skip.** `.frame` already crops with `object-fit` and `object-position`. |
-| `image-rendering: smooth` | CSS: ignored | `auto`, which is already smooth | ADR-0011 | **Skip.** No visible difference to want. |
+| `dynamic-range-limit` on `img, video` | CSS: ignored | HDR media shows at full brightness, as today | ADR-0005 | **Later.** Qualifies. Judgment: a framework default would clamp HDR for everyone, and a hook that does nothing by default is code with no problem. Document it as a one-liner for consumers who mix HDR photos with UI. |
+| `object-view-box` | CSS: ignored | Full image shows | ADR-0005 | **Skip.** `.frame` already crops with `object-fit` and `object-position`. |
+| `image-rendering: smooth` | CSS: ignored | `auto`, which is already smooth | ADR-0005 | **Skip.** No visible difference to want. |
 | `prefers-reduced-data` in `<source media>` | HTML or CSS | n/a | n/a | **Skip.** Behind a flag in every engine; fails rule 3. |
 
 ## 5. Tracking media in the yearly feature list
@@ -173,13 +178,13 @@ change html.style's code.
   is a product decision, not an engine one. Judgment: count a feature as
   Baseline only when every browser on the floor ships it, which is what
   web-features already does. ADR-0004 should say so.
-- **Rule 3 for media types.** ADR-0011 rule 3 checks BCD `standard_track`. BCD
+- **Rule 3 for media types.** ADR-0005 rule 3 checks BCD `standard_track`. BCD
   sets it to `false` for JPEG XL and ICO because they have no spec URL there,
   but both are published standards (ISO/IEC). The HTML record should define
   rule 3 for a media type as "published format standard (ISO/IEC, IETF, AOM,
   or W3C), shipped without a flag in at least one engine".
 - **Note for the HTML record.** `<source type>` in `<picture>`, `<video>`, and
-  `<audio>`, and the `sizes` list fallback, meet ADR-0011 rules 1 and 2
+  `<audio>`, and the `sizes` list fallback, meet ADR-0005 rules 1 and 2
   exactly. The browser skips what it cannot use, and the next entry is
   ordinary content, not code built to stand in for the feature. Name them as
   qualifying mechanisms.
@@ -271,8 +276,8 @@ is plain HTML that works when copied.
 | `CLAUDE.md` "Container Queries (Not Media Queries)", lines 221-223 | Reword the `@media` exception by its reason (section 6). Say that it governs the framework's CSS, not `<picture>`/`sizes`. | **Adopt** |
 | `CLAUDE.md` "Browser Support (2026 Baseline)" | Add one line: media formats and codecs do not set the floor; the platform negotiates them. | **Adopt** |
 | `docs/mission.md` | Media fits the mission's "native features" list. Judgment: name media in the vision or principle 6 only if the maintainer wants it there; section 5 works without a mission change. The out-of-scope row "Width-based media queries" stays as it is. | **Later**, maintainer's call |
-| `docs/adr/0004-yearly-standards-snapshot.md` | Yearly process: scan BCD `mediatypes` and the media keys in section 5, add a Media section to the list, and state that Baseline means every browser on the floor (the JPEG XL case). | **Adopt** |
-| The HTML record that ADR-0011 calls for | Name `<source type>` and the `sizes` fallback as qualifying mechanisms, and define rule 3 for media types. | **Adopt** when that record is written |
+| `docs/adr/0004-browser-floor-and-yearly-release.md` | Yearly process: scan BCD `mediatypes` and the media keys in section 5, add a Media section to the list, and state that Baseline means every browser on the floor (the JPEG XL case). | **Adopt** |
+| The HTML record that ADR-0005 calls for | Name `<source type>` and the `sizes` fallback as qualifying mechanisms, and define rule 3 for media types. | **Adopt** when that record is written |
 | `src/FAVICON_GENERATION.md` | Align with whatever B2 decides: which PNGs ship, and relative paths. | **Adopt** |
 | `docs/research/browser-landings-2026.md` | Add media pseudo-classes to the 2026 Baseline list (C158, so the 157 floor missed them) and `crisp-edges` to the smaller-fit list. | **Adopt** |
 

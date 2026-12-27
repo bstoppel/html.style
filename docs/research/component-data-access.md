@@ -1,5 +1,9 @@
 # Data access between components
 
+> **Note:** written against an earlier floor, and against a rule that counted
+> three engines. [ADR-0004](../adr/0004-browser-floor-and-yearly-release.md) now
+> counts browsers.
+
 > Research note, not a decision record. Written 2026-11-21 against commit
 > `342ce01` (branch `add-pr-pipeline`, `dist/` in sync per `node build.js --check`).
 > Question from the maintainer: "Best practices for handling data access between
@@ -53,7 +57,7 @@ These come from the repo and are binding.
    components** (`CONTRIBUTING.md:191-202`). `@lit/context` and
    `@lit-labs/signals` are separate npm packages.
 3. **Light vs shadow DOM.** Eleven components extend `HTMLElement` directly and
-   four extend `LitElement` (ADR-0002, `docs/adr/0002-web-components-as-delivery-mechanism.md`).
+   four extend `LitElement` (ADR-0002, `docs/adr/0002-component-model.md`).
    Anything that needs a Lit reactive-controller host does not reach the eleven.
 4. **The manifest is the machine-readable contract.** The schema's custom
    element declaration has `attributes`, `events`, `slots`, `cssParts`,
@@ -63,10 +67,11 @@ These come from the repo and are binding.
    "references an element by ID".
 5. **The floor is Chrome/Edge 131, Firefox 133, Safari 18. No polyfills.** A
    feature missing in one engine at the floor does not qualify, because Baseline
-   here means three engines (ADR-0004, `docs/adr/0004-yearly-standards-snapshot.md`).
-   ADR-0010 applied this to container style queries.
-6. **Reversibility is the tiebreaker.** ADR-0007 ships the reversible option and
-   promotes only on concrete evidence (`docs/adr/0007-convenience-component-test.md`).
+   here meant three engines under the rule of the time. The current
+   [ADR-0004](../adr/0004-browser-floor-and-yearly-release.md) counts browsers
+   instead. The former container style queries record applied this to container style queries.
+6. **Reversibility is the tiebreaker.** ADR-0002 ships the reversible option and
+   promotes only on concrete evidence (`docs/adr/0002-component-model.md`).
 
 ## 2. What the existing components do
 
@@ -659,7 +664,7 @@ spirit of `position.js`, shared and deletable:
 - The convention covers every row in section 4 with features that are at the
   floor, work from `file://`, need no new dependency, and are already native in
   every framework the project supports.
-- It is reversible in ADR-0007's sense. A component can start honoring a
+- It is reversible in ADR-0002's sense. A component can start honoring a
   context request later without breaking anyone. A shipped store or context API
   that people depend on cannot be withdrawn without a migration.
 - It is what an agent can learn once and predict everywhere, which is the
