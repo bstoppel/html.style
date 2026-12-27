@@ -56,8 +56,8 @@ const SCRIPT_CLASSIC = 'js/html.style.classic.js';
 
 /**
  * The browser floor, as esbuild targets: the last stable release of each
- * browser in the year (docs/adr/0012-floor-is-last-release-of-year.md, added
- * in PR #141). New JavaScript syntax must be Baseline at the floor
+ * browser in the year (docs/adr/0012-floor-is-last-release-of-year.md).
+ * New JavaScript syntax must be Baseline at the floor
  * (docs/adr/0014-javascript-features-that-safely-degrade.md). With a browser
  * list, esbuild lowers only the syntax these browsers lack. Each yearly lock
  * edits this constant.
