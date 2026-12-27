@@ -41,11 +41,48 @@ test.describe('atoms', () => {
   });
 
   test('a description list distinguishes terms from descriptions', async ({ page }) => {
-    const term = await computed(page, 'dt', ['font-variation-settings']);
+    const term = await computed(page, 'dt', ['font-weight']);
     const description = await computed(page, 'dd', ['padding-inline-start']);
 
-    expect(term['font-variation-settings']).toContain('wght');
+    expect(term['font-weight']).toBe('600');
     expect(Number.parseFloat(description['padding-inline-start'])).toBeGreaterThan(0);
+  });
+
+  test('weights apply to a static font, not only to a variable one (#127)', async ({ page }) => {
+    // font-variation-settings: "wght" only moves a font that has a wght axis.
+    // Georgia, Arial and the serif stack have none, so every weight set that
+    // way computed to 400 and drew as body text. font-weight drives the wght
+    // axis on a variable font and picks the nearest face on a static one.
+    const weights = await page.evaluate(() => {
+      const box = document.createElement('div');
+      box.style.fontFamily = 'Georgia, serif';
+      box.innerHTML = `
+        <h2>Heading</h2>
+        <p><strong>strong</strong> <b>b</b></p>
+        <dl><dt>Term</dt><dd>Description</dd></dl>
+        <button type="button">Button</button>
+        <label for="weight-probe">Label</label><input id="weight-probe">
+        <fieldset><legend>Legend</legend></fieldset>
+        <details><summary>Summary</summary></details>
+        <table><tr><th>Header</th></tr></table>`;
+      document.body.append(box);
+      const selectors = ['h2', 'strong', 'b', 'dt', 'button', 'label', 'legend', 'summary', 'th'];
+      return Object.fromEntries(
+        selectors.map((s) => [s, getComputedStyle(box.querySelector(s)).fontWeight])
+      );
+    });
+
+    expect(weights).toEqual({
+      h2: '700',
+      strong: '600',
+      b: '600',
+      dt: '600',
+      button: '500',
+      label: '500',
+      legend: '600',
+      summary: '600',
+      th: '600',
+    });
   });
 
   test('a table caption is aligned with its cells, not centred', async ({ page }) => {
@@ -125,6 +162,84 @@ test.describe('atoms', () => {
  * under Playwright's per-pixel threshold and the screenshots pass unchanged.
  * Asserting the channels directly is what catches it.
  */
+test.describe('media sizing (#130)', () => {
+  // width and height attributes map to presentational width and height. The
+  // reset caps the width at the container; without block-size: auto the
+  // attribute height stays, and a 1200x600 image in a 300px column draws
+  // 300x600.
+  test('img and video keep their attribute ratio in a narrow container', async ({ page }) => {
+    await page.goto('/examples.html');
+
+    const sizes = await page.evaluate(async () => {
+      const box = document.createElement('div');
+      box.style.cssText = 'display: block; inline-size: 300px';
+      const img = document.createElement('img');
+      img.alt = '';
+      img.width = 1200;
+      img.height = 600;
+      img.src =
+        "data:image/svg+xml," +
+        encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='600'/>");
+      const video = document.createElement('video');
+      video.width = 1200;
+      video.height = 600;
+      box.append(img, video);
+      document.body.append(box);
+      await img.decode();
+      const size = (el) => {
+        const { width, height } = el.getBoundingClientRect();
+        return { width, height };
+      };
+      return { img: size(img), video: size(video) };
+    });
+
+    expect(sizes.img).toEqual({ width: 300, height: 150 });
+    expect(sizes.video).toEqual({ width: 300, height: 150 });
+  });
+
+  // The attributes map to aspect-ratio: auto W / H, and the "auto" lets the
+  // file's own ratio win once it loads. So block-size: auto drops the height
+  // attribute: a 64x64 img of a 2:1 file draws 64x32, not a 64x64 crop. A
+  // fixed-size crop needs a CSS block-size (or .frame). This pins that
+  // behaviour change so it stays documented.
+  test('a loaded img takes its file ratio over a mismatched attribute ratio', async ({ page }) => {
+    await page.goto('/examples.html');
+
+    const sizes = await page.evaluate(async () => {
+      const src =
+        "data:image/svg+xml," +
+        encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='600'/>");
+      const make = (style) => {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.width = 64;
+        img.height = 64;
+        img.src = src;
+        if (style) img.style.cssText = style;
+        return img;
+      };
+      const auto = make('');
+      const crop = make('block-size: 64px; object-fit: cover');
+      const frame = document.createElement('div');
+      frame.className = 'frame';
+      frame.style.cssText = 'inline-size: 64px; --frame-ratio: 1';
+      const framed = make('');
+      frame.append(framed);
+      document.body.append(auto, crop, frame);
+      await Promise.all([auto.decode(), crop.decode(), framed.decode()]);
+      const size = (el) => {
+        const { width, height } = el.getBoundingClientRect();
+        return { width, height };
+      };
+      return { auto: size(auto), crop: size(crop), framed: size(framed) };
+    });
+
+    expect(sizes.auto).toEqual({ width: 64, height: 32 });
+    expect(sizes.crop).toEqual({ width: 64, height: 64 });
+    expect(sizes.framed).toEqual({ width: 64, height: 64 });
+  });
+});
+
 test.describe('surface tint', () => {
   /** Resolve a token to its rendered channels. */
   const channels = (page, token) =>

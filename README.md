@@ -506,8 +506,9 @@ Fires `change` when the value changes, plus `hs-open` and `hs-close`. Exposes
 `::part(option-active)`.
 
 The listbox is deliberately **not** a popover and not in the top layer. It sits
-directly under its input, so ordinary absolute positioning reaches it, and CSS
-Anchor Positioning is not available at the supported floor — see
+directly under its input, so ordinary absolute positioning reaches it. It was
+built this way when CSS Anchor Positioning was above the floor. Anchor
+positioning is now Baseline, so moving the list to it is open work — see
 [docs/positioning.md](docs/positioning.md). The trade is that an
 `overflow: hidden` ancestor clips the list; you control that.
 
@@ -800,11 +801,13 @@ The showcase covers:
 
 html.style targets modern evergreen browsers:
 
-- **Chrome/Edge**: 157+
+- **Chrome/Edge**: 159+
 - **Firefox**: 162+
 - **Safari**: 27.3+
 
-These are hard floors, not a rolling window. The required features below land at different absolute versions in each engine. In 2026 the binding constraints are anchor positioning (Chrome 157, Firefox 162) and `<dialog closedby>` with `popover="hint"` (Safari 27.3), all Baseline in December 2026. There are no polyfills and no fallback paths; the framework assumes every feature listed here is present.
+These are hard floors, not a rolling window. The floor is the last stable release of each browser in the year ([ADR-0012](docs/adr/0012-floor-is-last-release-of-year.md)); html.style does not choose it. The framework assumes every feature listed below is present, with no polyfills.
+
+A few features that are not yet in every floor browser ship as enhancements, because a browser without them shows the same page ([ADR-0011](docs/adr/0011-graceful-degradation-enhancements.md), [ADR-0013](docs/adr/0013-html-features-that-safely-degrade.md), [ADR-0014](docs/adr/0014-javascript-features-that-safely-degrade.md)). [docs/standards/2026.md](docs/standards/2026.md) lists them.
 
 The floor rises once a year, with the pinned release. See [Version](#version).
 

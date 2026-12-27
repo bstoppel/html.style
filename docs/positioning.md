@@ -98,8 +98,8 @@ working unchanged.
 
 ## Outcome, 12/24/2026: the floor passed anchor positioning
 
-The revisit condition is met. The 2026 floor is Chrome 157, Firefox 162, and
-Safari 27.3, under [ADR-0004](adr/0004-yearly-standards-snapshot.md). All three
+The revisit condition is met. The 2026 floor is Chrome and Edge 159, Firefox
+162, and Safari 27.3, under [ADR-0012](adr/0012-floor-is-last-release-of-year.md). All three
 engines sit above Chrome 151, Firefox 151, and Safari 27, where
 browser-compat-data records `position-anchor` as fully supported.
 
