@@ -238,6 +238,42 @@ test.describe('hs-toggle (shadow DOM)', () => {
     );
     expect(parts).toEqual(['track', 'thumb']);
   });
+
+  // #138. The thumb starts at the track's inline start, which is the right edge
+  // in right-to-left text, so it has to travel toward the inline end there too.
+  for (const dir of ['ltr', 'rtl']) {
+    test(`the thumb stays inside the track and travels to the inline end (${dir})`, async ({ page }) => {
+      await page.goto('/examples.html');
+      const boxes = await page.evaluate(async (direction) => {
+        await customElements.whenDefined('hs-toggle');
+        const wrap = document.createElement('div');
+        wrap.dir = direction;
+        wrap.innerHTML = '<hs-toggle>Off</hs-toggle> <hs-toggle checked>On</hs-toggle>';
+        document.body.append(wrap);
+        const toggles = [...wrap.querySelectorAll('hs-toggle')];
+        await Promise.all(toggles.map((t) => t.updateComplete));
+        await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {})));
+        return toggles.map((t) => {
+          const track = t.shadowRoot.querySelector('.track').getBoundingClientRect();
+          const thumb = t.shadowRoot.querySelector('.thumb').getBoundingClientRect();
+          return {
+            track: { left: track.left, right: track.right },
+            thumb: { left: thumb.left, right: thumb.right },
+          };
+        });
+      }, dir);
+
+      for (const { track, thumb } of boxes) {
+        expect(thumb.left).toBeGreaterThanOrEqual(track.left);
+        expect(thumb.right).toBeLessThanOrEqual(track.right);
+      }
+
+      // Off sits at the inline start, on at the inline end.
+      const [off, on] = boxes;
+      const startGap = (b) => (dir === 'ltr' ? b.thumb.left - b.track.left : b.track.right - b.thumb.right);
+      expect(startGap(on)).toBeGreaterThan(startGap(off));
+    });
+  }
 });
 
 test.describe('Pre-upgrade rendering (the no-build path)', () => {

@@ -225,4 +225,4 @@ function compare(left, right, numeric, factor) {
   return factor * (a - b);
 }
 
-customElements.define('hs-sortable', HsSortable);
+if (!customElements.get('hs-sortable')) customElements.define('hs-sortable', HsSortable);

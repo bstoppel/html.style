@@ -8,11 +8,16 @@
  *
  * What it adds is the part the platform leaves to script:
  *
- *   - `<dialog open>` shows NON-modally. Getting a modal requires calling
- *     showModal() from JavaScript, so there is no declarative way to open one.
- *     The `open` attribute here means modal.
+ *   - `<dialog open>` shows NON-modally. A bare `<dialog>` can open as a modal
+ *     from a button with `commandfor` and `command="show-modal"`, but a built-in
+ *     command cannot target this wrapper, and a modal has no attribute for its
+ *     state. The `open` attribute here means modal.
  *   - Backdrop dismissal, as an attribute. This sets the native `closedBy`, so
  *     the PLATFORM does the dismissing; `persistent` narrows it to Escape.
+ *   - An accessible name. The <dialog> is named from its first heading, so a
+ *     screen reader announces more than "dialog". `aria-label` or
+ *     `aria-labelledby` on the host replace that, and are passed to the
+ *     <dialog>, where they take effect.
  *
  * Children are moved into the <dialog> once, on connect, so consumers write
  * their content directly and `<form method="dialog">` still finds its ancestor:
@@ -36,6 +41,11 @@
  * @attr {boolean} open - Present means the dialog is open, as a modal.
  * @attr {boolean} persistent - Do not close on backdrop click. Escape still
  *   works; the platform owns that and it is not overridden.
+ * @attr {string} aria-label - Accessible name for the dialog. Passed to the
+ *   wrapped <dialog>. Without it, or `aria-labelledby`, the dialog is named
+ *   from its first heading.
+ * @attr {string} aria-labelledby - IDs of the elements that name the dialog.
+ *   Passed to the wrapped <dialog>, and takes precedence over `aria-label`.
  *
  * @slot - The dialog's content.
  *
@@ -44,9 +54,11 @@
  */
 
 export class HsDialog extends HTMLElement {
-  static observedAttributes = ['open', 'persistent'];
+  static observedAttributes = ['open', 'persistent', 'aria-label', 'aria-labelledby'];
 
   #dialog = null;
+  /** Who set the <dialog>'s name: 'host', 'heading', or null for nobody here. */
+  #nameSource = null;
 
   connectedCallback() {
     if (!this.#dialog) {
@@ -59,6 +71,7 @@ export class HsDialog extends HTMLElement {
       this.#dialog.addEventListener('close', this.#onNativeClose);
     }
     this.#syncClosedBy();
+    this.#syncName();
     if (this.hasAttribute('open')) this.show();
   }
 
@@ -66,6 +79,10 @@ export class HsDialog extends HTMLElement {
     if (!this.isConnected || previous === current) return;
     if (name === 'persistent') {
       this.#syncClosedBy();
+      return;
+    }
+    if (name === 'aria-label' || name === 'aria-labelledby') {
+      this.#syncName();
       return;
     }
     if (name !== 'open') return;
@@ -81,6 +98,52 @@ export class HsDialog extends HTMLElement {
   #syncClosedBy() {
     if (!this.#dialog) return;
     this.#dialog.closedBy = this.hasAttribute('persistent') ? 'closerequest' : 'any';
+  }
+
+  /**
+   * Name the <dialog>. The host is a plain element with no role, so a name set
+   * on it would be ignored; the consumer's `aria-label` or `aria-labelledby` is
+   * passed to the <dialog> instead. With neither, the first heading names it
+   * through ARIA element reflection, so no generated id is needed. A name the
+   * consumer set on the <dialog> itself, through `.dialog`, is left alone.
+   */
+  #syncName() {
+    const dialog = this.#dialog;
+    if (!dialog) return;
+    const label = this.getAttribute('aria-label');
+    const labelledBy = this.getAttribute('aria-labelledby');
+
+    if (label !== null || labelledBy !== null) {
+      if (label === null) dialog.removeAttribute('aria-label');
+      else dialog.setAttribute('aria-label', label);
+      // Setting the attribute also drops any reflected heading.
+      if (labelledBy === null) dialog.ariaLabelledByElements = null;
+      else dialog.setAttribute('aria-labelledby', labelledBy);
+      this.#nameSource = 'host';
+      return;
+    }
+
+    // The host's name was removed: take back what was passed down.
+    if (this.#nameSource === 'host') {
+      dialog.removeAttribute('aria-label');
+      dialog.ariaLabelledByElements = null;
+    }
+
+    // Reflection writes an empty aria-labelledby, so an empty one is ours.
+    const ownLabelledBy = dialog.getAttribute('aria-labelledby');
+    if (dialog.hasAttribute('aria-label') || ownLabelledBy) {
+      // aria-labelledby wins over aria-label, so a reflected heading would
+      // hide the consumer's aria-label. A consumer's aria-labelledby attribute
+      // already replaced the reflected heading, and writing null here would
+      // delete that attribute, so leave it.
+      if (this.#nameSource === 'heading' && !ownLabelledBy) dialog.ariaLabelledByElements = null;
+      this.#nameSource = null;
+      return;
+    }
+
+    const heading = dialog.querySelector('h1, h2, h3, h4, h5, h6, [role="heading"]');
+    dialog.ariaLabelledByElements = heading ? [heading] : null;
+    this.#nameSource = heading ? 'heading' : null;
   }
 
   /**
@@ -103,6 +166,8 @@ export class HsDialog extends HTMLElement {
   /** Open as a modal. Idempotent. */
   show() {
     if (!this.#dialog || this.#dialog.open) return;
+    // Again here: content can arrive after connect, as a framework render does.
+    this.#syncName();
     // showModal(), not the `open` attribute: only the method puts the dialog in
     // the top layer, traps focus, and inerts the rest of the page.
     this.#dialog.showModal();
@@ -129,4 +194,4 @@ export class HsDialog extends HTMLElement {
   };
 }
 
-customElements.define('hs-dialog', HsDialog);
+if (!customElements.get('hs-dialog')) customElements.define('hs-dialog', HsDialog);

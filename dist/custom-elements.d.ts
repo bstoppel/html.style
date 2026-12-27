@@ -161,7 +161,7 @@ export interface HsDialogElementEventMap {
   'hs-close': Event;
 }
 
-/** <hs-dialog> — light DOM, wrapping a real <dialog>. The platform already does the hard parts: the top layer, the backdrop, the focus trap, inert-ing the page behind, Escape to close, returning focus to whatever opened it, and `<form method="dialog">`. None of that is reimplemented here — a native <dialog> does it, and this element wraps one. What it adds is the part the platform leaves to script: - `<dialog open>` shows NON-modally. Getting a modal requires calling showModal() from JavaScript, so there is no declarative way to open one. The `open` attribute here means modal. - Backdrop dismissal, as an attribute. This sets the native `closedBy`, so the PLATFORM does the dismissing; `persistent` narrows it to Escape. Children are moved into the <dialog> once, on connect, so consumers write their content directly and `<form method="dialog">` still finds its ancestor: <hs-dialog id="confirm"> <h2>Delete this?</h2> <form method="dialog"> <button value="cancel">Cancel</button> <button value="delete">Delete</button> </form> </hs-dialog> */
+/** <hs-dialog> — light DOM, wrapping a real <dialog>. The platform already does the hard parts: the top layer, the backdrop, the focus trap, inert-ing the page behind, Escape to close, returning focus to whatever opened it, and `<form method="dialog">`. None of that is reimplemented here — a native <dialog> does it, and this element wraps one. What it adds is the part the platform leaves to script: - `<dialog open>` shows NON-modally. A bare `<dialog>` can open as a modal from a button with `commandfor` and `command="show-modal"`, but a built-in command cannot target this wrapper, and a modal has no attribute for its state. The `open` attribute here means modal. - Backdrop dismissal, as an attribute. This sets the native `closedBy`, so the PLATFORM does the dismissing; `persistent` narrows it to Escape. - An accessible name. The <dialog> is named from its first heading, so a screen reader announces more than "dialog". `aria-label` or `aria-labelledby` on the host replace that, and are passed to the <dialog>, where they take effect. Children are moved into the <dialog> once, on connect, so consumers write their content directly and `<form method="dialog">` still finds its ancestor: <hs-dialog id="confirm"> <h2>Delete this?</h2> <form method="dialog"> <button value="cancel">Cancel</button> <button value="delete">Delete</button> </form> </hs-dialog> */
 export interface HsDialogElement extends HTMLElement {
   /** The wrapped native element, for anything this API does not cover. */
   dialog: HTMLDialogElement | null;
@@ -568,7 +568,7 @@ declare module 'react' {
       name?: string;
       /** Value of the chosen option. Reflected. */
       value?: string;
-      /** Visible label. Rendered as a real `<label for>` inside the shadow root, where the association works. */
+      /** Visible label. Rendered as a real `<label for>` inside the shadow root, where the association works. Without it, an outside `<label for>` or a wrapping `<label>` names the input. */
       label?: string;
       /** Placeholder text for the input. */
       placeholder?: string;
@@ -598,6 +598,10 @@ declare module 'react' {
       open?: boolean;
       /** Do not close on backdrop click. Escape still works; the platform owns that and it is not overridden. */
       persistent?: boolean;
+      /** Accessible name for the dialog. Passed to the wrapped <dialog>. Without it, or `aria-labelledby`, the dialog is named from its first heading. */
+      'aria-label'?: string;
+      /** IDs of the elements that name the dialog. Passed to the wrapped <dialog>, and takes precedence over `aria-label`. */
+      'aria-labelledby'?: string;
       children?: unknown;
       ref?: unknown;
       key?: unknown;

@@ -105,4 +105,4 @@ export class HsAccordion extends HTMLElement {
   };
 }
 
-customElements.define('hs-accordion', HsAccordion);
+if (!customElements.get('hs-accordion')) customElements.define('hs-accordion', HsAccordion);
