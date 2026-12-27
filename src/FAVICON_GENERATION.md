@@ -59,10 +59,11 @@ inkscape favicon.svg --export-filename=android-chrome-512x512.png -w 512 -h 512
 
 ## Required Files
 
-After generation, you should have:
+After generation, put the files next to `favicon.svg` in your copy of `dist/`
+(see [Link the Fallbacks](#link-the-fallbacks)). You should have:
 
 ```
-src/
+dist/
 ├── favicon.svg              # Modern browsers (with dark mode)
 ├── favicon.ico              # Legacy browsers (16x16, 32x32)
 ├── favicon-16x16.png        # Fallback
