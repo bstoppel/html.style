@@ -67,5 +67,6 @@ Return the structured result.
   in a review body. Don't answer the same finding twice.
   - `thread`: the thread's `id`, or 0 for a point from a review body.
   - `point`: the point in a few words.
+  - `action`: `changed`, `answered`, or `declined`, as defined above.
   - `body`: the reply, one to four sentences. Say what changed and where, or
     give the answer or the reason.

@@ -329,7 +329,7 @@ Before creating a PR:
 Fill in every section of
 [.github/pull_request_template.md](.github/pull_request_template.md), also when
 you create the PR with `gh pr create --body`, which skips the template. The
-"PR description" check verifies the first two:
+required "PR description" check verifies the first two:
 
 - **Platform areas:** tick each area that the PR changes.
 - **Picture:** show the change. Use a Mermaid diagram for structure or flow, a

@@ -30,16 +30,16 @@ name: PR pipeline
 # `claude setup-token`, so pipeline runs count against that plan's session and
 # weekly limits, not API credit.
 #
-# `result` (check name "Pipeline result") is the required status check, set by a
-# repository ruleset on main. Merging stays manual: merging to main deploys the
-# site.
+# `result` (check name "Pipeline result") is a required status check, and so is
+# "PR description" from pr-description.yml. A repository ruleset on main sets
+# both. Merging stays manual: merging to main deploys the site.
 
 on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
-  # Fixes are pushed with GITHUB_TOKEN, and its pushes never trigger
-  # `pull_request`. A dispatch is the one event GITHUB_TOKEN can start.
+  # Fixes are pushed with GITHUB_TOKEN, and GitHub holds the `pull_request` runs
+  # of such a push until a person approves them. A dispatched run starts at once.
   workflow_dispatch:
     inputs:
       pr:
@@ -154,6 +154,7 @@ jobs:
         run: |
           # Newest first, stopping at the first commit without a trailer: that
           # one came from a person, or answers one, so older fixes don't count.
+          # --first-parent leaves out the commits that a merge from main brings.
           #
           # Keep `separator`. Without it git ends each trailer with a newline of
           # its own, so a blank line follows every fix. sed would stop there,
@@ -177,6 +178,21 @@ jobs:
             echo "test_fix_ok=$(ok "$tests" "$MAX_TEST_FIXES")"
             echo "changes_ci=$changes_ci"
           } | tee -a "$GITHUB_OUTPUT"
+
+  # GitHub holds pr-description.yml after a push made with GITHUB_TOKEN, and
+  # the ruleset requires its result. On other runs it starts by itself.
+  # An edit to the description can cancel this job. That is harmless: `result`
+  # does not wait for it, and the edit's own run posts the status.
+  description:
+    name: Description
+    needs: context
+    if: github.event_name == 'workflow_dispatch'
+    permissions:
+      pull-requests: read
+      statuses: write
+    uses: ./.github/workflows/pr-description.yml
+    with:
+      pr: ${{ fromJSON(needs.context.outputs.pr) }}
 
   review:
     name: Adversarial review
