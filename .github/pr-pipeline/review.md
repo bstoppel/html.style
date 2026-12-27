@@ -17,8 +17,8 @@ review round.
 1. `gh pr view <number>` for the description, and `git diff <base>...<head>`
    for the change.
 2. `gh pr view <number> --comments` for earlier rounds. The pipeline's reviews
-   list earlier blocking findings. Its status comment lists findings the fixer
-   declined, with the fixer's reasons.
+   list earlier blocking findings. Its "Review response" comments and its
+   replies in the review threads say what was changed or declined, and why.
 3. The code around each change, not only the diff. A change is wrong if it
    breaks a caller that the diff doesn't show.
 4. The project rules. Read `docs/mission.md` and CLAUDE.md, and the records in
@@ -47,7 +47,12 @@ These are blocking:
 - Weakened verification: a deleted, skipped, or loosened test, an assertion
   changed to match the bug, an updated snapshot with no stated visual reason, a
   lowered threshold, a suppressed alert.
-- A claim in documentation or a comment that the code doesn't support.
+- A claim in documentation, a comment, or the pull request description that the
+  code doesn't support. That includes its diagram and its platform areas.
+- Added code whose reason a careful reader can't work out from the code around
+  it, with no comment that says why it is there: a workaround, a magic number,
+  an ordering that matters, a rejected obvious alternative. Name the question
+  the reader is left with. Don't ask for comments that repeat what code does.
 
 Everything else is a suggestion: naming, style, a structure you would prefer,
 an optional refactor, a test that would be nice to have. Never block on taste.
@@ -55,7 +60,7 @@ an optional refactor, a test that would be nice to have. Never block on taste.
 ## Later rounds
 
 From round 2 on, first check every blocking finding from earlier rounds. Drop
-the ones that are fixed. When the fixer declined a finding, judge the reason:
+the ones that are fixed. When the responder declined a finding, judge the reason:
 keep it blocking only if the reason is wrong, and say why.
 
 Then review what changed since the last round. `git log <base>..<head>` shows
@@ -74,6 +79,7 @@ yourself.
   head version of the file, inside the diff when possible, or 0 when the
   finding is about the whole file. `failure` is the concrete scenario. `fix`
   says what to change.
-- `suggestions`: at most five non-blocking notes, one sentence each.
+- `suggestions`: at most five non-blocking notes, one sentence each. From round
+  2 on, return none.
 
 An empty `blocking` list approves the pull request.

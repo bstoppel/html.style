@@ -326,6 +326,26 @@ Before creating a PR:
 2. Manually verify changes in browser at http://localhost:8080
 3. Ensure no accessibility regressions
 
+Fill in every section of
+[.github/pull_request_template.md](.github/pull_request_template.md), also when
+you create the PR with `gh pr create --body`, which skips the template. The
+"PR description" check verifies the first two:
+
+- **Platform areas:** tick each area that the PR changes.
+- **Picture:** show the change. Use a Mermaid diagram for structure or flow, a
+  before and after image for a visual change, and a short GIF or video for
+  motion or interaction. Commit image files to the orphan branch `pr-assets`
+  (create it if it is missing), never to the PR's own branch, and link the raw
+  URL. For a change with nothing to show, write `No picture: <reason>`.
+
+**Comment the why.** When a reader could ask "why is this here?", answer in a
+comment next to the code. Don't describe what the code does.
+
+**Reviews are answered automatically.** When the maintainer, a collaborator, or
+the adversarial reviewer submits a review, `.github/workflows/respond-to-review.yml` replies to
+each comment and pushes a change where one is appropriate. Pull before you
+continue work on a branch with an open PR.
+
 ## Before Committing
 
 Checklist:

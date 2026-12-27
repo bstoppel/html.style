@@ -1,0 +1,403 @@
+name: Respond to review
+
+# Answers a review: reads its comments, changes the code where a change is
+# appropriate, pushes, and replies to each comment.
+#
+# It starts in two ways:
+#
+# - A person with write access submits a review. A single inline comment and a
+#   reply in a thread both count, because GitHub submits each one as a review.
+# - pr-pipeline.yml calls it with the adversarial review's id. GitHub starts no
+#   workflow for a review that GITHUB_TOKEN posts, so the event can't cover it.
+#
+# This repository is public and anyone can submit a review, so only reviews
+# from people in TRUSTED are read. Claude holds no token that can push or
+# comment: `respond` edits a working tree, and `publish` does the rest in plain
+# steps.
+
+on:
+  pull_request_review:
+    types: [submitted]
+  workflow_call:
+    inputs:
+      pr:
+        description: Pull request number
+        required: true
+        type: number
+      review_id:
+        description: The adversarial review to answer
+        required: true
+        type: string
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN:
+        required: true
+    outputs:
+      work:
+        description: Whether there was anything to answer
+        value: ${{ jobs.respond.outputs.work }}
+      pushed:
+        description: Whether a commit was pushed
+        value: ${{ jobs.publish.outputs.pushed }}
+      rejected:
+        description: Protected paths that caused the change to be discarded
+        value: ${{ jobs.publish.outputs.rejected }}
+
+permissions: {}
+
+# One run at a time per pull request for reviews from people. The lock covers
+# the whole run, because a review counts as answered only once `publish` posts
+# its marker. GitHub keeps only the newest waiting run and cancels the others,
+# which is safe here: each run answers every review that has no answer yet.
+#
+# Two kinds of run get a group of their own, so that they can't cancel a waiting
+# one: reviews that the `respond` job ignores, and calls from the pipeline, which
+# answer only the review they were given. A pipeline call can therefore overlap
+# with a person's review. They answer different threads, and `publish` applies
+# its patch to the branch tip and reports a conflict instead of overwriting.
+concurrency:
+  group: >-
+    respond-${{ inputs.review_id || (
+      github.event.review.user.type == 'User' &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.review.author_association) &&
+      github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # Keep these two equal to pr-pipeline.yml.
+  PROTECTED_PATHS: '^(\.github/|\.claude/|CLAUDE\.md$|docs/mission\.md$|\.mcp\.json$|playwright\.config\.js$)|-snapshots/'
+  CLAUDE_MODEL: claude-opus-5-5
+  PR: ${{ inputs.pr || github.event.pull_request.number }}
+
+jobs:
+  respond:
+    name: Respond with Claude
+    # The event also fires for forks, strangers, and scanners such as CodeQL.
+    if: >-
+      inputs.review_id || (
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.review.user.type == 'User' &&
+        contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.review.author_association))
+    # Same runner as test.yml: the visual baselines only match on 24.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      work: ${{ steps.gather.outputs.work }}
+      has_patch: ${{ steps.patch.outputs.has_patch }}
+    steps:
+      - name: Gather the unanswered comments
+        id: gather
+        uses: actions/github-script@v7
+        env:
+          REVIEW_ID: ${{ inputs.review_id }}
+          HAS_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+        with:
+          script: |
+            const fs = require('fs');
+            const pull_number = Number(process.env.PR);
+            const reviewId = Number(process.env.REVIEW_ID || 0);
+            const TRUSTED = ['OWNER', 'MEMBER', 'COLLABORATOR'];
+            const PIPELINE = 'github-actions[bot]';
+            const isTrusted = (x) => x.user?.type === 'User' && TRUSTED.includes(x.author_association);
+
+            const { data: pull } = await github.rest.pulls.get({ ...context.repo, pull_number });
+            const skip = (reason) => {
+              core.notice(`No response: ${reason}.`);
+              core.setOutput('work', 'false');
+            };
+            if (pull.state !== 'open') return skip('the pull request is not open');
+            if (pull.labels.some((l) => l.name === 'ai-off')) return skip('the pull request has the ai-off label');
+            if (process.env.HAS_TOKEN !== 'true') return skip('the CLAUDE_CODE_OAUTH_TOKEN secret is not set');
+
+            const args = { ...context.repo, pull_number, per_page: 100 };
+            const reviews = await github.paginate(github.rest.pulls.listReviews, args);
+            const comments = await github.paginate(github.rest.pulls.listReviewComments, args);
+            const notes = await github.paginate(github.rest.issues.listComments, {
+              ...context.repo,
+              issue_number: pull_number,
+              per_page: 100,
+            });
+
+            // `publish` records the reviews it answered in a hidden marker.
+            const answered = new Set(
+              notes
+                .filter((n) => n.user?.login === PIPELINE)
+                .flatMap((n) => n.body?.match(/<!-- review-response:([\d,]+) -->/)?.[1].split(',') ?? [])
+                .map(Number),
+            );
+            const picked = reviewId
+              ? reviews.filter((r) => r.id === reviewId)
+              : reviews.filter((r) => isTrusted(r) && r.state !== 'PENDING' && !answered.has(r.id));
+            const ids = new Set(picked.map((r) => r.id));
+
+            // The API accepts replies only to the first comment of a thread.
+            const rootOf = (c) => c.in_reply_to_id ?? c.id;
+            const roots = new Set(comments.filter((c) => ids.has(c.pull_request_review_id)).map(rootOf));
+            const threads = [...roots].map((id) => {
+              // A stranger's comment in the thread must not reach the prompt.
+              const thread = comments.filter((c) => rootOf(c) === id && (isTrusted(c) || c.user?.login === PIPELINE));
+              const first = thread[0];
+              return {
+                id,
+                path: first.path,
+                line: first.line ?? first.original_line ?? null,
+                diff_hunk: first.diff_hunk,
+                comments: thread.map((c) => ({ author: c.user.login, body: c.body })),
+              };
+            });
+            const bodies = picked
+              .filter((r) => r.body?.trim())
+              .map((r) => ({ id: r.id, author: r.user.login, state: r.state, body: r.body }));
+            if (!threads.length && !bodies.length) return skip('the review has no comments');
+
+            fs.mkdirSync(`${process.env.RUNNER_TEMP}/review`, { recursive: true });
+            fs.writeFileSync(
+              `${process.env.RUNNER_TEMP}/review/review.json`,
+              JSON.stringify({ review_ids: [...ids], reviews: bodies, threads }, null, 2),
+            );
+            core.setOutput('head_sha', pull.head.sha);
+            core.setOutput('base_sha', pull.base.sha);
+            core.setOutput('work', 'true');
+
+      - name: Checkout
+        if: steps.gather.outputs.work == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.gather.outputs.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        if: steps.gather.outputs.work == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      # ci, not install: a patch must not pick up lockfile churn.
+      - name: Install dependencies
+        if: steps.gather.outputs.work == 'true'
+        run: |
+          npm ci
+          npx playwright install chromium
+
+      - name: Load the result schema
+        if: steps.gather.outputs.work == 'true'
+        id: schema
+        run: echo "json=$(jq -c . .github/pr-pipeline/respond.schema.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Respond with Claude
+        if: steps.gather.outputs.work == 'true'
+        id: claude
+        uses: anthropics/claude-code-action@d535f5172dec02b204866b393d6b20b9b2aaf98d # v1.0.266
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          # Pipeline runs restarted after a fix have github-actions as actor.
+          allowed_bots: github-actions
+          prompt: |
+            Read .github/pr-pipeline/respond.md and follow it.
+
+            Pull request: #${{ env.PR }}
+            Base commit: ${{ steps.gather.outputs.base_sha }}
+            Review file: ${{ runner.temp }}/review/review.json
+          # --setting-sources user is what makes --allowedTools the real limit;
+          # see the review step in pr-pipeline.yml.
+          claude_args: >-
+            --setting-sources user
+            --model ${{ env.CLAUDE_MODEL }}
+            --max-turns 150
+            --add-dir ${{ runner.temp }}/review
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm run:*),Bash(npm test:*),Bash(npx playwright test:*),Bash(git diff:*),Bash(git status:*),Bash(git log:*),Bash(git show:*),Bash(gh pr view:*)"
+            --json-schema '${{ steps.schema.outputs.json }}'
+
+      - name: Collect the patch
+        if: steps.gather.outputs.work == 'true'
+        id: patch
+        env:
+          RESULT: ${{ steps.claude.outputs.structured_output }}
+        run: |
+          if [ -z "$RESULT" ]; then
+            echo '::error::The responder produced no result.'
+            exit 1
+          fi
+          printf '%s\n' "$RESULT" > "$RUNNER_TEMP/review/response.json"
+          # The same exclusions as the fix job in pr-pipeline.yml, which says
+          # why: the action swaps these paths for main's copies.
+          git add --all -- . ':!.claude' ':!.claude.json' ':!.mcp.json' \
+            ':!.gitmodules' ':!.ripgreprc' ':!CLAUDE.md' ':!CLAUDE.local.md' ':!.husky'
+          git rm -r --cached --quiet --ignore-unmatch -- .claude-pr
+          git diff --cached --stat
+          git diff --cached --binary > "$RUNNER_TEMP/review/response.patch"
+          if [ -s "$RUNNER_TEMP/review/response.patch" ]; then has_patch=true; else has_patch=false; fi
+          echo "has_patch=$has_patch" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the response
+        if: always() && steps.gather.outputs.work == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-response
+          path: ${{ runner.temp }}/review
+          if-no-files-found: ignore
+          retention-days: 7
+
+  publish:
+    name: Push and reply
+    needs: respond
+    if: ${{ !cancelled() && needs.respond.outputs.work == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    outputs:
+      pushed: ${{ steps.push.outputs.pushed }}
+      rejected: ${{ steps.guard.outputs.rejected }}
+    steps:
+      - name: Find the branch
+        id: branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ref=$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json headRefName --jq .headRefName)
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+
+      # The branch tip, not the commit Claude read: a push in the meantime
+      # should not lose the response. --3way below stops on a real conflict.
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: refs/heads/${{ steps.branch.outputs.ref }}
+          fetch-depth: 0
+
+      - name: Download the response
+        uses: actions/download-artifact@v4
+        with:
+          name: review-response
+          path: ${{ runner.temp }}/review
+
+      - name: Apply the patch and check protected paths
+        id: guard
+        if: needs.respond.outputs.has_patch == 'true'
+        run: |
+          git apply --index --3way "$RUNNER_TEMP/review/response.patch"
+          # --no-renames lists both sides of a rename, so moving a protected
+          # file away is caught too.
+          rejected=$(git diff --cached --no-renames --name-only | grep -E "$PROTECTED_PATHS" | paste -sd ' ' - || true)
+          if [ -n "$rejected" ]; then
+            echo "::error::The response changes protected paths and was discarded: $rejected"
+            echo "rejected=$rejected" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+      - name: Commit and push
+        id: push
+        if: needs.respond.outputs.has_patch == 'true'
+        env:
+          HEAD_REF: ${{ steps.branch.outputs.ref }}
+          AI_REVIEW: ${{ inputs.review_id }}
+        run: |
+          # AI-Fix counts against the pipeline's fix budget. A commit that
+          # answers a person does not carry it, and so starts a fresh budget.
+          if [ -n "$AI_REVIEW" ]; then
+            subject='fix: address adversarial review findings'
+            trailer='AI-Fix: review'
+          else
+            subject='fix: address review comments'
+            trailer="Review-Response: $(jq -r '.review_ids | join(",")' "$RUNNER_TEMP/review/review.json")"
+          fi
+          {
+            printf '%s\n\n' "$subject"
+            jq -r .summary "$RUNNER_TEMP/review/response.json"
+            printf '\n%s\n' "$trailer"
+          } > "$RUNNER_TEMP/message"
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --file "$RUNNER_TEMP/message"
+          git push origin "HEAD:refs/heads/$HEAD_REF"
+          { echo pushed=true; echo "sha=$(git rev-parse --short HEAD)"; } >> "$GITHUB_OUTPUT"
+
+      - name: Reply to the comments
+        if: ${{ !cancelled() }}
+        uses: actions/github-script@v7
+        env:
+          SHA: ${{ steps.push.outputs.sha }}
+          REJECTED: ${{ steps.guard.outputs.rejected }}
+        with:
+          script: |
+            const fs = require('fs');
+            const read = (file) => {
+              try {
+                return JSON.parse(fs.readFileSync(`${process.env.RUNNER_TEMP}/review/${file}`, 'utf8'));
+              } catch {
+                return null;
+              }
+            };
+            const pr = Number(process.env.PR);
+            const { SHA, REJECTED } = process.env;
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const review = read('review.json');
+            const response = read('response.json');
+            const say = (body) => github.rest.issues.createComment({ ...context.repo, issue_number: pr, body });
+
+            if (!review || !response) {
+              // No marker, so the next review or a re-run picks these up again.
+              await say(`### Review response: did not finish\n\nThe comments are not answered yet. Re-run the failed jobs from the [run log](${runUrl}).`);
+              return;
+            }
+
+            // Never report a change as made when it did not reach the branch.
+            const lost = REJECTED ? `it touches protected paths (${REJECTED})` : 'it could not be pushed';
+            const label = (action) => {
+              if (action === 'changed') return SHA ? `**Changed in ${SHA}.**` : `**Not applied: ${lost}.**`;
+              return action === 'declined' ? '**Declined.**' : '**Answer.**';
+            };
+
+            const known = new Set(review.threads.map((t) => t.id));
+            const general = [];
+            for (const reply of response.replies) {
+              const body = `${label(reply.action)} ${reply.body}`;
+              if (known.has(reply.thread)) {
+                try {
+                  await github.rest.pulls.createReplyForReviewComment({
+                    ...context.repo,
+                    pull_number: pr,
+                    comment_id: reply.thread,
+                    body,
+                  });
+                  known.delete(reply.thread);
+                  continue;
+                } catch (error) {
+                  core.warning(`Could not reply in thread ${reply.thread}: ${error.message}`);
+                }
+              }
+              general.push(`- **${reply.point}** ${body}`);
+            }
+
+            const lines = [
+              `<!-- review-response:${review.review_ids.join(',')} -->`,
+              '### Review response',
+              '',
+              SHA ? `Pushed ${SHA}. The pipeline runs again on it.` : 'No code was pushed.',
+              '',
+              response.summary,
+            ];
+            if (general.length) lines.push('', ...general);
+            lines.push('', `[Run log](${runUrl})`);
+            await say(lines.join('\n'));
+
+      # A push made with GITHUB_TOKEN starts no workflow, so start the pipeline
+      # here. When the pipeline called this workflow, its `result` job does it.
+      - name: Start the pipeline
+        if: ${{ !cancelled() && steps.push.outputs.pushed == 'true' && !inputs.review_id }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ steps.branch.outputs.ref }}
+        run: gh workflow run pr-pipeline.yml --repo "$GITHUB_REPOSITORY" --ref "$HEAD_REF" -f pr="$PR"
