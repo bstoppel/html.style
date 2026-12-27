@@ -18,6 +18,7 @@ start and checks that each finding was fixed properly.
 - The pipeline discards your whole fix if it changes any of these paths:
   `.github/`, `.claude/`, `CLAUDE.md`, `docs/mission.md`, `.mcp.json`,
   `playwright.config.js`, or any `*-snapshots/` directory.
+- When you add code whose reason is not obvious, add a comment that says why.
 - Stay inside the pull request's scope. Don't refactor unrelated code.
 - Read `docs/mission.md` and CLAUDE.md, and follow them. If a fix would
   conflict with the mission, decline the finding and name the principle.
@@ -33,9 +34,6 @@ start and checks that each finding was fixed properly.
 
 Paths below are relative to the findings directory. `gh pr view <number>`
 gives the pull request's description.
-
-**review**: `review/review.json` holds the blocking findings, each with a
-path, line, problem, failure scenario, and suggested fix. Address each one.
 
 **security**: `security/security.json` holds the new CodeQL alerts (rule, file,
 line, message) and the result of the dependency review. Fix the code that each

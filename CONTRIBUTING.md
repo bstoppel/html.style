@@ -30,7 +30,10 @@ Be respectful, constructive, and professional in all interactions.
 4. Test thoroughly across browsers
 5. Commit with clear messages
 6. Push to your fork
-7. Open a Pull Request
+7. Open a Pull Request, and fill in the template: the platform areas it
+   changes, and a diagram, image, or recording that shows the change
+
+Add a comment next to any code whose reason is not obvious.
 
 ## Development Guidelines
 
