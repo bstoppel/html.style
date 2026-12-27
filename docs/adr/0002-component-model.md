@@ -41,8 +41,19 @@ components weakens that proof.
   goal is to remove it.
 - Do not add Lit to a component that does not use it, and do not add another
   dependency.
-- Rewrite one component first. Continue only if the result keeps its behavior,
-  its accessibility, and its public API, and the code stays easy to maintain.
+- Remove Lit one component at a time, as a trial. Rewrite one shadow-DOM
+  component on `HTMLElement` alone first, for example `<hs-toggle>`. Rewrite
+  the others, such as `<hs-tabs>`, `<hs-menu>`, and `<hs-combobox>`, only if
+  that first rewrite passes all four tests:
+  - **Behavior:** it responds to the same keys and clicks, fires the same
+    events, and submits the same form value.
+  - **Accessibility:** it exposes the same roles and states, and moves focus
+    the same way.
+  - **Public API:** the tag, attributes, properties, events, and slots stay
+    the same, so no page that uses it has to change.
+  - **Maintenance:** the code stays easy to read and change. If removing Lit
+    means writing a small copy of Lit by hand, such as its attribute syncing
+    and re-rendering, the trial has failed.
 
 ### A new element must earn its name
 
