@@ -215,4 +215,4 @@ export class HsField extends HTMLElement {
   };
 }
 
-customElements.define('hs-field', HsField);
+if (!customElements.get('hs-field')) customElements.define('hs-field', HsField);

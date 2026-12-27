@@ -102,4 +102,4 @@ export class HsThemeToggle extends HTMLElement {
   }
 }
 
-customElements.define('hs-theme-toggle', HsThemeToggle);
+if (!customElements.get('hs-theme-toggle')) customElements.define('hs-theme-toggle', HsThemeToggle);

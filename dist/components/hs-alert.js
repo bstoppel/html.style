@@ -90,4 +90,4 @@ export class HsAlert extends HTMLElement {
   }
 }
 
-customElements.define('hs-alert', HsAlert);
+if (!customElements.get('hs-alert')) customElements.define('hs-alert', HsAlert);

@@ -56,19 +56,22 @@ async function enforce(page, fixtures = {}) {
 }
 
 /**
- * Remove inline <script> elements and inline event handlers. One pass can
- * leave a new match behind (removing the inner part of `<scr<script></script>ipt>`
- * joins the outer part into a new tag), so repeat until nothing changes.
+ * Remove inline <script> elements and inline event handlers. The browser parses
+ * the markup, because a regular expression can miss a tag that a browser still
+ * runs. DOMParser runs no scripts. Call this before enforce(), while the page
+ * has no policy: parseFromString is a Trusted Types sink.
  */
-function stripInlineScripts(html) {
-  let previous;
-  do {
-    previous = html;
-    html = html
-      .replace(/<script(?![^>]*\ssrc=)[^>]*>[\s\S]*?<\/script\s*>/gi, '')
-      .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
-  } while (html !== previous);
-  return html;
+function stripInlineScripts(page, html) {
+  return page.evaluate((source) => {
+    const doc = new DOMParser().parseFromString(source, 'text/html');
+    for (const script of doc.querySelectorAll('script:not([src])')) script.remove();
+    for (const element of doc.querySelectorAll('*')) {
+      for (const name of element.getAttributeNames()) {
+        if (name.startsWith('on')) element.removeAttribute(name);
+      }
+    }
+    return `<!DOCTYPE html>\n${doc.documentElement.outerHTML}`;
+  }, html);
 }
 
 /**
@@ -104,22 +107,23 @@ test.describe('Strict CSP and Trusted Types (ADR-0015)', () => {
     await expectTrustedTypesEnforced(page);
   });
 
-  test('every component runs with no violation', async ({ page }) => {
+  test('every component runs with no violation', async ({ page, request }) => {
     // examples.html has every component, but its demo wiring is inline
     // script and inline handlers, which this policy blocks. That is page
     // content, not framework code, so the fixture serves the same markup with
     // the inline scripts and handlers removed, and adds the enhancement script
     // and a <site-header>, which the starter only has in its built form.
+    const examples = await stripInlineScripts(page, await (await request.get('/examples.html')).text());
     const collect = await enforce(page, {
       '/csp-components.html': {
         from: '/examples.html',
-        transform: (html) =>
-          stripInlineScripts(html).replace(
-              '</body>',
-              `<site-header><span slot="title">&lt;img src=x&gt;</span></site-header>
-              <script src="js/html.style.classic.js" defer></script>
-              </body>`
-            ),
+        transform: () =>
+          examples.replace(
+            '</body>',
+            `<site-header><span slot="title">&lt;img src=x&gt;</span></site-header>
+            <script src="js/html.style.classic.js" defer></script>
+            </body>`
+          ),
       },
     });
 

@@ -154,7 +154,7 @@ export class HsMenu extends LitElement {
         /* Black or white against the fill, as the button atom does. */
         color: var(--hs-menu-trigger-color, contrast-color(var(--_fill)));
         font: inherit;
-        font-variation-settings: 'wght' 500;
+        font-weight: 500;
         cursor: pointer;
         transition: background var(--motion-duration, 200ms) var(--motion-ease, ease);
       }
@@ -487,4 +487,4 @@ export class HsMenu extends LitElement {
   }
 }
 
-customElements.define('hs-menu', HsMenu);
+if (!customElements.get('hs-menu')) customElements.define('hs-menu', HsMenu);

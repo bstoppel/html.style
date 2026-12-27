@@ -108,4 +108,4 @@ export class HsCopy extends HTMLElement {
   }
 }
 
-customElements.define('hs-copy', HsCopy);
+if (!customElements.get('hs-copy')) customElements.define('hs-copy', HsCopy);
