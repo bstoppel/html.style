@@ -1,5 +1,10 @@
 # Media in the 2026 baseline
 
+> **Note:** this report is evidence from 2026-12-26, before the ADRs were
+> merged and renumbered. The ADR numbers were updated; see the note in
+> [README.md](README.md) for the old numbers. Comments about what an ADR says
+> or should change refer to the earlier text.
+
 Proposal for html.style's 2026 pinned release. Area: images, video, audio,
 captions, SVG, favicons, HDR and wide gamut, and how the yearly feature list
 tracks them.

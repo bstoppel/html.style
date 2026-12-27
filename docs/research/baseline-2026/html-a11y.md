@@ -1,5 +1,10 @@
 # 2026 baseline proposals: HTML elements, attributes, and accessibility
 
+> **Note:** this report is evidence from 2026-12-26, before the ADRs were
+> merged and renumbered. The ADR numbers were updated; see the note in
+> [README.md](README.md) for the old numbers. Comments about what an ADR says
+> or should change refer to the earlier text.
+
 Area: HTML elements and attributes, ARIA, ElementInternals ARIA reflection,
 form-associated custom elements, `hidden=until-found`, invokers, `closedby`,
 popover values, customizable `<select>`, heading offset, reference target.

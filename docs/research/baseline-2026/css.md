@@ -1,5 +1,10 @@
 # 2026 baseline proposals: CSS
 
+> **Note:** this report is evidence from 2026-12-26, before the ADRs were
+> merged and renumbered. The ADR numbers were updated; see the note in
+> [README.md](README.md) for the old numbers. Comments about what an ADR says
+> or should change refer to the earlier text.
+
 Scope: CSS properties, values, selectors, at-rules, units, color, layout,
 animation, and CSS typography properties. Font formats and media are covered
 by other agents.
@@ -118,11 +123,11 @@ with the 2026 floor.
 | `README.md:797` | "Chrome/Edge: 157+" | 159+ |
 | `README.md:801` | "binding constraints are anchor positioning (Chrome 157, ...)" and "no fallback paths; the framework assumes every feature listed here is present" | State the ADR-0004 criterion (the last stable release of each browser in the year). Add that some features safely degrade under ADR-0005 and link to the year's list. The current sentence is false: `text-wrap: pretty`, `ui-monospace`, and the tooltip's discrete transitions already degrade |
 | `README.md:502-506` (`hs-combobox`) | "CSS Anchor Positioning is not available at the supported floor" | Same rewording as `hs-combobox.js:24-28` |
-| `README.md:932` | Links only ADR-0004 | Also link ADR-0004 |
+| `README.md:932` | Links only the old ADR-0004 | Also link the old ADR-0012 (both are now ADR-0004) |
 | `docs/research/browser-landings-2026.md:22-23` | "raised it to Chrome 157" | Chrome 159, per ADR-0004. Add the two features that are newly Baseline at 158/159 (`media-pseudos`, `gpc`) |
 | `docs/research/browser-landings-2026.md` (new section) | The mission calls this file "the list for 2026", but it has no enhancements list | Add the ADR-0005 rule 4 list: the six rows of section 3A, plus any 3B or section 2 items adopted (`overscroll-behavior`) |
-| `docs/adr/0005-features-that-safely-degrade.md:6` | "Floor: Chrome 157, Firefox 162, Safari 27.3" | Chrome 159. No example in the record changes status between 157 and 159 (I checked each one) |
-| `docs/adr/0004-browser-floor-and-yearly-release.md` amendment, "The 2026 floor" paragraph | Chrome 157, chosen by feature | **Judgment:** add a one-line pointer to ADR-0004, because ADR-0004 is where readers go first. ADR-0004 already says it replaces this paragraph |
+| `docs/adr/0011-graceful-degradation-enhancements.md:6` (now ADR-0005) | "Floor: Chrome 157, Firefox 162, Safari 27.3" | Chrome 159. No example in the record changes status between 157 and 159 (I checked each one) |
+| `docs/adr/0004-yearly-standards-snapshot.md` amendment, "The 2026 floor" paragraph (old numbers; both records below are now ADR-0004) | Chrome 157, chosen by feature | **Judgment:** add a one-line pointer to the old ADR-0012, because the old ADR-0004 is where readers go first. The old ADR-0012 already says it replaces this paragraph |
 | `docs/positioning.md:101` | "The 2026 floor is Chrome 157" | **Judgment:** optional. It is a dated outcome note, and anchor positioning is Baseline at either number |
 | `website/support.html:8,15,59`, `website/agents.html:70`, `website/platform-2026.html:55-56,128`, `website/cookbook.html:62` | Chrome 157. "Each year names the features that set it." "Raises its browser floor to what became Baseline that year." One-engine features "wait for a later floor" | Out of the stated scope, but each one contradicts ADR-0005 or ADR-0004. Update to 159, the last-release criterion, and the enhancement rule |
 

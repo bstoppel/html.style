@@ -67,8 +67,9 @@ These come from the repo and are binding.
    "references an element by ID".
 5. **The floor is Chrome/Edge 131, Firefox 133, Safari 18. No polyfills.** A
    feature missing in one engine at the floor does not qualify, because Baseline
-   here means three engines (ADR-0004, `docs/adr/0004-browser-floor-and-yearly-release.md`).
-   the former container style queries record applied this to container style queries.
+   here meant three engines under the rule of the time. The current
+   [ADR-0004](../adr/0004-browser-floor-and-yearly-release.md) counts browsers
+   instead. The former container style queries record applied this to container style queries.
 6. **Reversibility is the tiebreaker.** ADR-0002 ships the reversible option and
    promotes only on concrete evidence (`docs/adr/0002-component-model.md`).
 

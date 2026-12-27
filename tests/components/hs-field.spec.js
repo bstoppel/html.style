@@ -95,8 +95,8 @@ test.describe('hs-field', () => {
     const before = await input.evaluate((el) => getComputedStyle(el).borderColor);
     await input.fill('not-an-email');
     await input.blur();
-    // The border transitions (built from --motion-duration), so it is not readable synchronously - same reason the
-    // design-system token test waits.
+    // The border transitions (built from --motion-duration), so it is not
+    // readable synchronously - same reason the design-system token test waits.
     await page.waitForTimeout(350);
     const after = await input.evaluate((el) => ({
       matchesUserInvalid: el.matches(':user-invalid'),

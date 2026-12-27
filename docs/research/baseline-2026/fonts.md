@@ -1,5 +1,10 @@
 # 2026 baseline proposal: fonts as a platform capability
 
+> **Note:** this report is evidence from 2026-12-26, before the ADRs were
+> merged and renumbered. The ADR numbers were updated; see the note in
+> [README.md](README.md) for the old numbers. Comments about what an ADR says
+> or should change refer to the earlier text.
+
 > Agent proposal, not a decision. Written 12/26/2026 on branch
 > `typography-research` (HEAD `0347dab`, with the working-tree CLAUDE.md that
 > states the 159/162/27.3 floor and ADR-0004).

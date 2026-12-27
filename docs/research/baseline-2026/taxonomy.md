@@ -1,5 +1,10 @@
 # Platform areas html.style tracks each year
 
+> **Note:** this report is evidence from 2026-12-26, before the ADRs were
+> merged and renumbered. The ADR numbers were updated; see the note in
+> [README.md](README.md) for the old numbers. Comments about what an ADR says
+> or should change refer to the earlier text.
+
 > Proposal from the structure agent, 2026-12-26. Read-only against the repo at
 > branch `typography-research` (`0347dab`). Data: web-features 3.51.0 and MDN
 > browser-compat-data (BCD) 8.1.14 (timestamp 2026-12-17), read locally. The

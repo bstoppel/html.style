@@ -1,5 +1,10 @@
 # 2026 baseline: JavaScript language and Web APIs
 
+> **Note:** this report is evidence from 2026-12-26, before the ADRs were
+> merged and renumbered. The ADR numbers were updated; see the note in
+> [README.md](README.md) for the old numbers. Comments about what an ADR says
+> or should change refer to the earlier text.
+
 Area: the component layer (`src/components/`), `src/js/html.style.js`, and the
 build target. Accessibility reflection is left to the HTML agent.
 

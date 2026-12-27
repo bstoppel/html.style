@@ -148,6 +148,9 @@ function checkAdr(file, source, index) {
   }
 
   // Link targets are dropped first: an issue URL or a file name is not a claim.
+  // Any 20xx number counts as a year. That also rejects a non-year such as a
+  // 2048-pixel size; write such a number another way, because a looser pattern
+  // would let real years through.
   const claims = body.replace(line, '').replace(/\]\([^)]*\)/g, ']');
   const dated = claims.match(/\b20\d{2}\b|\b(?:Chrome|Chromium|Edge|Firefox|Safari|iOS|macOS|WebKit)(?: Android)? \d+/);
   if (dated) fail(file, `"${dated[0]}" is tied to a date; put it in docs/standards/<year>.md`);

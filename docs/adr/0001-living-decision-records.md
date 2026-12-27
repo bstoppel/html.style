@@ -70,4 +70,5 @@ them.
 ## Change log
 
 - **0001.1** (2026-12-27): First version as a living record. The earlier records
-  were merged, corrected, and renumbered.
+  were merged, corrected, and renumbered. That renumbering is the one exception
+  to the rule that numbers are permanent.

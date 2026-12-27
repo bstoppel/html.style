@@ -1,5 +1,10 @@
 # 2026 baseline proposal: document and delivery platform
 
+> **Note:** this report is evidence from 2026-12-26, before the ADRs were
+> merged and renumbered. The ADR numbers were updated; see the note in
+> [README.md](README.md) for the old numbers. Comments about what an ADR says
+> or should change refer to the earlier text.
+
 Area: what the starter template and the `dist/` delivery touch beyond element,
 CSS and JS APIs. That is `<meta>`, `<link>` and `<script type>` features,
 module loading and `file://`, navigation plumbing, the web app manifest,

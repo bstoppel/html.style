@@ -1,8 +1,11 @@
 # 2026 baseline review
 
 > **Note:** these reports are evidence from 2026-12-26, before the ADRs were
-> merged and renumbered. The ADR numbers here were updated. Comments about what
-> an ADR says or should change refer to the earlier text.
+> merged and renumbered. The ADR numbers here were updated: ADR-0004 was then
+> two records, ADR-0004 (the yearly snapshot) and ADR-0012 (the floor is the
+> last release of the year), and ADR-0005 was then ADR-0011. Where a passage
+> needs the two old records apart, it keeps their old numbers and says so.
+> Comments about what an ADR says or should change refer to the earlier text.
 
 > Research note, not a decision record. Written 2026-12-26 on branch
 > `typography-research`, after [ADR-0004](../../adr/0004-browser-floor-and-yearly-release.md)
@@ -63,7 +66,8 @@ area each year.
      although both are ISO standards. Media types need their own test.
 4. **What "Baseline" counts.** Edge disables JPEG XL, which Blink ships. The
    media report proposes that Baseline means every browser at the floor, not
-   every engine. That changes ADR-0004 and ADR-0004.
+   every engine. That changes both old floor records, ADR-0004 and ADR-0012,
+   which are now ADR-0004.
 5. **The HTML and JavaScript ADRs.** The evidence is ready:
    - HTML needs a rule for each attribute value. An unknown attribute is
      ignored. An unknown value falls back to the spec's invalid-value
