@@ -86,7 +86,7 @@
 
 @layer tokens {
   /* Registered so --p-brand-hue is animatable instead of just substituted
-     text - see ADR-0009. syntax is <number>, not <angle>: every override in
+     text - see docs/design-system.md. syntax is <number>, not <angle>: every override in
      this codebase and on the live site writes a bare number
      (--p-brand-hue: 210, no "deg"), and <angle> would invalidate all of
      them. inherits must be true - website/extend.html's scoped-subtree demo
@@ -845,7 +845,7 @@
     transform: translateY(0);
   }
 
-  /* Cross-document View Transitions. See ADR-0008.
+  /* Cross-document View Transitions. See docs/design-system.md.
      Same-origin page-to-page navigations get a transition by default. Every
      engine at the 2026 floor supports it, and an older one ignores the
      at-rule and navigates normally - no feature query, no fallback code.
@@ -1532,7 +1532,7 @@
 
   /* Navigation. The list carries `popover`; at this width it is
      neutralized back into normal flow regardless of open/closed state.
-     See docs/adr/0006-nav-collapse-mechanism.md. */
+     See docs/navigation.md. */
   .site-nav ul[popover] {
     display: flex;
     gap: var(--space-inline);

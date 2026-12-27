@@ -102,7 +102,7 @@ button:hover {
 }</code></pre><hs-copy for="pf-field">Copy</hs-copy></div>
 
     <h3>Cross-document view transitions</h3>
-    <p>A same-origin link fades between pages, from one CSS rule and no script. html.style adopted it in 09/2026, before Firefox shipped it, because a browser without it simply navigates. Firefox 162 made it Baseline. <a href="https://github.com/bstoppel/html.style/blob/main/docs/adr/0008-view-transitions.md">ADR-0008</a> has the decision.</p>
+    <p>A same-origin link fades between pages, from one CSS rule and no script. html.style adopted it in 09/2026, before Firefox shipped it, because a browser without it simply navigates. Firefox 162 made it Baseline. Transitions inside a page are left to you.</p>
 
     <h2>Queued for 2027</h2>
     <p>Each of these became Baseline in 2026 and fits html.style, but is not used yet. Each one is a candidate for the 2027 snapshot.</p>
@@ -120,7 +120,7 @@ button:hover {
 
     <h2>Decided against</h2>
     <ul>
-      <li>Container style queries: <a href="https://github.com/bstoppel/html.style/blob/main/docs/adr/0010-container-style-queries.md">ADR-0010</a> records why.</li>
+      <li>Container style queries: nothing in the library needs one. Variants are HTML attributes, and a custom property already reaches every descendant.</li>
       <li><code>@scope</code>: <a href="https://github.com/bstoppel/html.style/issues/76">#76</a> records why, and when to look again.</li>
     </ul>
 

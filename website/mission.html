@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#b45309">
-  <meta name="description" content="Serve the modern web with clean, intentional markup. Why html.style exists, who it is for, and how its yearly pinned release works.">
+  <meta name="description" content="Show what the web platform can do, so that people need frameworks less every year. Why html.style exists and how to tell if it works.">
   <title>Mission · html.style</title>
   <link rel="canonical" href="https://html.style/mission.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://html.style/mission.html">
   <meta property="og:title" content="Mission · html.style">
-  <meta property="og:description" content="Serve the modern web with clean, intentional markup. Why html.style exists, who it is for, and how its yearly pinned release works.">
+  <meta property="og:description" content="Show what the web platform can do, so that people need frameworks less every year. Why html.style exists and how to tell if it works.">
   <meta property="og:image" content="https://html.style/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="site.webmanifest">
@@ -54,24 +54,25 @@
     <h1>Why html.style exists</h1>
 
     <h2>Mission</h2>
-    <p class="lede">Serve the modern web with clean, intentional markup.</p>
-    <p>Semantic HTML, well-structured CSS, and minimal JavaScript are the three pillars of html.style. The browser already provides dialogs, disclosure widgets, form validation, and keyboard focus. html.style builds on those native features and never replaces them. When you start with clean markup, the page is themed, accessible, and ready for dark mode by default. It also works with JavaScript turned off.</p>
-    <p>html.style delivers the three pillars as four disciplines in one project:</p>
+    <p class="lede">Show what the web platform can do, so that people need frameworks less every year.</p>
+    <p>Standards bodies and browsers keep shipping features that developers once needed a framework for. Too few people know. html.style exists to spread the word, and to prove it by using those features.</p>
+    <p>It does two jobs:</p>
     <ul>
-      <li><strong>A CSS framework</strong> that styles semantic HTML elements directly, provides layout primitives, and ships <code>&lt;hs-*&gt;</code> web components.</li>
-      <li><strong>An HTML starter</strong> that needs no build step: copy <code>dist/</code>, edit <code>index.html</code>, and publish.</li>
-      <li><strong>A design system</strong> with three tiers of design tokens, so every visual choice is deliberate.</li>
-      <li><strong>A CSS methodology</strong> that uses cascade layers, atomic tiers, and container queries the same way in every file.</li>
+      <li><strong>The site teaches.</strong> It shows what the platform can do now, which framework feature that replaces, and what is still missing.</li>
+      <li><strong>The library proves it.</strong> Styled semantic HTML, design tokens, and web components, built on those features and ready to use in real pages.</li>
     </ul>
-    <p>html.style is for developers who care about craft, and for the AI agents that write HTML with them. Every AI model already knows the HTML specification. Clean markup is therefore a format that developers and agents both read and write. The result is a correct page that lasts.</p>
 
     <h2>Vision</h2>
-    <p class="lede">Adopt new standards as the platform ships them, and pin a release every year.</p>
-    <p>The web platform gains new features every year, and html.style moves with it. It adopts each standard as soon as every browser engine ships it. It works with the browser and never against it.</p>
-    <p>On December 31, the work of that year becomes its pinned release, and the next year starts from it. <a href="https://github.com/bstoppel/html.style/blob/main/docs/adr/0004-yearly-standards-snapshot.md">ADR-0004</a> defines the process.</p>
-    <p>This cycle serves both kinds of user. A developer gets a complete standard that changes only by bug fixes. An AI agent gets a framework that uses what browsers can do today.</p>
+    <p class="lede">A developer starts with the platform, and adds a framework only for what the platform can’t do yet.</p>
+    <p>That list gets shorter every year. Styling, dialogs, menus, and theming come first. Harder problems, such as state management, come later.</p>
 
-    <p>The <a href="https://github.com/bstoppel/html.style/blob/main/docs/mission.md">full mission</a> adds the principles, what html.style will not do, and how a change that conflicts with them is decided. Every decision has a <a href="https://github.com/bstoppel/html.style/tree/main/docs/adr">written record</a>.</p>
+    <h2>How we know it works</h2>
+    <ol>
+      <li>Someone new to the site can build a working page in five minutes, without visiting the repository.</li>
+      <li>Every feature that reaches all major browsers is on the site, with what it replaces, or a reason it isn’t.</li>
+      <li>Each year’s release needs less of our own code for the same result.</li>
+    </ol>
+
     <p><a href="getting-started.html">Get started →</a> · <a href="support.html">See the support floor →</a></p>
   </div></article>
     </main>

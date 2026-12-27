@@ -1,5 +1,5 @@
 // Nav open/close, aria-expanded, and aria-details are all native now —
-// the toggle button's popovertarget wires it declaratively. See ADR-0006.
+// the toggle button's popovertarget wires it declaratively. See docs/navigation.md.
 
 const hueInput = document.getElementById("hue");
 const hueOut = document.querySelector('output[for="hue"]');

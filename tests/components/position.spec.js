@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 /**
  * src/components/position.js — the anchor positioning shared by the floating
- * components. docs/positioning.md has the decision record.
+ * components. docs/positioning.md explains the choices.
  *
  * CSS Anchor Positioning does the placing; the module only pairs each box with
  * its anchor. So these tests pin down geometry — where the box lands, when it

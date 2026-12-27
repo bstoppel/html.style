@@ -20,10 +20,10 @@
   that uses it), **Constraint** (html.style adopts nothing from it but must
   keep working under it), **Watch** (not used, but likely to matter), and
   **Out**.
-- Fonts, images, and media add one way to degrade that ADR-0011 does not
+- Fonts, images, and media add one way to degrade that ADR-0005 does not
   name: **negotiation**. The page lists more than one resource and the engine
   picks one it supports. **Judgment:** name it in the HTML ADR and in
-  ADR-0011 rule 1. Do not write a separate fonts or media ADR.
+  ADR-0005 rule 1. Do not write a separate fonts or media ADR.
 - Two areas have no machine data at all: audio and video codecs, and
   assistive-technology behavior. Two have partial data: system font
   availability and locale data. Each needs a short hand check every year.
@@ -59,28 +59,28 @@ elements. web-features marks 59 features `discouraged`.
 ### The areas
 
 "Today" cites what the repo already uses. "ADR" says whether the area needs
-its own adoption rule beside ADR-0011.
+its own adoption rule beside ADR-0005.
 
 | Area | Today in html.style | Scope | Degrades by | ADR |
 |---|---|---|---|---|
 | **HTML** elements, attributes, parser | Every atom; `src/*.html` templates; `popover`, `<dialog closedby>` | Adopt | drop (attribute), default (value), unknown element renders inline. Parser changes, such as content inside a customizable `<select>`, parse differently in older engines | HTML ADR (planned) |
-| **CSS** | `src/css/html.style.css`, shadow styles | Adopt | drop; negotiate inside `image-set()` and `src` | ADR-0011 (accepted) |
+| **CSS** | `src/css/html.style.css`, shadow styles | Adopt | drop; negotiate inside `image-set()` and `src` | ADR-0005 (accepted) |
 | **JavaScript language**, syntax and built-ins | `src/js/html.style.js`, `src/components/*.js`, Lit | Adopt | syntax for new grammar; throw or guard for new built-ins | JS ADR (planned) |
 | **Web APIs**: DOM, events, custom elements, shadow DOM, `ElementInternals`, Popover, `CloseWatcher`, Clipboard, storage | Components; `navigator.clipboard` (`hs-copy.js:84`); `localStorage` (`hs-theme-toggle.js:76`) | Adopt | guard or throw | JS ADR. **Judgment:** split the JS ADR into a syntax half (Baseline only, no exceptions) and an API half (guarded enhancement allowed) |
 | **Accessibility**: ARIA attributes and roles, ARIA reflection, `ariaNotify()`, reference target, accessibility tree mapping, screen-reader behavior | Every component; `axe` tests in `tests/a11y` | Adopt (engine half); Constraint (screen-reader half) | drop (unknown role falls back to the implicit role); guard or throw (`ariaNotify`). A missing reference target breaks an accessible name, which is not safe | **Judgment:** no separate ADR, but see the gap below |
-| **Fonts**: formats (WOFF2), color tables (COLRv0, COLRv1, OpenType-SVG, sbix, CBDT), `@font-face` descriptors, metric overrides, `font-variant-*`, generic families (`system-ui`, `ui-*`), `FontFace` API | Three font stacks (`html.style.css:148-150`), `ui-monospace` already shipped as an enhancement; no `@font-face` yet | Adopt | negotiate (`src` list with `tech()`, family stack); drop (`font-variant-*`). A color font without `tech()` in an engine that lacks its table may render nothing | Covered by ADR-0011 once it names negotiation |
+| **Fonts**: formats (WOFF2), color tables (COLRv0, COLRv1, OpenType-SVG, sbix, CBDT), `@font-face` descriptors, metric overrides, `font-variant-*`, generic families (`system-ui`, `ui-*`), `FontFace` API | Three font stacks (`html.style.css:148-150`), `ui-monospace` already shipped as an enhancement; no `@font-face` yet | Adopt | negotiate (`src` list with `tech()`, family stack); drop (`font-variant-*`). A color font without `tech()` in an engine that lacks its table may render nothing | Covered by ADR-0005 once it names negotiation |
 | **Images**: formats (AVIF, WebP, JPEG XL, HEIF), `<picture>`, `srcset`/`sizes`, `sizes="auto"`, `loading`, `decoding`, `fetchpriority`, `light-dark()` images | `favicon.svg`, PNG icons in `site.webmanifest`, `og.jpg`; atoms style `img` | Adopt (templates and docs guidance) | negotiate (`<source type>`, `image-set(type())`). A bare `<img src>` in an unsupported format shows a broken image, which is not safe | HTML ADR, through negotiation |
 | **Audio and video**: elements, tracks and WebVTT, media pseudo-classes, PiP, codecs and containers | Atoms style `video` (`html.style.css:42`, `:715`, `.frame > video` `:955`) | Adopt (elements, attributes, pseudo-classes); Watch (codecs) | negotiate (`<source type>`); drop (pseudo-classes inside a selector list fail the whole rule, so they need their own rule). A codec with no listed alternative fires `error` | HTML ADR for elements; codecs are content, not framework |
-| **SVG** | `favicon.svg`; atoms reset `svg` (`html.style.css:44`) | Adopt | drop | HTML ADR (inline SVG goes through the HTML parser) plus ADR-0011 for presentation properties |
+| **SVG** | `favicon.svg`; atoms reset `svg` (`html.style.css:44`) | Adopt | drop | HTML ADR (inline SVG goes through the HTML parser) plus ADR-0005 for presentation properties |
 | **MathML** | Nothing | Watch | Content renders as plain inline text | None now |
 | **Typography and internationalization**: writing modes, logical properties, `lang`/`dir`, ruby, hyphenation dictionaries, `text-autospace`, `Intl` APIs, locale data | Logical properties everywhere (CLAUDE.md); `Intl.Collator` (`hs-sortable.js:59`) | Adopt | drop (CSS); a missing hyphenation dictionary gives no hyphens; `Intl` negotiates locales but a missing constructor throws | CSS and JS ADRs |
-| **User preferences and media features**: `prefers-*`, `forced-colors`, `color-gamut`, `dynamic-range`, `pointer`, `hover`, `scripting` | `forced-colors`, `prefers-contrast`, `prefers-reduced-motion`, `print` (`html.style.css:319-337`) | Adopt | An unknown media feature evaluates false, so its block does not apply | ADR-0011 |
+| **User preferences and media features**: `prefers-*`, `forced-colors`, `color-gamut`, `dynamic-range`, `pointer`, `hover`, `scripting` | `forced-colors`, `prefers-contrast`, `prefers-reduced-motion`, `print` (`html.style.css:319-337`) | Adopt | An unknown media feature evaluates false, so its block does not apply | ADR-0005 |
 | **Input and devices**: pointer events, `touch-action`, keyboard, `inputmode`, `enterkeyhint`, `focusgroup`, `reading-flow`, `interactivity` | Keyboard handling in components | Adopt | drop (attributes, CSS); guard or throw (APIs) | HTML and JS ADRs |
-| **Navigation and transitions**: view transitions, Navigation API, bfcache, text fragments, `<link rel="expect">`, `blocking="render"` | `@view-transition` (ADR-0008) | Adopt | drop | ADR-0011 for CSS; HTML ADR for `<link>` and attributes |
+| **Navigation and transitions**: view transitions, Navigation API, bfcache, text fragments, `<link rel="expect">`, `blocking="render"` | `@view-transition` (the former view transitions record) | Adopt | drop | ADR-0005 for CSS; HTML ADR for `<link>` and attributes |
 | **Delivery**: `<head>` hints (`preload`, `modulepreload`, `preconnect`), import maps, speculation rules, MIME types, CORS for modules, compression, caching headers | `dist/` as static files; the `file://` classic-script build (CLAUDE.md delivery model); `<link rel="manifest">` in `src/index.html:35` | Adopt for what goes in the starter's `<head>`; Out for headers, which the host sets | drop (unknown `rel`, unknown `<script type>`, unknown header) | HTML ADR for `<head>` markup |
 | **Security and privacy**: CSP, Trusted Types, SRI, COOP/COEP, Permissions Policy, GPC, storage partitioning, user activation | `navigator.globalPrivacyControl` (`html.style.js:79`); an inline theme script in `src/index.html`; `innerHTML` at `html.style.js:107` and `:297` | Constraint | drop (unknown CSP directive). An enforced Trusted Types policy makes the `innerHTML` assignments throw | **Judgment:** "html.style works under a strict CSP and Trusted Types" is a core decision worth its own ADR, separate from adoption |
 | **Installability**: web app manifest members, icons, `theme-color` | `src/site.webmanifest`, `<meta name="theme-color">` | Adopt (only the members the starter ships) | drop (unknown member) | None |
-| **Printing**: `@page`, `print-color-adjust`, page selectors | `@media print` (`html.style.css:337`) | Adopt | drop | ADR-0011 |
+| **Printing**: `@page`, `print-color-adjust`, page selectors | `@media print` (`html.style.css:337`) | Adopt | drop | ADR-0005 |
 | **Performance APIs**: LCP, CLS, INP, event timing, long animation frames | `tests/performance/web-vitals.spec.js` only | Out of the floor (test tooling runs in Playwright, not in a user's browser). Watch for metric definition changes | Not applicable | None |
 | **Agent APIs**: `declarative-webmcp`, `document-modelcontext` | Nothing | Watch. Mission principle 2 names AI agents as primary users. No engine ships either (web-features `support: {}`) | Not yet known | None now |
 | **Removals, deprecations, UA default changes** | Anything | Constraint | The platform takes something away | None. The yearly list records them |
@@ -90,13 +90,13 @@ its own adoption rule beside ADR-0011.
 and no component would". Any row can move in when a component needs it. The
 move costs one line in the scope table of the method file (section 3).
 
-### A gap in ADR-0011 rule 1
+### A gap in ADR-0005 rule 1
 
 Rule 1 says an engine without the feature "renders the page as it is today".
 "Renders" reads as visual. Accessibility features can leave the visual page
 unchanged and still remove a role or an accessible name. Reference target is
 the clear case: without it, an `aria-labelledby` into a shadow root resolves
-to nothing. **Judgment:** the HTML and JS ADRs, and a later edit to ADR-0011,
+to nothing. **Judgment:** the HTML and JS ADRs, and a later edit to ADR-0005,
 should say "renders and exposes the page as it is today", so the accessibility
 tree is part of the test.
 
@@ -196,7 +196,7 @@ list with source `manual`.
 
 Mission check 2 asks whether the release adopts the standards every engine
 shipped that year, plus the ones that safely degrade, and whether the list
-records each adopt-or-skip choice with a reason. ADR-0011 rule 4 asks the
+records each adopt-or-skip choice with a reason. ADR-0005 rule 4 asks the
 list to mark enhancements separately. To check both by machine, the list
 needs a stable ID for every row, and a defined set of features that must
 have a row.
@@ -236,19 +236,19 @@ JSON then. That change is cheap to make later.
 **Status values:**
 
 - `Adopted`: Baseline at the floor, used from this release.
-- `Enhancement`: not Baseline at the floor, used under ADR-0011 or its HTML
+- `Enhancement`: not Baseline at the floor, used under ADR-0005 or its HTML
   and JS siblings. This satisfies rule 4.
 - `Already used`: in use before the year started.
 - `Fallback deleted`: Baseline at the floor, and the release deleted a stand-in
   (the three in the 2026 first table).
-- `Skipped`: no use for it. Example: container style queries, ADR-0010.
+- `Skipped`: no use for it. Example: container style queries, the former container style queries record.
 - `Later`: wanted but not done this year, with an issue.
 - `Removed`: the platform removed or changed something html.style used.
 
 **Sections of each year's file:** method line (data versions, floor, read
 date); Baseline at the floor; enhancements; skipped and later; removals and
 UA changes; hand checks; enhancements carried from the previous year,
-promoted when they reach Baseline (the step ADR-0011 adds to ADR-0004).
+promoted when they reach Baseline (the step ADR-0005 adds to ADR-0004).
 
 **Completeness rule** (`README.md`): every web-features feature whose
 `baseline_low_date` falls in the year and whose area is in scope gets a row.
@@ -268,12 +268,12 @@ features need rows only when html.style adopts or plans one.
 **Judgment:** move it to `docs/standards/2026.md` and reshape it to the
 schema. Do not keep two lists. Its method section moves to
 `docs/standards/README.md`. It is already the list in all but name: mission
-check 2 calls it "the list for 2026", and ADR-0004 and ADR-0011 cite it as
+check 2 calls it "the list for 2026", and ADR-0004 and ADR-0005 cite it as
 data. It is not research that a later note replaces.
 
 The move breaks links in five files: `CLAUDE.md`, `docs/mission.md`,
-`docs/adr/0004-yearly-standards-snapshot.md`,
-`docs/adr/0011-graceful-degradation-enhancements.md`, and
+`docs/adr/0004-browser-floor-and-yearly-release.md`,
+`docs/adr/0005-features-that-safely-degrade.md`, and
 `website/platform-2026.html`. The mission link is the maintainer's to change.
 The other option is to leave the research file in place and add one line at
 its top that points to `docs/standards/2026.md` as the current list. That

@@ -6,7 +6,7 @@ by other agents.
 
 Data: MDN browser-compat-data 8.1.14 (2026-12-17) and web-features 3.51.0.
 Engine support means unprefixed, unflagged, and not partial, unless a row
-says otherwise. Repo state: branch `typography-research` at `76c1955` (ADR-0012
+says otherwise. Repo state: branch `typography-research` at `76c1955` (ADR-0004
 committed). Scripts are in
 `/private/tmp/claude-501/s/698379469220/scratchpad/agents-scripts/` (`bcd.py`,
 `wf.py`, `audit.py`).
@@ -44,7 +44,7 @@ Baseline after the older C131/F133/S18 floor.
 | `overscroll-behavior-block: contain` | `css.properties.overscroll-behavior-block.contain` | C77 F73 S16 (the value). The parent key is partial in Safari: "no effect on scroll containers that have no scrollable overflow", which does not matter here | `src/components/hs-combobox.js:167`, the 16rem listbox | **Adopt.** **Judgment:** when the user scrolls past the end of the listbox, the page scrolls and the input moves away while the list is open. One declaration fixes it. web-features marks the feature as not Baseline because of the Safari partial note. The `contain` value itself is supported in all three engines |
 | `::details-content` | `css.selectors.details-content` | C131 F143 S18.4 (not at the older floor in Firefox) | `src/css/html.style.css:748-773`: `details` pads itself, and `summary` uses `margin: calc(-1 * var(--space-component))` and `padding-block-end: 0` to undo that padding | **Later.** The pseudo-element gives the content its own box, so the negative-margin workaround can go. The current code works. Refactor it the next time the details styling is opened, with visual snapshots |
 | `text-box` (`trim-both cap alphabetic`) | `css.properties.text-box` | C133 F154 S18.2 | Buttons (`:527-547`), badges (`:1027-1039`), the `hs-menu` trigger, and the `hs-tabs` buttons | **Later.** Optical centering is a real improvement, but the property changes the geometry of every control and every visual snapshot. Spike it with a semantic token, as `docs/research/typography-platform-features.md` section 5 suggests (`--text-box-*`) |
-| `@supports at-rule(...)` | `css.at-rules.supports.at-rule` | C148 F157 S27.3 | None today | **Note, no change.** This is the guard that ADR-0011 rule 1 needs for an at-rule enhancement, such as `@supports at-rule(@function)`. Worth a line in ADR-0011 or CLAUDE.md "Browser Fallbacks" |
+| `@supports at-rule(...)` | `css.at-rules.supports.at-rule` | C148 F157 S27.3 | None today | **Note, no change.** This is the guard that ADR-0005 rule 1 needs for an at-rule enhancement, such as `@supports at-rule(@function)`. Worth a line in ADR-0005 or CLAUDE.md "Browser Fallbacks" |
 | `font-weight: <number>` | `css.properties.font-weight` | Baseline for years | 11 `font-variation-settings: "wght"` declarations in `html.style.css` (`:372`, `:429`, `:513`, `:544`, ...) and `hs-menu.js:157`. `:1331` and `hs-combobox.js:140` already use `font-weight` | **Adopt.** Already filed as #127. Listed here only because the stylesheet currently mixes the two forms |
 
 Considered and skipped:
@@ -60,7 +60,7 @@ Considered and skipped:
 
 ## 3. Safely degrades: candidates (not Baseline at the floor)
 
-ADR-0011 rule 4 requires the year's list to record every enhancement. Part A
+ADR-0005 rule 4 requires the year's list to record every enhancement. Part A
 lists the ones **already shipped** in `src/`. Four of them are not recorded
 anywhere today.
 
@@ -68,8 +68,8 @@ anywhere today.
 
 | Feature | BCD key | Engines at the floor | Where | Failure in an engine without it | Proposal |
 |---|---|---|---|---|---|
-| `text-wrap: pretty` | `css.properties.text-wrap.pretty` | Blink, WebKit (no Firefox) | `html.style.css:403` | Normal line breaking | **Keep, list.** Already named in ADR-0011 |
-| `ui-monospace` | `css.properties.font-family.ui-monospace` | WebKit only | `html.style.css:150` | The next family in the stack | **Keep, list.** Already named in ADR-0011 |
+| `text-wrap: pretty` | `css.properties.text-wrap.pretty` | Blink, WebKit (no Firefox) | `html.style.css:403` | Normal line breaking | **Keep, list.** Already named in ADR-0005 |
+| `ui-monospace` | `css.properties.font-family.ui-monospace` | WebKit only | `html.style.css:150` | The next family in the stack | **Keep, list.** Already named in ADR-0005 |
 | `overlay` in a transition list | `css.properties.overlay` (`experimental: true`) | Blink only | `html.style.css:1118` (`hs-tooltip`) | `transition-property` accepts any identifier, so the item is ignored. On close, the tooltip leaves the top layer at once and fades out below it for one `--motion-duration`. Cosmetic | **Keep, list.** Not recorded anywhere today |
 | `transition: display ... allow-discrete` | `css.properties.transition-behavior.transitionable_display` | Blink, WebKit (no Firefox) | `html.style.css:1117` | Firefox hides the tooltip at once, with no fade-out. The fade-in still works, through `@starting-style` (F129) | **Keep, list.** Not recorded today. web-features counts `transition-behavior` as Baseline, but this sub-feature is not |
 | `accent-color` | `css.properties.accent-color` (`chrome_android` partial) | Blink desktop, Gecko, WebKit. Chrome Android is partial | `html.style.css:645-650` | Per BCD, Chrome Android "does not maintain minimum contrast for legibility of the control". **Judgment:** in dark mode the accent is `oklch(0.7 0.2 h)` (`:216`), which is light, so a white checkmark may fail contrast on Chrome Android | **Keep, list, and test on Chrome Android.** web-features 3.51.0 marks `accent-color` as **not Baseline** (`baseline: false`). CLAUDE.md and the code treat it as Baseline. If the test fails, give `accent-color` a darker token in dark mode |
@@ -98,9 +98,9 @@ anywhere today.
 | Where | What | Why it is dead | Proposal |
 |---|---|---|---|
 | `src/css/html.style.css:29` | `-moz-text-size-adjust: 100%` | BCD `css.properties.text-size-adjust`: Firefox Android accepts `-webkit-text-size-adjust` from version 49. The line at `:28` already covers it | **Delete** |
-| `src/css/html.style.css:28` | `-webkit-text-size-adjust: 100%` | Not dead: Safari iOS supports only the prefixed form. ADR-0011 rule 3 excludes prefixed-only features. Here, though, the feature qualifies through Chrome's unprefixed form, and this line is an alias that makes iOS behave | **Keep, but the maintainer decides.** **Judgment:** ADR-0011 says nothing about a prefixed alias of a feature that qualifies. Add one sentence that allows it, or delete the line and accept landscape text inflation on iOS |
-| `src/css/html.style.css:36-37` | `-webkit-font-smoothing: antialiased`, `-moz-osx-font-smoothing: grayscale` | Not on the standards track (`css.properties.font-smooth`: `standard_track: false`, no support recorded). They are neither Baseline nor allowed by ADR-0011 rule 3 | **Delete.** **Judgment:** these affect macOS only, where subpixel antialiasing has been off by default since 10.14. The visible change is probably nil. I have not checked this on a device |
-| `src/components/hs-toggle.js:83` | `-webkit-tap-highlight-color: transparent` | `css.properties.-webkit-tap-highlight-color`: `standard_track: false`. Fails ADR-0011 rule 3 | **Delete, or the maintainer records an exception.** **Judgment:** without it, the toggle shows the same tap flash as every native control |
+| `src/css/html.style.css:28` | `-webkit-text-size-adjust: 100%` | Not dead: Safari iOS supports only the prefixed form. ADR-0005 rule 3 excludes prefixed-only features. Here, though, the feature qualifies through Chrome's unprefixed form, and this line is an alias that makes iOS behave | **Keep, but the maintainer decides.** **Judgment:** ADR-0005 says nothing about a prefixed alias of a feature that qualifies. Add one sentence that allows it, or delete the line and accept landscape text inflation on iOS |
+| `src/css/html.style.css:36-37` | `-webkit-font-smoothing: antialiased`, `-moz-osx-font-smoothing: grayscale` | Not on the standards track (`css.properties.font-smooth`: `standard_track: false`, no support recorded). They are neither Baseline nor allowed by ADR-0005 rule 3 | **Delete.** **Judgment:** these affect macOS only, where subpixel antialiasing has been off by default since 10.14. The visible change is probably nil. I have not checked this on a device |
+| `src/components/hs-toggle.js:83` | `-webkit-tap-highlight-color: transparent` | `css.properties.-webkit-tap-highlight-color`: `standard_track: false`. Fails ADR-0005 rule 3 | **Delete, or the maintainer records an exception.** **Judgment:** without it, the toggle shows the same tap flash as every native control |
 | `src/css/html.style.css:803` | `clip: rect(0 0 0 0)` in `.visually-hidden` | `css.properties.clip` has `deprecated: true`. `clip-path: inset(50%)` on the next line is Baseline in all three engines | **Delete** |
 | `src/css/html.style.css:148` | `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial` after `system-ui` | `css.properties.font-family.system-ui` is C56 F92 S11. A generic family always resolves, so nothing after it is ever reached. `-apple-system` and `BlinkMacSystemFont` are old aliases of `system-ui` | **Delete,** leaving `system-ui, sans-serif`. Rendering does not change. Coordinate with the fonts agent |
 | `src/components/hs-combobox.js:24-28` | "CSS Anchor Positioning is not available at this project's browser floor anyway — see docs/positioning.md" | Anchor positioning is Baseline at the floor (`docs/positioning.md` Outcome section) | **Reword.** Keep the listbox decision, which stands for its own reasons (same shadow root as the input, no competing dismissal model), and drop the floor reason. A popover plus `position.js` is now possible. **Later:** revisit if `overflow: hidden` clipping is reported |
@@ -113,18 +113,18 @@ with the 2026 floor.
 
 | Where | Says | Change |
 |---|---|---|
-| `CLAUDE.md:267-274` ("Browser Fallbacks") | Example with `--color: #6b46c1; /* Fallback */` before an `oklch()` value | Delete the example. OKLCH (`css.types.color.oklch`, C111 F113 S15.4) is far below the floor, and `CONTRIBUTING.md:48-54` says "OKLCH only - no hex fallback". The two files contradict each other. Replace it with a positive `@supports` example under ADR-0011, or with a cascade-fallback example (`margin-block: 0.5em; margin-block: 1cap;`) |
+| `CLAUDE.md:267-274` ("Browser Fallbacks") | Example with `--color: #6b46c1; /* Fallback */` before an `oklch()` value | Delete the example. OKLCH (`css.types.color.oklch`, C111 F113 S15.4) is far below the floor, and `CONTRIBUTING.md:48-54` says "OKLCH only - no hex fallback". The two files contradict each other. Replace it with a positive `@supports` example under ADR-0005, or with a cascade-fallback example (`margin-block: 0.5em; margin-block: 1cap;`) |
 | `CLAUDE.md:69` | Baseline features list | Correct as written. Do not add `accent-color` (not Baseline per web-features) |
 | `README.md:797` | "Chrome/Edge: 157+" | 159+ |
-| `README.md:801` | "binding constraints are anchor positioning (Chrome 157, ...)" and "no fallback paths; the framework assumes every feature listed here is present" | State the ADR-0012 criterion (the last stable release of each browser in the year). Add that some features safely degrade under ADR-0011 and link to the year's list. The current sentence is false: `text-wrap: pretty`, `ui-monospace`, and the tooltip's discrete transitions already degrade |
+| `README.md:801` | "binding constraints are anchor positioning (Chrome 157, ...)" and "no fallback paths; the framework assumes every feature listed here is present" | State the ADR-0004 criterion (the last stable release of each browser in the year). Add that some features safely degrade under ADR-0005 and link to the year's list. The current sentence is false: `text-wrap: pretty`, `ui-monospace`, and the tooltip's discrete transitions already degrade |
 | `README.md:502-506` (`hs-combobox`) | "CSS Anchor Positioning is not available at the supported floor" | Same rewording as `hs-combobox.js:24-28` |
-| `README.md:932` | Links only ADR-0004 | Also link ADR-0012 |
-| `docs/research/browser-landings-2026.md:22-23` | "raised it to Chrome 157" | Chrome 159, per ADR-0012. Add the two features that are newly Baseline at 158/159 (`media-pseudos`, `gpc`) |
-| `docs/research/browser-landings-2026.md` (new section) | The mission calls this file "the list for 2026", but it has no enhancements list | Add the ADR-0011 rule 4 list: the six rows of section 3A, plus any 3B or section 2 items adopted (`overscroll-behavior`) |
-| `docs/adr/0011-graceful-degradation-enhancements.md:6` | "Floor: Chrome 157, Firefox 162, Safari 27.3" | Chrome 159. No example in the record changes status between 157 and 159 (I checked each one) |
-| `docs/adr/0004-yearly-standards-snapshot.md` amendment, "The 2026 floor" paragraph | Chrome 157, chosen by feature | **Judgment:** add a one-line pointer to ADR-0012, because ADR-0004 is where readers go first. ADR-0012 already says it replaces this paragraph |
+| `README.md:932` | Links only ADR-0004 | Also link ADR-0004 |
+| `docs/research/browser-landings-2026.md:22-23` | "raised it to Chrome 157" | Chrome 159, per ADR-0004. Add the two features that are newly Baseline at 158/159 (`media-pseudos`, `gpc`) |
+| `docs/research/browser-landings-2026.md` (new section) | The mission calls this file "the list for 2026", but it has no enhancements list | Add the ADR-0005 rule 4 list: the six rows of section 3A, plus any 3B or section 2 items adopted (`overscroll-behavior`) |
+| `docs/adr/0005-features-that-safely-degrade.md:6` | "Floor: Chrome 157, Firefox 162, Safari 27.3" | Chrome 159. No example in the record changes status between 157 and 159 (I checked each one) |
+| `docs/adr/0004-browser-floor-and-yearly-release.md` amendment, "The 2026 floor" paragraph | Chrome 157, chosen by feature | **Judgment:** add a one-line pointer to ADR-0004, because ADR-0004 is where readers go first. ADR-0004 already says it replaces this paragraph |
 | `docs/positioning.md:101` | "The 2026 floor is Chrome 157" | **Judgment:** optional. It is a dated outcome note, and anchor positioning is Baseline at either number |
-| `website/support.html:8,15,59`, `website/agents.html:70`, `website/platform-2026.html:55-56,128`, `website/cookbook.html:62` | Chrome 157. "Each year names the features that set it." "Raises its browser floor to what became Baseline that year." One-engine features "wait for a later floor" | Out of the stated scope, but each one contradicts ADR-0011 or ADR-0012. Update to 159, the last-release criterion, and the enhancement rule |
+| `website/support.html:8,15,59`, `website/agents.html:70`, `website/platform-2026.html:55-56,128`, `website/cookbook.html:62` | Chrome 157. "Each year names the features that set it." "Raises its browser floor to what became Baseline that year." One-engine features "wait for a later floor" | Out of the stated scope, but each one contradicts ADR-0005 or ADR-0004. Update to 159, the last-release criterion, and the enhancement rule |
 
 ## Aside: CSS bugs found while reading (not floor-related)
 

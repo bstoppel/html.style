@@ -15,6 +15,16 @@
 const fs = require('fs');
 const path = require('path');
 
+const ADR_DIR = 'docs/adr';
+
+/** Read from disk, not listed by hand, so a new ADR cannot skip the checks. */
+function adrFiles() {
+  return fs
+    .readdirSync(ADR_DIR)
+    .filter((name) => /^\d{4}-.+\.md$/.test(name))
+    .map((name) => `${ADR_DIR}/${name}`);
+}
+
 const DOCS = [
   'README.md',
   'CLAUDE.md',
@@ -24,16 +34,10 @@ const DOCS = [
   'docs/frameworks.md',
   'docs/design-system.md',
   'docs/positioning.md',
+  'docs/navigation.md',
+  'docs/standards/README.md',
   'docs/adr/README.md',
-  'docs/adr/0001-use-architecture-decision-records.md',
-  'docs/adr/0002-web-components-as-delivery-mechanism.md',
-  'docs/adr/0003-overridable-design-system.md',
-  'docs/adr/0004-yearly-standards-snapshot.md',
-  'docs/adr/0006-nav-collapse-mechanism.md',
-  'docs/adr/0007-convenience-component-test.md',
-  'docs/adr/0008-view-transitions.md',
-  'docs/adr/0009-register-property-brand-hue.md',
-  'docs/adr/0010-container-style-queries.md',
+  ...adrFiles(),
   'docs/agents/domain.md',
   'docs/agents/issue-tracker.md',
   'docs/agents/triage-labels.md',
@@ -116,6 +120,41 @@ function checkFileTrees(file, source) {
   }
 }
 
+/**
+ * ADRs are living documents (ADR-0001): a version, an update date, and a change
+ * log whose newest line matches them. The body holds nothing tied to a date,
+ * because that text goes stale without anyone editing it.
+ */
+function checkAdr(file, source, index) {
+  const number = path.basename(file).slice(0, 4);
+  if (!source.startsWith(`# ADR-${number}: `)) fail(file, `title must start with "# ADR-${number}: "`);
+
+  const header = source.match(/^> Version (\d{4})\.(\d+) · Updated (\d{4}-\d{2}-\d{2})$/m);
+  if (!header) {
+    fail(file, `needs a header line: > Version ${number}.1 · Updated YYYY-MM-DD`);
+    return;
+  }
+  const [line, versionNumber, revision, date] = header;
+  if (versionNumber !== number) fail(file, `version ${versionNumber}.${revision} does not match ADR-${number}`);
+
+  const [body, log = ''] = source.split(/^## Change log$/m);
+  const entries = [...log.matchAll(/^- \*\*(\d{4}\.\d+)\*\* \((\d{4}-\d{2}-\d{2})\): \S/gm)];
+  if (entries[0]?.[1] !== `${versionNumber}.${revision}` || entries[0]?.[2] !== date) {
+    fail(file, 'the newest change log line must match the version and date in the header');
+  }
+  // One line per version, so none can be dropped from the history.
+  if (entries.length !== Number(revision)) {
+    fail(file, `version ${revision} needs ${revision} change log line(s), found ${entries.length}`);
+  }
+
+  // Link targets are dropped first: an issue URL or a file name is not a claim.
+  const claims = body.replace(line, '').replace(/\]\([^)]*\)/g, ']');
+  const dated = claims.match(/\b20\d{2}\b|\b(?:Chrome|Chromium|Edge|Firefox|Safari|iOS|macOS|WebKit)(?: Android)? \d+/);
+  if (dated) fail(file, `"${dated[0]}" is tied to a date; put it in docs/standards/<year>.md`);
+
+  if (!index.includes(`(${path.basename(file)})`)) fail(file, 'missing from docs/adr/README.md');
+}
+
 /** The README should document every element the build actually ships. */
 function checkComponentsDocumented() {
   if (!fs.existsSync(MANIFEST)) {
@@ -154,6 +193,9 @@ for (const file of DOCS) {
   checkFileTrees(file, source);
   checked++;
 }
+
+const adrIndex = fs.readFileSync(`${ADR_DIR}/README.md`, 'utf8');
+for (const file of adrFiles()) checkAdr(file, fs.readFileSync(file, 'utf8'), adrIndex);
 
 const elementCount = checkComponentsDocumented();
 

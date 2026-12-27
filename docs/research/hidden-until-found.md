@@ -1,4 +1,4 @@
-# `hidden="until-found"`: evidence for ADR-0013
+# `hidden="until-found"`: evidence for ADR-0005
 
 > Research note, not a decision record. Written 2026-12-26 against commit
 > `fef68b7` (branch `typography-research`).
@@ -12,7 +12,7 @@
 
 ## Short answer
 
-`hidden="until-found"` meets [ADR-0013](../adr/0013-html-features-that-safely-degrade.md),
+`hidden="until-found"` meets [ADR-0005](../adr/0005-features-that-safely-degrade.md),
 and `hs-tabs` can use it with four changes.
 
 - **A browser without it shows today's page.** It takes the attribute's

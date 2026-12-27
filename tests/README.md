@@ -113,7 +113,7 @@ tests/
 │   └── usage.ts                # Consumer-style fixture for the generated .d.ts
 ├── components/
 │   ├── components.spec.js      # Web component behaviour and a11y
-│   ├── csp.spec.js             # Starter and every component under a strict CSP (ADR-0015)
+│   ├── csp.spec.js             # Starter and every component under a strict CSP (ADR-0006)
 │   └── html-style-js.spec.js   # The optional enhancement script, html.style.js
 ├── performance/
 │   └── web-vitals.spec.js      # Core Web Vitals tests

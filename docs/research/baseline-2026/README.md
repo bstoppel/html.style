@@ -1,7 +1,11 @@
 # 2026 baseline review
 
+> **Note:** these reports are evidence from 2026-12-26, before the ADRs were
+> merged and renumbered. The ADR numbers here were updated. Comments about what
+> an ADR says or should change refer to the earlier text.
+
 > Research note, not a decision record. Written 2026-12-26 on branch
-> `typography-research`, after [ADR-0012](../../adr/0012-floor-is-last-release-of-year.md)
+> `typography-research`, after [ADR-0004](../../adr/0004-browser-floor-and-yearly-release.md)
 > set the 2026 floor to Chrome and Edge 159, Firefox 162, and Safari 27.3.
 > Data: MDN browser-compat-data 8.1.14 and web-features 3.51.0.
 > Seven agents each reviewed one area. Their reports are in this folder. Paths
@@ -45,7 +49,7 @@ area each year.
    JavaScript only. The taxonomy report suggests one sentence in the vision
    that names fonts, media, accessibility, delivery, and security. The words
    are the maintainer's.
-3. **ADR-0011 amendments.** Four agents found gaps:
+3. **ADR-0005 amendments.** Four agents found gaps:
    - Rule 1 reads as visual only. A missing accessibility feature can keep the
      page's look and lose an accessible name. Rule 1 should include the
      accessibility tree.
@@ -59,7 +63,7 @@ area each year.
      although both are ISO standards. Media types need their own test.
 4. **What "Baseline" counts.** Edge disables JPEG XL, which Blink ships. The
    media report proposes that Baseline means every browser at the floor, not
-   every engine. That changes ADR-0004 and ADR-0012.
+   every engine. That changes ADR-0004 and ADR-0004.
 5. **The HTML and JavaScript ADRs.** The evidence is ready:
    - HTML needs a rule for each attribute value. An unknown attribute is
      ignored. An unknown value falls back to the spec's invalid-value
@@ -110,7 +114,7 @@ Each item is Baseline at C159/F162/S27.3 and serves a need in the repo.
 | Fonts recipes (variable WOFF2, metric-matched fallback, color font per engine, palettes) and media recipes (responsive images, theme-aware images, video with captions, embeds) in `docs/design-system.md` | docs | fonts, media |
 | `light-dark()` image values, documented, because they follow the theme toggle and `prefers-color-scheme` does not | docs | media |
 
-## Enhancements to list (ADR-0011 rule 4)
+## Enhancements to list (ADR-0005 rule 4)
 
 Already shipped, missing from every record: `text-wrap: pretty`,
 `ui-monospace`, `overlay` and the `allow-discrete` `display` transition in
@@ -121,7 +125,7 @@ Waiting for the HTML ADR: speculation rules `prefetch` in the starter,
 
 ## Delete
 
-Non-standard or dead declarations, which fail ADR-0011 rule 3 or never apply:
+Non-standard or dead declarations, which fail ADR-0005 rule 3 or never apply:
 `-moz-text-size-adjust` (`:29`), `-webkit-font-smoothing` and
 `-moz-osx-font-smoothing` (`:36-37`), deprecated `clip: rect()` (`:803`),
 `-webkit-tap-highlight-color` (`hs-toggle.js:83`). The decision on prefixed
@@ -129,7 +133,7 @@ aliases (decision 3) settles `-webkit-text-size-adjust` (`:28`).
 
 ## Text that states the old floor or a wrong claim
 
-- `README.md:797`, `:801`: Chrome 157, and "no fallback paths", which ADR-0011
+- `README.md:797`, `:801`: Chrome 157, and "no fallback paths", which ADR-0005
   now contradicts.
 - `website/support.html`, `website/platform-2026.html`: Chrome 157 and the
   feature-based rule.
@@ -140,7 +144,7 @@ aliases (decision 3) settles `-webkit-text-size-adjust` (`:28`).
 - `CLAUDE.md:239`: says roles go through `ElementInternals`, but `hs-alert`,
   `hs-toast`, and `hs-tooltip` set `role` on the host. Narrow the rule; switch
   only after a screen-reader test.
-- `docs/adr/0008-view-transitions.md`: Firefox shipped cross-document view
+- the former view transitions record: Firefox shipped cross-document view
   transitions in 162.
 - `browser-landings-2026.md:52-53`, `website/platform-2026.html:114-115`:
   call `ariaNotify` and `CloseWatcher` drop-ins, with menus as the use case.
@@ -152,7 +156,7 @@ aliases (decision 3) settles `-webkit-text-size-adjust` (`:28`).
 
 ## Skip
 
-`@function` and `if()` as tokens (they do not degrade safely; ADR-0011 now
+`@function` and `if()` as tokens (they do not degrade safely; ADR-0005 now
 says so), the media pseudo-classes, import maps, `modulepreload`, CSP in the
 starter's `<head>`, `::cue` defaults (they compete with OS caption settings),
 `object-view-box`, `palette-mix()`, `initial-letter`. Each report gives the

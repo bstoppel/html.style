@@ -8,7 +8,7 @@
  *   <script src="js/html.style.theme.js"></script>
  *
  * It is a file rather than an inline script so the page works under a strict
- * Content Security Policy (script-src 'self'), see ADR-0015. A classic script
+ * Content Security Policy (script-src 'self'), see ADR-0006. A classic script
  * also runs from file://, where module scripts are blocked.
  */
 (() => {
