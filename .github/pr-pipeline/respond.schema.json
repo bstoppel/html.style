@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["summary", "replies"],
+  "properties": {
+    "summary": { "type": "string" },
+    "replies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["thread", "point", "action", "body"],
+        "properties": {
+          "thread": { "type": "integer", "minimum": 0 },
+          "point": { "type": "string" },
+          "action": { "enum": ["changed", "answered", "declined"] },
+          "body": { "type": "string" }
+        }
+      }
+    }
+  }
+}

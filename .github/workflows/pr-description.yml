@@ -1,0 +1,54 @@
+name: PR description
+
+# Checks that a pull request says which platform areas it changes and shows the
+# change in a picture. It is separate from pr-pipeline.yml so that editing the
+# description runs a check of a few seconds, not a full review.
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+
+permissions: {}
+
+concurrency:
+  group: pr-description-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  description:
+    name: PR description
+    # Dependabot writes its own descriptions.
+    if: github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the description
+        uses: actions/github-script@v7
+        with:
+          script: |
+            // Comments go first: the template's hints name what is looked for.
+            const body = (context.payload.pull_request.body ?? '')
+              .replace(/\r/g, '')
+              .replace(/<!--[\s\S]*?-->/g, '')
+              .replace(/[ \t]+$/gm, '');
+            const section = (title) => body.split(/^## /m).find((s) => s.startsWith(`${title}\n`)) ?? '';
+
+            const problems = [];
+            if (!/^\s*[-*] \[x\] \S/im.test(section('Platform areas'))) {
+              problems.push('Tick at least one area under "## Platform areas".');
+            }
+            const picture = section('Picture');
+            // GitHub embeds an uploaded video as a bare attachment URL.
+            const shown = [
+              /```mermaid/,
+              /!\[[^\]]*\]\([^)]+\)/,
+              /<(img|video|picture)\b/i,
+              /^https:\/\/github\.com\/user-attachments\/assets\/\S+$/m,
+              /^No picture: \S/im,
+            ];
+            if (!shown.some((pattern) => pattern.test(picture))) {
+              problems.push('Add a diagram, image, or recording under "## Picture", or write "No picture: <reason>".');
+            }
+            if (problems.length) {
+              core.setFailed(`${problems.join(' ')} The template is .github/pull_request_template.md.`);
+            }
