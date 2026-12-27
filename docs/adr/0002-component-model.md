@@ -87,13 +87,14 @@ an attribute on `<hs-dialog>`, not an `<hs-sheet>` element.
 
 ## Look at it again when
 
-- The rewrite of the first component shows that leaving Lit costs more than it
-  proves.
+- The rewrite of the first component fails one of the four trial tests above,
+  which would show that leaving Lit costs more than it proves.
 - A framework cannot use the components without a wrapper.
 
 ## Change log
 
 - **0002.1** (2026-12-27): First version as a living record. Joins the records
   on web components and on convenience components. Lit changes from the accepted
-  dependency to one that the project aims to remove. Corrects the sheet example,
+  dependency to one that the project aims to remove, and sets the four tests
+  that the first Lit-removal trial must pass. Corrects the sheet example,
   which described an `<hs-dialog>` attribute that never shipped.
