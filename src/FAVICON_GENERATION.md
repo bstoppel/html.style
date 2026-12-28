@@ -79,6 +79,8 @@ dist/
 
 The orange circle is visible in light and dark mode. The letters are transparent, so they take the color of the browser tab. The SVG and the PNG files match.
 
+iOS fills transparent pixels of `apple-touch-icon.png` with black, so the letters and the corners outside the circle turn black there. For that file, flatten the icon onto an opaque background first, for example `magick favicon.svg -background white -flatten -resize 180x180 apple-touch-icon.png`.
+
 ## Link the Fallbacks
 
 The starter links only `favicon.svg`, which every floor browser renders. It
