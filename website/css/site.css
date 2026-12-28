@@ -140,11 +140,56 @@
     min-inline-size: 0;
   }
 
-  .site-nav a[aria-current="page"] {
+  /* "page" is the page itself, "true" its section. */
+  .site-nav a[aria-current],
+  .section-nav a[aria-current] {
     color: var(--color-text-primary);
     font-variation-settings: "wght" 600;
     text-decoration: none;
     box-shadow: inset 0 -2px 0 var(--color-action-primary);
+  }
+
+  /* The pages of the current section. It is outside the header, so it scrolls
+     away and the part that stays on screen is one row, also on a phone. */
+  .page-layout:has(> .section-nav) {
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      "header"
+      "section"
+      "main"
+      "footer";
+  }
+
+  .section-nav {
+    grid-area: section;
+    padding-block: var(--p-space-sm);
+    background: var(--color-surface-elevated);
+    font-size: var(--text-small);
+  }
+
+  .section-nav ul,
+  .footer-sections,
+  .footer-sections ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* A full row, so that the five sections stand side by side on a wide screen. */
+  .site-footer nav {
+    grid-column: 1 / -1;
+  }
+
+  .footer-sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: var(--space-gutter);
+    font-variation-settings: "wght" 600;
+  }
+
+  .footer-sections ul {
+    margin-block-start: var(--p-space-xs);
+    font-variation-settings: "wght" 400;
   }
 
   .band {

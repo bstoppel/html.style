@@ -120,7 +120,8 @@ tests/
 ├── performance/
 │   └── web-vitals.spec.js      # Core Web Vitals tests
 ├── website/
-│   └── get-started.spec.js     # Follows the Get started page, and checks that no release changed
+│   ├── get-started.spec.js     # Follows the Get started page, and checks that no release changed
+│   └── navigation.spec.js      # The shared header and footer: sections, links, phone menu, 404 page
 └── settled.js                  # Waits for animations to finish; call before every axe scan
 ```
 

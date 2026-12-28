@@ -6,6 +6,11 @@ replacing the current files. Relative URLs — this is the folder behind
 [html.style](https://html.style/). `docs.html` and `components.html`
 redirect so old links keep working.
 
+The header, the section links, and the footer of every page are written by
+`npm run build`. Edit `src/partials/website-header.html`,
+`src/partials/website-footer.html`, or `website-pages.js` (the list of sections),
+never the copies in the pages. A new page needs an entry in `website-pages.js`.
+
 | File | Role |
 | --- | --- |
 | index.html | Home |

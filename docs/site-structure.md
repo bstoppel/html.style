@@ -12,8 +12,8 @@ visitor never needs the repository.
 - **Nobody could finish Get started** (fixed in step 1). It said to link `css/html.style.css` but not
   where to get the file. It also said to run `npm install @bstoppel/html.style`,
   and that package is not published yet.
-- **The teaching is hard to find.** The page about what the platform can do now
-  is not in the navigation.
+- **The teaching is hard to find** (fixed in step 2). The page about what the
+  platform can do now was not in the navigation.
 - **Nothing says what a feature replaces.** Compare rates html.style against
   other libraries. It does not start from what a visitor builds today.
 - **The reference is in the README.** Attributes, events, and examples for each
@@ -92,7 +92,7 @@ Each fact has one source. The build writes every other copy, and
 | Browser floor | `docs/standards/<year>.md` | Browser support, `llms.txt`, README |
 | Features of a year | `docs/standards/<year>.md` | The Platform page for the year |
 | Mission | `docs/mission.md` | The mission page |
-| Header, navigation, footer | One partial | Every page |
+| Header, navigation, footer | `src/partials/website-*.html`, and `website-pages.js` for the sections | Every page |
 | How to use anything | The site | Nowhere else. The README links to it |
 
 The site keeps its rule: the published pages are plain HTML files that work
@@ -132,11 +132,10 @@ Each step is one pull request that leaves the site better by itself.
 
 1. **Make Get started work.** Done: each release has a permanent address and a
    ZIP on the site. The npm steps are gone until the package is published.
-2. **One header, navigation, and footer,** built from a partial, with the five
-   sections. Today the partials in `src/partials/` fill only `src/*.html`, which
-   the build writes into `dist/`. This step extends `build.js` to write the
-   header into the pages in `website/` as well, so they stay committed plain
-   HTML.
+2. **One header, navigation, and footer,** with the five sections. Done: the
+   build writes them into each page in `website/`, so the pages stay committed
+   plain HTML. `website-pages.js` lists the sections and their pages, and the
+   build fails for a page that is in no section.
 3. **Reference generated from the components.** The README sections go.
 4. **The first Replace page: dialogs.** Agree on its shape before writing more.
 5. **The other three tasks, Still missing, and the new home page.**
