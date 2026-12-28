@@ -31,6 +31,8 @@ const OUTSIDE = ['index.html', '404.html'];
 /** They leave before anyone can see a header. */
 const REDIRECTS = ['docs.html', 'components.html'];
 
+// Labels and hrefs go into the HTML as they are, without escaping: they come
+// only from the fixed list above. Escape them if they ever come from elsewhere.
 const link = ([href, label], current) =>
   `<li><a href="${href}"${current ? ` aria-current="${current}"` : ''}>${label}</a></li>`;
 
