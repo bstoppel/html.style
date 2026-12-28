@@ -61,6 +61,7 @@ const LONG = 'averylongfilenamethathasnoplacetobreakinside.classic.min.js';
 
 for (const [what, body] of [
   ['a long line of code in .page-layout', `<div class="page-layout"><main><pre><code>${LONG} ${LONG}</code></pre></main></div>`],
+  ['a long word in a list', `<ul><li>Load <code>${LONG}</code> first.</li></ul>`],
   ['a long word in .alert', `<div class="alert"><p>Load <code>${LONG}</code> first.</p></div>`],
   ['a long word in hs-alert', `<hs-alert><p>Load <code>${LONG}</code> first.</p></hs-alert>`],
 ]) {

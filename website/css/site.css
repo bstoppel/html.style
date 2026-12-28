@@ -65,6 +65,8 @@
     border-radius: var(--p-radius-lg);
     padding: var(--space-component);
     overflow: auto;
+    /* Room for the Copy button, which is taller than one line of code. */
+    min-block-size: calc(2.5em + 2 * var(--space-component));
   }
 
   .snippet pre {

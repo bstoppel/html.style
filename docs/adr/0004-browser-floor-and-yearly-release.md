@@ -1,6 +1,6 @@
 # ADR-0004: Browser floor and yearly release
 
-> Version 0004.1 · Updated 2026-12-27
+> Version 0004.2 · Updated 2026-12-28
 
 Consumers need to know which browsers a release supports, and that the answer
 will not change under them. The project needs to keep moving with the platform.
@@ -50,6 +50,11 @@ A version is `{year}.{timestamp}.{patch}`. The year is the release's year. The
 timestamp is the Unix time of the publish, in seconds. The patch is `0` until
 the lock and counts up for fixes after it.
 
+Every release has a permanent address, `https://html.style/releases/{version}/`,
+with the files that a page links to and a ZIP of `dist/`. **The files of a
+release never change.** Browsers keep them for a year, so a fix is always a new
+release.
+
 The package is `@bstoppel/html.style`:
 
 - **`@bstoppel/html.style@{year}`** installs the newest release of that year. A
@@ -58,12 +63,14 @@ The package is `@bstoppel/html.style`:
 - **`@bstoppel/html.style`** installs the `latest` tag: the newest locked year.
   Before the first lock, it is the newest release.
 
-To publish, the maintainer runs:
+To publish, the maintainer:
 
-1. `npm version "{year}.$(date +%s).0" --no-git-tag-version`
-2. `npm run build && npm test`
-3. `npm publish`. Once a year has been locked, add `--tag next` for a release of
-   the current year, so that `latest` stays on the locked one.
+1. Runs `npm run release` and `npm test`. Add the year, as in
+   `npm run release -- {year}`, for the first release of a year. The script does
+   not make a fix for a locked year yet.
+2. Merges the pull request. The site then serves the new address.
+3. Runs `npm publish`. Once a year has been locked, add `--tag next` for a
+   release of the current year, so that `latest` stays on the locked one.
 
 At each later lock, move `latest` to the pinned release:
 `npm dist-tag add @bstoppel/html.style@<version> latest`.
@@ -95,6 +102,8 @@ longer names one version.
 
 ## Change log
 
+- **0004.2** (2026-12-28): Each release has a permanent address on the site.
+  `npm run release` replaces the version and build commands.
 - **0004.1** (2026-12-27): First version as a living record. Joins the records
   on the yearly release and on the browser floor. The floor versions moved to
   the feature list for the year. Adds the rule for a late release.

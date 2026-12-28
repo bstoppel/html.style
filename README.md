@@ -81,16 +81,17 @@ styles. None of these vanish.
 
 ### Download
 
-**Option 1: Direct Download**
-1. Download the [latest release](https://github.com/bstoppel/html.style/releases)
-2. Extract the ZIP file
-3. Open `dist/index.html` in your browser
-4. Start building!
+**Option 1: Link to a release.** [Get started](https://html.style/getting-started)
+takes you through it.
 
-**Option 2: npm**
-```bash
-npm install @bstoppel/html.style
+```html
+<link rel="stylesheet" href="https://html.style/releases/2026.1798442474.0/css/html.style.css">
+<script defer src="https://html.style/releases/2026.1798442474.0/js/html.style.components.classic.js"></script>
 ```
+
+**Option 2: Download the ZIP.**
+[html.style-2026.1798442474.0.zip](https://html.style/releases/2026.1798442474.0/html.style-2026.1798442474.0.zip) has everything in `dist/`. Unzip
+it and open `html.style/index.html`.
 
 **Option 3: Clone the repository**
 ```bash
@@ -185,6 +186,8 @@ from `file://`, where browsers block ES modules. To import `ThemeManager` from
 your own module, load `js/html.style.js` with `type="module"` instead.
 
 ### Using from npm
+
+The package is not published yet. These are the steps for when it is.
 
 ```bash
 npm install @bstoppel/html.style
@@ -926,7 +929,7 @@ The version starts with the year: `2026.<publish time>.0`. The last release
 published in a year is that year's pinned release, and its browser floor is the
 one above. Fixes after the lock are patch releases, such as `2026.<publish time>.1`.
 
-Install a pinned year with a version range:
+When the npm package is published, a version range installs a pinned year:
 
 ```bash
 npm install @bstoppel/html.style@2026

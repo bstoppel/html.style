@@ -5,8 +5,15 @@
 ## Load first
 - https://github.com/bstoppel/html.style/blob/main/README.md
 - https://github.com/bstoppel/html.style/blob/main/docs/mission.md (what html.style is for, and what it rejects)
-- npm package export: @bstoppel/html.style/custom-elements.json
 - This site: custom-elements.json and llms.txt in the same folder as index.html
+
+## Add it to a page
+These addresses never change what they serve. Nothing to install, and they work in a page opened from disk.
+- <link rel="stylesheet" href="https://html.style/releases/2026.1798442474.0/css/html.style.css">
+- Only if the page uses hs-* elements: <script defer src="https://html.style/releases/2026.1798442474.0/js/html.style.components.classic.js"></script>
+- Every element, attribute, event, and slot: https://html.style/releases/2026.1798442474.0/custom-elements.json
+- The files as a ZIP: https://html.style/releases/2026.1798442474.0/html.style-2026.1798442474.0.zip
+- There is no npm package yet.
 
 ## Rules for generated markup
 - Prefer semantic HTML with no classes. Tags are already styled.
