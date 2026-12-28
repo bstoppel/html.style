@@ -81,7 +81,8 @@
 
   /* The browser hides these with a plain `display: none`, which any `display`
      in this stylesheet or yours replaces. `!important` in the first layer wins
-     over every later layer, so `hidden` always means hidden. To show the
+     over every later layer and over unlayered rules, even important ones, so
+     `hidden` always means hidden (ADR-0003 records this exception). To show the
      element, remove the attribute. until-found is left out: the browser keeps
      that content rendered, so that find-in-page can reveal it. */
   [hidden]:not([hidden="until-found" i]) {

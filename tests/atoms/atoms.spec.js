@@ -45,6 +45,21 @@ test.describe('atoms', () => {
     expect(shown).toEqual([]);
   });
 
+  test('hidden beats a consumer display rule, even an important one', async ({ page }) => {
+    const display = await page.evaluate(() => {
+      // An unlayered consumer stylesheet, as a site would add after ours.
+      const style = document.createElement('style');
+      style.textContent = '.consumer-flex { display: flex !important; }';
+      document.head.append(style);
+      const el = document.createElement('div');
+      el.className = 'consumer-flex';
+      el.hidden = true;
+      document.body.append(el);
+      return getComputedStyle(el).display;
+    });
+    expect(display).toBe('none');
+  });
+
   test('hidden="until-found" stays available to find-in-page', async ({ page }) => {
     const display = await page.evaluate(() => {
       const el = document.createElement('div');
