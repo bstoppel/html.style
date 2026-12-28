@@ -283,7 +283,7 @@ is plain HTML that works when copied.
 | `docs/mission.md` | Media fits the mission's "native features" list. Judgment: name media in the vision or principle 6 only if the maintainer wants it there; section 5 works without a mission change. The out-of-scope row "Width-based media queries" stays as it is. | **Later**, maintainer's call |
 | `docs/adr/0004-browser-floor-and-yearly-release.md` | Yearly process: scan BCD `mediatypes` and the media keys in section 5, add a Media section to the list, and state that Baseline means every browser on the floor (the JPEG XL case). | **Adopt** |
 | The HTML record that ADR-0005 calls for | Name `<source type>` and the `sizes` fallback as qualifying mechanisms, and define rule 3 for media types. | **Adopt** when that record is written |
-| `src/FAVICON_GENERATION.md` | Align with whatever B2 decides: which PNGs ship, and relative paths. | **Adopt** |
+| `src/FAVICON_GENERATION.md` (now `src/icons.html`) | Align with whatever B2 decides: which PNGs ship, and relative paths. | **Adopt** |
 | `docs/research/browser-landings-2026.md` | Add media pseudo-classes to the 2026 Baseline list (C158, so the 157 floor missed them) and `crisp-edges` to the smaller-fit list. | **Adopt** |
 
 Side note, outside media: Playwright runs Chromium 161, above the 159 floor.

@@ -41,7 +41,6 @@ const DOCS = [
   'docs/agents/domain.md',
   'docs/agents/issue-tracker.md',
   'docs/agents/triage-labels.md',
-  'src/FAVICON_GENERATION.md',
 ];
 
 const MANIFEST = 'dist/custom-elements.json';

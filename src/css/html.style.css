@@ -606,6 +606,16 @@
     border-radius: var(--p-radius-md);
     padding: var(--space-component);
     transition: border-color var(--motion-duration) var(--motion-ease);
+    /* A file input is wide by default, and wider than a phone with padding. */
+    max-inline-size: 100%;
+  }
+
+  /* The browser gives a color input a fixed small box. The padding of a text
+     field leaves no room in it for the color. */
+  input[type="color"] {
+    inline-size: var(--p-space-3xl);
+    block-size: var(--p-space-xl);
+    padding: var(--p-space-xs);
   }
 
   /* field-sizing: content grows a textarea with its text, with no script.

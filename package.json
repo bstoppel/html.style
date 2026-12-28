@@ -41,6 +41,7 @@
     "test:update-snapshots": "playwright test --update-snapshots=all",
     "test:debug": "playwright test --debug",
     "build": "node build.js",
+    "icons": "node build.js && node make-icons.mjs && node build.js",
     "build:check": "node build.js --check",
     "docs:check": "node check-docs.js",
     "types:check": "tsc -p tests/types/tsconfig.json && tsc -p tests/types/tsconfig.react.json",
