@@ -1,33 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <style>
-    :root {
-      --bg: oklch(0.98 0 0);
-      --fg: oklch(0.15 0 0);
-      --accent: oklch(0.6 0.18 260);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: oklch(0.15 0 0);
-        --fg: oklch(0.98 0 0);
-        --accent: oklch(0.7 0.2 260);
-      }
-    }
-
-    rect.bg { fill: var(--bg); }
-    text {
-      fill: var(--fg);
-      font-family: system-ui, -apple-system, sans-serif;
-      font-weight: 700;
-    }
-    .dot { fill: var(--accent); }
-  </style>
-
-  <!-- Background -->
-  <rect class="bg" width="100" height="100" rx="18"/>
-
-  <!-- "h.s" text -->
-  <text x="12" y="70" font-size="56">h</text>
-  <circle class="dot" cx="48" cy="62" r="6"/>
-  <text x="58" y="70" font-size="56">s</text>
+  <title>html.style</title>
+  <!-- "hs" from the front faces of Nabla (SIL Open Font License 1.1), as outlines.
+       matrix(1.1547 -0.5747 0 1 0 0) removes the 30 degree slant of the 3D font:
+       1.1547 is 1/cos(30deg), and 0.5747 is the slope of a level edge, 50/87.
+       The mask cuts the letters out of the circle, so the background shows
+       through them. They run past the edge of the circle on purpose. -->
+  <mask id="letters">
+    <rect width="100" height="100" fill="oklch(1 0 0)"/>
+    <path fill="oklch(0 0 0)" transform="translate(-10.409 75.093) scale(0.10931 -0.10931) matrix(1.1547 -0.5747 0 1 0 0)" d="M303 590l87 50q34 20 60 5 26-15 26-55v-440l-86-50v440l-173-100v-440l-87-50v800l87 50v-360q0 27 12 56 12 30 31 56 20 25 43 38z"/>
+    <path fill="oklch(0 0 0)" transform="translate(40.917 75.093) scale(0.10931 -0.10931) matrix(1.1547 -0.5747 0 1 0 0)" d="M217 200q-35-20-61-5-26 15-26 55v100q0 27 12 56 12 30 32 56 20 25 43 38l259 150v-100l-259-150v-100l173 100q34 20 60 5 26-15 26-55v-100q0-26-12-56-12-30-32-56-19-25-42-38l-260-150v100l260 150v100z"/>
+  </mask>
+  <circle cx="50" cy="50" r="50" fill="oklch(0.56 0.18 38)" mask="url(#letters)"/>
 </svg>

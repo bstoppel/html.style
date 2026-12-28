@@ -19,6 +19,7 @@ redirect so old links keep working.
 | support.html | 2026 browser floor |
 | platform-2026.html | What became Baseline in 2026, what html.style uses, what is queued for 2027 |
 | docs.html / components.html | Redirects for older links |
+| logo.svg | Header wordmark: "html.style" in Nabla (OFL 1.1), as outlines |
 | custom-elements.json | CEM for agents and editors |
 | llms.txt | Agent index |
 

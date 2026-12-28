@@ -78,6 +78,16 @@
   ol[role="list"] {
     list-style: none;
   }
+
+  /* The browser hides these with a plain `display: none`, which any `display`
+     in this stylesheet or yours replaces. `!important` in the first layer wins
+     over every later layer and over unlayered rules, even important ones, so
+     `hidden` always means hidden (ADR-0003 records this exception). To show the
+     element, remove the attribute. until-found is left out: the browser keeps
+     that content rendered, so that find-in-page can reveal it. */
+  [hidden]:not([hidden="until-found" i]) {
+    display: none !important;
+  }
 }
 
 /* ========================================
@@ -596,6 +606,16 @@
     border-radius: var(--p-radius-md);
     padding: var(--space-component);
     transition: border-color var(--motion-duration) var(--motion-ease);
+    /* A file input is wide by default, and wider than a phone with padding. */
+    max-inline-size: 100%;
+  }
+
+  /* The browser gives a color input a fixed small box. The padding of a text
+     field leaves no room in it for the color. */
+  input[type="color"] {
+    inline-size: var(--p-space-3xl);
+    block-size: var(--p-space-xl);
+    padding: var(--p-space-xs);
   }
 
   /* field-sizing: content grows a textarea with its text, with no script.
@@ -1075,6 +1095,23 @@
       var(--hs-alert-accent-color, var(--_alert-accent, currentColor));
     background: var(--hs-alert-background, var(--_alert-bg, transparent));
     color: var(--hs-alert-color, var(--_alert-fg, inherit));
+  }
+
+  /* The items sit in a row, where a paragraph's margin separates nothing and
+     only adds an empty line at the bottom of the box. */
+  .alert > :not([data-hs-dismiss]),
+  hs-alert > :not([data-hs-dismiss]) {
+    margin-block: 0;
+  }
+
+  /* A flex item does not get narrower than its longest word, so a file name in
+     an alert made the page wider than a phone. At 0, `overflow-wrap` can break
+     the word. Only the block containers that hold the sentence get this: a
+     short label, icon, or button beside them (`<strong>Warning!</strong>`,
+     `<svg>`, `<button>Undo</button>`) keeps its floor, or flexbox would shrink
+     it too and break "Warning!" mid-word. */
+  :is(.alert, hs-alert) > :is(p, div, ul, ol, dl, blockquote) {
+    min-inline-size: 0;
   }
 
   .alert--success,
@@ -1688,6 +1725,10 @@
   .page-layout {
     display: grid;
     min-block-size: 100dvh;
+    /* Without this, the one column is as wide as its widest content, so a long
+       line of code makes the whole page wider than a phone. A minimum of 0 lets
+       the column shrink, and the code scrolls in its own box. */
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
     grid-template-areas:
       "header"

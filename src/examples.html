@@ -64,7 +64,7 @@
       <div class="cluster" style="justify-content: space-between;">
         <h1 style="margin: 0;">html.style Examples</h1>
         <nav aria-label="Page sections">
-          <ul style="list-style: none; padding: 0; margin: 0; display: flex; gap: var(--space-inline);">
+          <ul class="cluster" style="list-style: none; padding: 0; margin: 0;">
             <li><a href="index.html">Home</a></li>
             <li><a href="#colors">Colors</a></li>
             <li><a href="#typography">Typography</a></li>
@@ -526,7 +526,8 @@ console.log(greet('World'));</code></pre>
           script has run: with JavaScript off this is a plain, readable table with
           no affordance promising something that cannot happen.
         </p>
-        <div id="sortable-demo">
+        <!-- A wide table scrolls in its own box, so it does not widen the page. -->
+        <div id="sortable-demo" style="overflow-x: auto;">
           <hs-sortable>
             <table>
               <caption>Files in this project</caption>

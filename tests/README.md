@@ -108,12 +108,14 @@ tests/
 ├── atoms/
 │   └── atoms.spec.js           # Semantic HTML the atoms layer styles
 ├── layout/
-│   └── organisms.spec.js       # Organism layouts that switch at their own width
+│   ├── organisms.spec.js       # Organism layouts that switch at their own width
+│   └── phone-width.spec.js     # No page of dist/ or website/ is wider than 320px
 ├── types/
 │   └── usage.ts                # Consumer-style fixture for the generated .d.ts
 ├── components/
 │   ├── components.spec.js      # Web component behaviour and a11y
 │   ├── csp.spec.js             # Starter and every component under a strict CSP (ADR-0006)
+│   ├── icons.spec.js           # Shipped icon files, and the page that makes them
 │   └── html-style-js.spec.js   # The optional enhancement script, html.style.js
 ├── performance/
 │   └── web-vitals.spec.js      # Core Web Vitals tests

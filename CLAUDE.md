@@ -59,6 +59,7 @@ npm run test:performance  # Run performance tests only
 npm run test:atoms     # Run atoms layer tests only
 npm run test:components  # Run web component tests only
 npm run types:check    # Compile the generated .d.ts against a consumer fixture
+npm run icons          # Make the icon files again after src/favicon.svg changes
 ```
 
 ## Key Technical Decisions
