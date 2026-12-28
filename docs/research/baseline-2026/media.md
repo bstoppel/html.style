@@ -4,6 +4,11 @@
 > merged and renumbered. The ADR numbers were updated; see the note in
 > [README.md](README.md) for the old numbers. Comments about what an ADR says
 > or should change refer to the earlier text.
+>
+> **Later change:** `favicon.svg` no longer switches on
+> `prefers-color-scheme`. It is now one design, "hs" cut out of an orange circle,
+> for both themes. The statements below that `favicon.svg` carries dark mode
+> describe the earlier icon.
 
 Proposal for html.style's 2026 pinned release. Area: images, video, audio,
 captions, SVG, favicons, HDR and wide gamut, and how the yearly feature list

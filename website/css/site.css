@@ -106,10 +106,11 @@
     container-type: inline-size;
   }
 
+  /* The link holds only the logo image. The color and weight still apply:
+     they style the alt text "html.style" when logo.svg fails to load. */
   .site-header .brand {
     display: flex;
     align-items: center;
-    gap: var(--p-space-sm);
     text-decoration: none;
     color: var(--color-text-primary);
     font-variation-settings: "wght" 700;
@@ -118,6 +119,12 @@
 
   .site-header .brand:visited {
     color: var(--color-text-primary);
+  }
+
+  /* Shrinks on a phone so the menu button and theme toggle stay on one row. */
+  .site-header .brand img {
+    inline-size: clamp(7rem, 36cqi, 10rem);
+    block-size: auto;
   }
 
   .header-bar {
