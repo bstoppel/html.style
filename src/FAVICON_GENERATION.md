@@ -1,6 +1,6 @@
 # Favicon Generation Guide
 
-The `favicon.svg` file is a white "hs" on an orange circle. The letters come from [Nabla](https://fonts.google.com/specimen/Nabla), a 3D color font under the SIL Open Font License 1.1. The icon uses only the front face of each letter, turned upright, because the 3D sides are too small to see in a browser tab. The letters are outlines, not text, because an SVG used as an icon cannot load a web font. They run past the edge of the circle, which clips them. The website header uses the full name in the 3D form, in `website/logo.svg`.
+The `favicon.svg` file is an orange circle with "hs" cut out of it, so the background shows through the letters. The letters come from [Nabla](https://fonts.google.com/specimen/Nabla), a 3D color font under the SIL Open Font License 1.1. The icon uses only the front face of each letter, turned upright, because the 3D sides are too small to see in a browser tab. The letters are outlines, not text, because an SVG used as an icon cannot load a web font. They run past the edge of the circle on purpose. The website header uses the full name in the 3D form, in `website/logo.svg`.
 
 To generate PNG fallbacks for broader compatibility, use one of these methods:
 
@@ -77,7 +77,7 @@ dist/
 
 ## Dark Mode Note
 
-The icon has its own orange circle, so it looks the same in light and dark mode. The SVG and the PNG files match.
+The orange circle is visible in light and dark mode. The letters are transparent, so they take the color of the browser tab. The SVG and the PNG files match.
 
 ## Link the Fallbacks
 

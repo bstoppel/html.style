@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <title>html.style</title>
-  <!-- "hs" from the front faces of Nabla (SIL Open Font License 1.1), as outlines,
-       flattened to an upright angle. The letters run past the circle, which clips them.
-       Nabla draws its front faces on an isometric slant: one unit across rises 50 per 87,
-       about 30 degrees. matrix(1.1547 -0.5747 0 1 0 0) undoes it: 1.1547 is 1/cos 30 degrees,
-       which restores the width, and -0.5747 is 50/87, which shears each row back to level. -->
-  <clipPath id="circle"><circle cx="50" cy="50" r="50"/></clipPath>
-  <g clip-path="url(#circle)" fill="oklch(1 0 0)">
-    <rect width="100" height="100" fill="oklch(0.56 0.18 38)"/>
-    <path transform="translate(-9.200 73.876) scale(0.10126 -0.10126) matrix(1.1547 -0.5747 0 1 0 0)" d="M303 590l87 50q34 20 60 5 26-15 26-55v-440l-86-50v440l-173-100v-440l-87-50v800l87 50v-360q0 27 12 56 12 30 31 56 20 25 43 38z"/>
-    <path transform="translate(38.344 73.876) scale(0.10126 -0.10126) matrix(1.1547 -0.5747 0 1 0 0)" d="M217 200q-35-20-61-5-26 15-26 55v100q0 27 12 56 12 30 32 56 20 25 43 38l259 150v-100l-259-150v-100l173 100q34 20 60 5 26-15 26-55v-100q0-26-12-56-12-30-32-56-19-25-42-38l-260-150v100l260 150v100z"/>
-  </g>
+  <!-- "hs" from the front faces of Nabla (SIL Open Font License 1.1), as outlines.
+       matrix(1.1547 -0.5747 0 1 0 0) removes the 30 degree slant of the 3D font:
+       1.1547 is 1/cos(30deg), and 0.5747 is the slope of a level edge, 50/87.
+       The mask cuts the letters out of the circle, so the background shows
+       through them. They run past the edge of the circle on purpose. -->
+  <mask id="letters">
+    <rect width="100" height="100" fill="white"/>
+    <path fill="black" transform="translate(-10.409 75.093) scale(0.10931 -0.10931) matrix(1.1547 -0.5747 0 1 0 0)" d="M303 590l87 50q34 20 60 5 26-15 26-55v-440l-86-50v440l-173-100v-440l-87-50v800l87 50v-360q0 27 12 56 12 30 31 56 20 25 43 38z"/>
+    <path fill="black" transform="translate(40.917 75.093) scale(0.10931 -0.10931) matrix(1.1547 -0.5747 0 1 0 0)" d="M217 200q-35-20-61-5-26 15-26 55v100q0 27 12 56 12 30 32 56 20 25 43 38l259 150v-100l-259-150v-100l173 100q34 20 60 5 26-15 26-55v-100q0-26-12-56-12-30-32-56-19-25-42-38l-260-150v100l260 150v100z"/>
+  </mask>
+  <circle cx="50" cy="50" r="50" fill="oklch(0.56 0.18 38)" mask="url(#letters)"/>
 </svg>
