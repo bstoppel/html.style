@@ -108,7 +108,8 @@ tests/
 ├── atoms/
 │   └── atoms.spec.js           # Semantic HTML the atoms layer styles
 ├── layout/
-│   └── organisms.spec.js       # Organism layouts that switch at their own width
+│   ├── organisms.spec.js       # Organism layouts that switch at their own width
+│   └── phone-width.spec.js     # No page of dist/ or website/ is wider than 320px
 ├── types/
 │   └── usage.ts                # Consumer-style fixture for the generated .d.ts
 ├── components/

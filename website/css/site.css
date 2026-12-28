@@ -212,7 +212,8 @@
 
   .rung {
     display: grid;
-    grid-template-columns: auto 1fr;
+    /* minmax(0, ...) lets a long line of code scroll instead of widening the page. */
+    grid-template-columns: auto minmax(0, 1fr);
     gap: var(--space-gutter);
     align-items: start;
   }
@@ -226,23 +227,6 @@
 
   .switcher > * {
     min-inline-size: 0;
-  }
-
-  .compare-pane,
-  .snippet,
-  pre {
-    max-inline-size: min(100%, calc(100vw - 3rem));
-    overflow-x: auto;
-  }
-
-  .page-layout,
-  .site-header,
-  main {
-    max-inline-size: 100%;
-  }
-
-  html {
-    overflow-x: clip;
   }
 
   a.action,
