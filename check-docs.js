@@ -35,6 +35,7 @@ const DOCS = [
   'docs/design-system.md',
   'docs/positioning.md',
   'docs/navigation.md',
+  'docs/site-structure.md',
   'docs/standards/README.md',
   'docs/adr/README.md',
   ...adrFiles(),
