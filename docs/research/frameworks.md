@@ -35,7 +35,8 @@
 | UI SDK | Component behavior | [No](https://ui-sdk.dev/web.md) | 83 kB for one dialog |
 | html.style | Styled HTML, some components | No | 16 kB for all fifteen elements, or none |
 
-Sizes are gzipped JavaScript, measured on 2026-12-28. The first three are a
+Sizes are gzipped JavaScript, measured on 2026-12-28. The html.style figure is
+`dist/js/html.style.components.js`, gzipped. The first three are a
 counter button, bundled with esbuild. UI SDK is what a page downloads from
 `ui-sdk.dev`, in 35 files. It shares code between components, so the second one
 costs less: a dialog and tabs are 94 kB, and a select makes it 126 kB. A bundled
@@ -100,8 +101,9 @@ the setup.
 **For html.style.**
 
 - "Still missing" is right about data and shared state. **Client-side routing
-  needs a correction:** the browser parts are at the floor. What is missing is
-  the rest of a router, such as nested layouts and loading data.
+  is halfway, not missing:** the browser parts are at the floor. What is missing
+  is the rest of a router, such as nested layouts and loading data. The site plan
+  first listed routing as missing, and now says halfway.
 - Many sites need no router at all. Separate pages with a transition between them
   now work in every floor browser.
 
@@ -170,7 +172,9 @@ These are recommendations. The maintainer decides.
    components.
 4. **Do not copy the behavior library.** A date picker or a tree is a fair reason
    to use UI SDK beside html.style, and the site can say so.
-5. **Track WebMCP and signals each year.** They would change this page the most.
+5. **Review this page each year.** WebMCP and signals would change it the most.
+   The sizes, versions, and UI SDK's agent numbers are from 2026-12-28 and will
+   go stale.
 
 ## Not covered
 
