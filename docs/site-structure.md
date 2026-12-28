@@ -70,8 +70,11 @@ The first tasks are the ones that the mission names: styling, dialogs, menus, an
 theming. Tooltips, tabs, form validation, and page transitions come next.
 
 **Still missing** lists what a framework does better today: state shared across a
-page, updating the page from data, and client-side routing. It says to use the
-framework for these.
+page, and updating the page from data. It says to use the framework for these.
+Routing is halfway: the browser has the parts, but not a complete router.
+
+[The framework research](research/frameworks.md) has the evidence for Tailwind,
+React, Vue, Svelte, and UI SDK.
 
 Compare becomes part of this section. Its advice to use Tailwind if you want
 utilities stays only if it is still true under the mission.
