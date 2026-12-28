@@ -1,6 +1,6 @@
 {
   "name": "@bstoppel/html.style",
-  "version": "2026.1789615030.0",
+  "version": "2026.1798442474.0",
   "description": "Modern web standards CSS framework with OKLCH colors, container queries, and semantic HTML",
   "main": "dist/css/html.style.css",
   "style": "dist/css/html.style.css",
@@ -42,6 +42,7 @@
     "test:debug": "playwright test --debug",
     "build": "node build.js",
     "icons": "node build.js && node make-icons.mjs && node build.js",
+    "release": "node release.js",
     "build:check": "node build.js --check",
     "docs:check": "node check-docs.js",
     "types:check": "tsc -p tests/types/tsconfig.json && tsc -p tests/types/tsconfig.react.json",

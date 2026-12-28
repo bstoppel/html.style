@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ba4c00">
-  <meta name="description" content="Install html.style with two tags. No compile step for a plain page.">
+  <meta name="description" content="Make a styled page in a few minutes, with nothing to install.">
   <title>Get started · html.style</title>
   <link rel="canonical" href="https://html.style/getting-started.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://html.style/getting-started.html">
   <meta property="og:title" content="Get started · html.style">
-  <meta property="og:description" content="Install html.style with two tags. No compile step for a plain page.">
+  <meta property="og:description" content="Make a styled page in a few minutes, with nothing to install.">
   <meta property="og:image" content="https://html.style/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="site.webmanifest">
@@ -46,43 +46,57 @@
     </header>
     <main id="main-content">
 <article class="band"><div class="center center--page prose-block">
-    <p class="kicker">Install</p>
+    <p class="kicker">Start</p>
     <h1>Get started</h1>
-    <p class="lede">Copy the stylesheet. Optionally load the script. There is no compile step for a plain page.</p>
-    <h2>1. Link the CSS</h2>
-    <p>That is enough for styled tags, dark mode, layout atoms, cards, and badges. No JavaScript.</p>
-    <div class="snippet"><pre><code id="gs-css">&lt;link rel=&quot;stylesheet&quot; href=&quot;css/html.style.css&quot;&gt;</code></pre><hs-copy for="gs-css">Copy</hs-copy></div>
-    <h2>2. Add behaviour when you need it</h2>
-    <div class="snippet"><pre><code id="gs-js">&lt;link rel=&quot;stylesheet&quot; href=&quot;css/html.style.css&quot;&gt;
-&lt;script type=&quot;module&quot; src=&quot;js/html.style.js&quot;&gt;&lt;/script&gt;
-&lt;script type=&quot;module&quot; src=&quot;js/html.style.components.js&quot;&gt;&lt;/script&gt;</code></pre><hs-copy for="gs-js">Copy</hs-copy></div>
-    <p><code>html.style.js</code> is optional enhancements. <code>html.style.components.js</code> registers every <code>hs-*</code> element. Or import one file from <code>@bstoppel/html.style/components/hs-dialog.js</code>. On a <code>file://</code> page, load <code>html.style.components.classic.js</code> as a classic script instead of the module bundle.</p>
-    <div class="alert alert--warning" role="status"><p><strong>No build is not no server.</strong> ES modules are blocked from <code>file://</code> by CORS. Serve the folder over HTTP, or use <code>html.style.components.classic.js</code> with a classic script tag.</p></div>
-    <h2>npm, if you already have a bundler</h2>
-    <div class="snippet"><pre><code id="gs-npm">npm install @bstoppel/html.style
-
-import &quot;@bstoppel/html.style/dist/css/html.style.css&quot;;
-import &quot;@bstoppel/html.style/bundle&quot;;</code></pre><hs-copy for="gs-npm">Copy</hs-copy></div>
-    <p>React, Vue, Angular, Svelte, and Solid notes live in the repository <code>docs/frameworks.md</code>.</p>
-    <h2>Minimal page</h2>
-    <div class="snippet"><pre><code id="gs-min">&lt;!DOCTYPE html&gt;
+    <p class="lede">Make a styled page in a few minutes. You need a text editor and a browser, and nothing to install.</p>
+    <h2>1. Make a page</h2>
+    <p>Save this as <code>index.html</code>. Then open the file in your browser.</p>
+    <div class="snippet"><pre><code id="gs-page">&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
   &lt;meta charset=&quot;UTF-8&quot;&gt;
   &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-  &lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot;&gt;
-  &lt;link rel=&quot;stylesheet&quot; href=&quot;css/html.style.css&quot;&gt;
-  &lt;title&gt;My project&lt;/title&gt;
+  &lt;title&gt;My page&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;https://html.style/releases/2026.1798442474.0/css/html.style.css&quot;&gt;
 &lt;/head&gt;
 &lt;body&gt;
-  &lt;main&gt;
+  &lt;main class=&quot;center stack&quot; style=&quot;padding-block: var(--space-gutter)&quot;&gt;
     &lt;h1&gt;Hello&lt;/h1&gt;
-    &lt;p&gt;Start with semantic HTML.&lt;/p&gt;
-    &lt;button&gt;Click me&lt;/button&gt;
+    &lt;p&gt;This is plain HTML. The stylesheet does the rest.&lt;/p&gt;
+    &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+    &lt;input id=&quot;email&quot; type=&quot;email&quot; placeholder=&quot;you@example.com&quot;&gt;
+    &lt;button&gt;Sign up&lt;/button&gt;
   &lt;/main&gt;
-  &lt;script type=&quot;module&quot; src=&quot;js/html.style.js&quot;&gt;&lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre><hs-copy for="gs-min">Copy</hs-copy></div>
+&lt;/html&gt;</code></pre><hs-copy for="gs-page">Copy</hs-copy></div>
+    <p>The page is styled, fits a phone, and follows your light or dark setting. There is no JavaScript in it.</p>
+    <h2>2. Add a component</h2>
+    <p>HTML has no tabs, so html.style has an element for them. Add this line before <code>&lt;/head&gt;</code>. It loads every <code>hs-*</code> element.</p>
+    <div class="snippet"><pre><code id="gs-script">&lt;script defer src=&quot;https://html.style/releases/2026.1798442474.0/js/html.style.components.classic.js&quot;&gt;&lt;/script&gt;</code></pre><hs-copy for="gs-script">Copy</hs-copy></div>
+    <p>Put this after the button, and reload the page.</p>
+    <div class="snippet"><pre><code id="gs-tabs">&lt;hs-tabs&gt;
+  &lt;hs-tab-panel label=&quot;Monthly&quot;&gt;$5 each month&lt;/hs-tab-panel&gt;
+  &lt;hs-tab-panel label=&quot;Yearly&quot;&gt;$50 each year&lt;/hs-tab-panel&gt;
+&lt;/hs-tabs&gt;</code></pre><hs-copy for="gs-tabs">Copy</hs-copy></div>
+    <p>You get this:</p>
+    <div class="compare-pane">
+      <hs-tabs>
+        <hs-tab-panel label="Monthly">$5 each month</hs-tab-panel>
+        <hs-tab-panel label="Yearly">$50 each year</hs-tab-panel>
+      </hs-tabs>
+    </div>
+    <h2>Or download the files</h2>
+    <p>The ZIP has the same files, a starter page, two page templates, and a page that makes icons from your logo. Unzip it and open <code>index.html</code>. It works without a server.</p>
+    <p><a class="action" href="releases/2026.1798442474.0/html.style-2026.1798442474.0.zip" download>Download the ZIP</a></p>
+    <h2>Update when you choose</h2>
+    <p>The address contains a version, and the files at that address never change. To update, change the version in each address. The newest one is on this page.</p>
+    <h2>Use it in a framework</h2>
+    <p>Add the stylesheet and the script to the HTML page that your framework loads. The elements then work in your components. Three frameworks need one more thing:</p>
+    <ul>
+      <li><strong>React:</strong> use version 19 or later.</li>
+      <li><strong>Vue:</strong> set <code>compilerOptions.isCustomElement</code> to <code>tag =&gt; tag.startsWith("hs-")</code>.</li>
+      <li><strong>Angular:</strong> add <code>CUSTOM_ELEMENTS_SCHEMA</code> to the component.</li>
+    </ul>
     <p>Next: <a href="style.html">tokens and layers</a>, or <a href="elements.html">the element catalog</a>.</p>
   </div></article>
     </main>

@@ -4,12 +4,13 @@ How [html.style](https://html.style/) is organized, and where each fact lives.
 It follows from the [mission](mission.md): the site teaches the platform, and a
 visitor never needs the repository.
 
-**Status: proposal.** The current site does not follow this yet.
+**Status: approved on 2026-12-28.** The site changes one step at a time, in the
+[order of work](#order-of-work).
 
-## What is wrong today
+## What was wrong before
 
-- **Nobody can finish Get started.** It says to link `css/html.style.css` but not
-  where to get the file. It also says to run `npm install @bstoppel/html.style`,
+- **Nobody could finish Get started** (fixed in step 1). It said to link `css/html.style.css` but not
+  where to get the file. It also said to run `npm install @bstoppel/html.style`,
   and that package is not published yet.
 - **The teaching is hard to find.** The page about what the platform can do now
   is not in the navigation.
@@ -129,8 +130,8 @@ Addresses do not change unless the table says so.
 
 Each step is one pull request that leaves the site better by itself.
 
-1. **Make Get started work.** Add a download of the files, and remove the npm
-   steps until the package is published.
+1. **Make Get started work.** Done: each release has a permanent address and a
+   ZIP on the site. The npm steps are gone until the package is published.
 2. **One header, navigation, and footer,** built from a partial, with the five
    sections. Today the partials in `src/partials/` fill only `src/*.html`, which
    the build writes into `dist/`. This step extends `build.js` to write the
@@ -141,12 +142,14 @@ Each step is one pull request that leaves the site better by itself.
 5. **The other three tasks, Still missing, and the new home page.**
 6. **Platform pages generated from the yearly list.**
 
-## Decisions for the maintainer
+## Decisions
 
-1. **Are these the right five sections, and is "Replace" the right name?** It is
-   direct, which suits the mission. "Instead of" is softer.
-2. **How does a visitor get the files before npm?** Recommended: a ZIP of `dist/`
-   on the site, built with each deploy, plus a link to the stylesheet alone.
-3. **Does Replace name products,** such as React, Radix, and Tailwind?
-   Recommended: yes, in "What you use today", because people search for those
-   names. Each claim about a product then needs a source and a date.
+The maintainer decided these on 2026-12-28.
+
+1. **The five sections** are Start, Replace, Platform, Reference, and Why.
+2. **Before npm, a visitor gets the files from the site:** a permanent address
+   for each release, and a ZIP
+   ([ADR-0004](adr/0004-browser-floor-and-yearly-release.md)).
+3. **The site names products,** such as React, Tailwind, and UI SDK, because
+   people search for those names. Each claim about a product needs a source and a
+   date.

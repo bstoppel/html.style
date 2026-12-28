@@ -22,6 +22,8 @@ redirect so old links keep working.
 | logo.svg | Header wordmark: "html.style" in Nabla (OFL 1.1), as outlines |
 | custom-elements.json | CEM for agents and editors |
 | llms.txt | Agent index |
+| releases/ | One folder for each release. Never edit one: pages link to it. `npm run release` adds one |
+| _headers | Tells browsers to keep release files for a year |
 
 Refresh `css/html.style.css`, `js/`, and `custom-elements.json` from library
 `dist/` when you cut a release — copy `dist/custom-elements.json` verbatim,

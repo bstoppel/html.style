@@ -119,6 +119,8 @@ tests/
 │   └── html-style-js.spec.js   # The optional enhancement script, html.style.js
 ├── performance/
 │   └── web-vitals.spec.js      # Core Web Vitals tests
+├── website/
+│   └── get-started.spec.js     # Follows the Get started page, and checks that no release changed
 └── settled.js                  # Waits for animations to finish; call before every axe scan
 ```
 
