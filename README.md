@@ -119,7 +119,8 @@ html.style/
 │   ├── template-landing.html         # Landing page example
 │   ├── template-blog.html            # Blog layout example
 │   ├── 404.html
-│   ├── favicon.svg
+│   ├── icons.html                    # Makes every icon file from your logo
+│   ├── favicon.svg, favicon.ico, apple-touch-icon.png, icon-*.png
 │   ├── site.webmanifest
 │   └── robots.txt
 ├── src/                              # The only hand-edited tree
@@ -132,6 +133,8 @@ html.style/
 ### Quick Start: Just Open and Edit
 
 No build process required. Open `dist/index.html` in your code editor and start building. The framework uses modern web standards that work directly in browsers.
+
+To use your own logo, open `dist/icons.html`, choose an SVG, and download the icon files. Put them in `dist/`, in place of the ones that are there.
 
 One caveat worth knowing up front: **no build step is not the same as no server.** ES modules are blocked from `file://` by CORS, so pages using `<script type="module">` need to be served over HTTP — any static server will do (`npx http-server dist`). Stylesheets and plain HTML work fine from disk either way, and components additionally ship a classic-script build that works from `file://`. See [docs/frameworks.md](docs/frameworks.md).
 

@@ -114,6 +114,7 @@ tests/
 ├── components/
 │   ├── components.spec.js      # Web component behaviour and a11y
 │   ├── csp.spec.js             # Starter and every component under a strict CSP (ADR-0006)
+│   ├── icons.spec.js           # Shipped icon files, and the page that makes them
 │   └── html-style-js.spec.js   # The optional enhancement script, html.style.js
 ├── performance/
 │   └── web-vitals.spec.js      # Core Web Vitals tests

@@ -84,11 +84,20 @@ const TYPES = 'custom-elements.d.ts';
  * declared by hand and names the manifest that actually ships.
  */
 const MANIFEST_TMP = '.cem-tmp';
-const STATIC_FILES = ['favicon.svg', 'site.webmanifest', 'robots.txt'];
+/** src/icons.html makes all but the SVG: see make-icons.mjs. */
+const ICONS = [
+  'favicon.svg',
+  'favicon.ico',
+  'apple-touch-icon.png',
+  'icon-192.png',
+  'icon-512.png',
+  'icon-maskable-512.png',
+];
+const STATIC_FILES = [...ICONS, 'site.webmanifest', 'robots.txt'];
 
 /** The project website consumes the framework's own assets; kept in sync so it cannot drift. */
 const WEBSITE_ASSET_DIRS = ['css', 'js'];
-const WEBSITE_STATIC_FILES = ['favicon.svg', 'site.webmanifest'];
+const WEBSITE_STATIC_FILES = [...ICONS, 'site.webmanifest'];
 
 const stale = [];
 

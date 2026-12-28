@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Make every icon file your site needs from one SVG, in the browser.">
+  <meta name="robots" content="noindex">
+  <script src="js/html.style.theme.js"></script>
+  <link rel="stylesheet" href="css/html.style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>Make your icons - html.style</title>
+  <!-- A tool for you, not a page of your site. Delete this file and
+       js/html.style.icons.js when your icons are done. -->
+  <script src="js/html.style.components.classic.js" defer></script>
+  <script src="js/html.style.icons.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <main id="main-content" tabindex="-1">
+    <div class="center">
+      <div class="stack">
+        <h1>Make your icons</h1>
+        <p>
+          Choose a square SVG of your logo. This page makes every icon file that
+          browsers, phones, and search engines ask for. It runs in your browser
+          and uploads nothing.
+        </p>
+
+        <form id="icon-form" class="stack">
+          <div>
+            <label for="logo">Logo (SVG)</label>
+            <input id="logo" name="logo" type="file" accept=".svg,image/svg+xml">
+          </div>
+          <div>
+            <label for="background">Background on phones</label>
+            <input id="background" name="background" type="color" value="#ffffff" aria-describedby="background-hint">
+            <p id="background-hint"><small>Phones do not show transparent icons. This color fills the space.</small></p>
+          </div>
+          <div>
+            <label for="scale">Logo size on phones</label>
+            <input id="scale" name="scale" type="range" min="40" max="100" value="80" aria-describedby="scale-hint">
+            <p id="scale-hint"><small>Android can cut off anything outside the middle 80%. A round logo fits as it is. For a square logo, move this to about 56%, so that its corners stay inside.</small></p>
+          </div>
+        </form>
+
+        <p id="icon-message" role="status"></p>
+
+        <div id="icon-results" hidden>
+          <div class="stack">
+          <h2>Check them</h2>
+          <div class="cluster">
+            <figure>
+              <img data-icon="favicon.svg" width="32" height="32" alt="Icon at the size of a browser tab" style="padding: 0.5rem; box-sizing: content-box; background: oklch(0.96 0 0)">
+              <figcaption>Light tab</figcaption>
+            </figure>
+            <figure>
+              <img data-icon="favicon.svg" width="32" height="32" alt="Icon at the size of a browser tab, on a dark background" style="padding: 0.5rem; box-sizing: content-box; background: oklch(0.25 0 0)">
+              <figcaption>Dark tab</figcaption>
+            </figure>
+            <figure>
+              <img data-icon="apple-touch-icon.png" width="90" height="90" alt="Icon in the shape of an iPhone icon" style="border-radius: 22%">
+              <figcaption>iPhone</figcaption>
+            </figure>
+            <figure>
+              <img data-icon="icon-maskable-512.png" width="90" height="90" alt="Icon cut to the smallest circle that Android uses" style="clip-path: circle(40%)">
+              <figcaption>Android, smallest shape</figcaption>
+            </figure>
+          </div>
+
+          <h2>Download them</h2>
+          <p>Put these files next to your <code>index.html</code>, and replace the ones that are there.</p>
+          <table>
+            <thead>
+              <tr><th>File</th><th>Used by</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><a download="favicon.svg">favicon.svg</a></td><td>Browser tabs, at every size</td></tr>
+              <tr><td><a download="favicon.ico">favicon.ico</a></td><td>Tools that ask for this name</td></tr>
+              <tr><td><a download="apple-touch-icon.png">apple-touch-icon.png</a></td><td>iPhone, iPad, and Google Search</td></tr>
+              <tr><td><a download="icon-192.png">icon-192.png</a></td><td>Installed app</td></tr>
+              <tr><td><a download="icon-512.png">icon-512.png</a></td><td>Installed app, large</td></tr>
+              <tr><td><a download="icon-maskable-512.png">icon-maskable-512.png</a></td><td>Android home screen</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+
+        <h2>Link them</h2>
+        <p>The starter has these lines already. Every page needs them.</p>
+        <pre><code id="icon-head">&lt;link rel="icon" href="favicon.svg" type="image/svg+xml"&gt;
+&lt;link rel="apple-touch-icon" href="apple-touch-icon.png"&gt;
+&lt;link rel="manifest" href="site.webmanifest"&gt;</code></pre>
+        <hs-copy for="icon-head">Copy</hs-copy>
+
+        <h3>Why this set</h3>
+        <ul>
+          <li><strong>One SVG covers every browser tab.</strong> It is sharp at any size, so the old list of 16, 32, and 96 pixel files is not needed.</li>
+          <li><strong>The .ico file has no link.</strong> Browsers and feed readers ask for <code>/favicon.ico</code> on their own. When a page links it, Safari uses it instead of the SVG.</li>
+          <li><strong>The iPhone icon also serves Google Search,</strong> which does not accept SVG icons.</li>
+          <li><strong>Pick a logo that is clear on light and dark.</strong> An SVG can switch colors with <code>prefers-color-scheme</code>, but Safari ignores that in an icon.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
