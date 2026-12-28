@@ -25,6 +25,51 @@ test.describe('atoms', () => {
     await page.goto('/examples.html');
   });
 
+  test('hidden hides an element, whatever display it has', async ({ page }) => {
+    const shown = await page.evaluate(() => {
+      const selectors = [
+        'section', 'button', 'img', 'table', 'hs-card', 'hs-alert', 'hs-field',
+        ...['stack', 'cluster', 'grid', 'switcher', 'sidebar', 'frame', 'card', 'alert', 'badge', 'card-grid', 'hero'].map((c) => `.${c}`),
+      ];
+      return selectors.filter((selector) => {
+        const isClass = selector.startsWith('.');
+        const el = document.createElement(isClass ? 'div' : selector);
+        if (isClass) el.className = selector.slice(1);
+        el.hidden = true;
+        document.body.append(el);
+        const visible = getComputedStyle(el).display !== 'none';
+        el.remove();
+        return visible;
+      });
+    });
+    expect(shown).toEqual([]);
+  });
+
+  test('hidden beats a consumer display rule, even an important one', async ({ page }) => {
+    const display = await page.evaluate(() => {
+      // An unlayered consumer stylesheet, as a site would add after ours.
+      const style = document.createElement('style');
+      style.textContent = '.consumer-flex { display: flex !important; }';
+      document.head.append(style);
+      const el = document.createElement('div');
+      el.className = 'consumer-flex';
+      el.hidden = true;
+      document.body.append(el);
+      return getComputedStyle(el).display;
+    });
+    expect(display).toBe('none');
+  });
+
+  test('hidden="until-found" stays available to find-in-page', async ({ page }) => {
+    const display = await page.evaluate(() => {
+      const el = document.createElement('div');
+      el.setAttribute('hidden', 'until-found');
+      document.body.append(el);
+      return getComputedStyle(el).display;
+    });
+    expect(display).not.toBe('none');
+  });
+
   test('a quotation does not read as body text', async ({ page }) => {
     const quote = await computed(page, 'blockquote', [
       'border-inline-start-width',
