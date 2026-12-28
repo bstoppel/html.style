@@ -23,10 +23,25 @@ const pngSize = (file) => {
 
 const local = (href) => !/^(https?:)?\/\//.test(href);
 
+/**
+ * The HTML outside comments. A comment runs from <!-- to the next -->, or to
+ * the end if it is never closed. Cut by position, not by one regex replace,
+ * so nothing that is left can still start a comment.
+ */
+const withoutComments = (html) =>
+  html
+    .split('<!--')
+    .map((part, i) => {
+      if (i === 0) return part;
+      const end = part.indexOf('-->');
+      return end === -1 ? '' : part.slice(end + 3);
+    })
+    .join('');
+
 for (const dir of ['dist', 'website']) {
   test(`every icon that ${dir} names exists, at the size it states`, () => {
     for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.html'))) {
-      const html = fs.readFileSync(path.join(dir, name), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+      const html = withoutComments(fs.readFileSync(path.join(dir, name), 'utf8'));
       for (const [tag] of html.matchAll(/<link\b[^>]*rel="(?:icon|apple-touch-icon|manifest)"[^>]*>/g)) {
         const href = tag.match(/href="([^"]+)"/)[1];
         expect(local(href) && fs.existsSync(path.join(dir, href)), `${dir}/${name}: ${href}`).toBe(true);
