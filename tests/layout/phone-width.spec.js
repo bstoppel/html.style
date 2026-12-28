@@ -23,8 +23,12 @@ const overflow = (page) =>
   page.evaluate(() => {
     const limit = document.documentElement.clientWidth;
     if (document.documentElement.scrollWidth <= limit) return [];
-    const names = [...document.querySelectorAll('body *')]
-      .filter((el) => el.getBoundingClientRect().right > limit + 1)
+    const wide = [...document.querySelectorAll('body *')].filter(
+      (el) => el.getBoundingClientRect().right > limit + 1
+    );
+    // Name the deepest ones: a wrapper only sticks out because of what is inside.
+    const names = wide
+      .filter((el) => !wide.some((other) => other !== el && el.contains(other)))
       .map((el) => `${el.tagName.toLowerCase()}.${el.className}`);
     return names.length ? names.slice(0, 8) : [`page is ${document.documentElement.scrollWidth}px wide`];
   });
@@ -69,5 +73,31 @@ for (const [what, body] of [
     );
     await page.goto('/__phone-fixture.html');
     expect(await overflow(page)).toEqual([]);
+  });
+}
+
+// The README's alert: a bold label, then text. The label sits beside a line
+// too long for 320px, and must still not shrink below its own word.
+for (const [what, body] of [
+  ['.alert', `<div class="alert alert--warning"><strong>Warning!</strong> Please review the settings below before you proceed with this change.</div>`],
+  ['.alert with a paragraph', `<div class="alert"><strong>Warning!</strong><p>Load <code>${LONG}</code> first.</p></div>`],
+  ['hs-alert with a paragraph', `<hs-alert><strong>Warning!</strong><p>Load <code>${LONG}</code> first.</p></hs-alert>`],
+]) {
+  test(`the bold label in ${what} keeps its word whole`, async ({ page }) => {
+    await page.route('**/__phone-fixture.html', (route) =>
+      route.fulfill({
+        contentType: 'text/html',
+        body: `<!doctype html><html lang="en"><head><title>fixture</title><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/css/html.style.css"></head><body>${body}</body></html>`,
+      })
+    );
+    await page.goto('/__phone-fixture.html');
+    await page.evaluate(() => document.fonts.ready);
+    const label = await page.locator('strong').evaluate((el) => {
+      const word = document.createRange();
+      word.selectNodeContents(el);
+      return { width: el.clientWidth, content: el.scrollWidth, lines: word.getClientRects().length };
+    });
+    expect(label.width).toBeGreaterThanOrEqual(label.content);
+    expect(label.lines).toBe(1);
   });
 }

@@ -1077,16 +1077,21 @@
     color: var(--hs-alert-color, var(--_alert-fg, inherit));
   }
 
-  /* A flex item does not get narrower than its longest word, so a file name in
-     an alert made the page wider than a phone. At 0, `overflow-wrap` can break
-     the word. The dismiss button keeps its size.
-
-     The items sit in a row, where a paragraph's margin separates nothing and
+  /* The items sit in a row, where a paragraph's margin separates nothing and
      only adds an empty line at the bottom of the box. */
   .alert > :not([data-hs-dismiss]),
   hs-alert > :not([data-hs-dismiss]) {
-    min-inline-size: 0;
     margin-block: 0;
+  }
+
+  /* A flex item does not get narrower than its longest word, so a file name in
+     an alert made the page wider than a phone. At 0, `overflow-wrap` can break
+     the word. Only the block containers that hold the sentence get this: a
+     short label, icon, or button beside them (`<strong>Warning!</strong>`,
+     `<svg>`, `<button>Undo</button>`) keeps its floor, or flexbox would shrink
+     it too and break "Warning!" mid-word. */
+  :is(.alert, hs-alert) > :is(p, div, ul, ol, dl, blockquote) {
+    min-inline-size: 0;
   }
 
   .alert--success,
