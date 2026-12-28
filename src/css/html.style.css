@@ -1077,6 +1077,23 @@
     color: var(--hs-alert-color, var(--_alert-fg, inherit));
   }
 
+  /* The items sit in a row, where a paragraph's margin separates nothing and
+     only adds an empty line at the bottom of the box. */
+  .alert > :not([data-hs-dismiss]),
+  hs-alert > :not([data-hs-dismiss]) {
+    margin-block: 0;
+  }
+
+  /* A flex item does not get narrower than its longest word, so a file name in
+     an alert made the page wider than a phone. At 0, `overflow-wrap` can break
+     the word. Only the block containers that hold the sentence get this: a
+     short label, icon, or button beside them (`<strong>Warning!</strong>`,
+     `<svg>`, `<button>Undo</button>`) keeps its floor, or flexbox would shrink
+     it too and break "Warning!" mid-word. */
+  :is(.alert, hs-alert) > :is(p, div, ul, ol, dl, blockquote) {
+    min-inline-size: 0;
+  }
+
   .alert--success,
   hs-alert[variant="success"] {
     --_alert-bg: var(--color-feedback-success-surface);
@@ -1688,6 +1705,10 @@
   .page-layout {
     display: grid;
     min-block-size: 100dvh;
+    /* Without this, the one column is as wide as its widest content, so a long
+       line of code makes the whole page wider than a phone. A minimum of 0 lets
+       the column shrink, and the code scrolls in its own box. */
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
     grid-template-areas:
       "header"
