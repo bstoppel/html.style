@@ -53,11 +53,11 @@
           <h2>Check them</h2>
           <div class="cluster">
             <figure>
-              <img data-icon="favicon.svg" width="32" height="32" alt="Icon at the size of a browser tab" style="padding: 0.5rem; box-sizing: content-box; background: oklch(0.96 0 0)">
+              <img data-icon="favicon.svg" width="32" height="32" alt="Icon at the size of a browser tab" style="padding: var(--p-space-sm); box-sizing: content-box; background: var(--p-neutral-100)">
               <figcaption>Light tab</figcaption>
             </figure>
             <figure>
-              <img data-icon="favicon.svg" width="32" height="32" alt="Icon at the size of a browser tab, on a dark background" style="padding: 0.5rem; box-sizing: content-box; background: oklch(0.25 0 0)">
+              <img data-icon="favicon.svg" width="32" height="32" alt="Icon at the size of a browser tab, on a dark background" style="padding: var(--p-space-sm); box-sizing: content-box; background: var(--p-neutral-800)">
               <figcaption>Dark tab</figcaption>
             </figure>
             <figure>
@@ -98,7 +98,7 @@
         <h3>Why this set</h3>
         <ul>
           <li><strong>One SVG covers every browser tab.</strong> It is sharp at any size, so the old list of 16, 32, and 96 pixel files is not needed.</li>
-          <li><strong>The .ico file has no link.</strong> Browsers and feed readers ask for <code>/favicon.ico</code> on their own. When a page links it, Safari uses it instead of the SVG.</li>
+          <li><strong>The .ico file has no link.</strong> Browsers and feed readers ask for <code>/favicon.ico</code> on their own, at the root of the site only, so it helps only when the files sit there. When a page links it, Safari uses it instead of the SVG.</li>
           <li><strong>The iPhone icon also serves Google Search,</strong> which does not accept SVG icons.</li>
           <li><strong>Pick a logo that is clear on light and dark.</strong> An SVG can switch colors with <code>prefers-color-scheme</code>, but Safari ignores that in an icon.</li>
         </ul>
