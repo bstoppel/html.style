@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <title>html.style</title>
   <!-- "hs" from the front faces of Nabla (SIL Open Font License 1.1), as outlines,
-       flattened to an upright angle. The letters run past the circle, which clips them. -->
+       flattened to an upright angle. The letters run past the circle, which clips them.
+       Nabla draws its front faces on an isometric slant: one unit across rises 50 per 87,
+       about 30 degrees. matrix(1.1547 -0.5747 0 1 0 0) undoes it: 1.1547 is 1/cos 30 degrees,
+       which restores the width, and -0.5747 is 50/87, which shears each row back to level. -->
   <clipPath id="circle"><circle cx="50" cy="50" r="50"/></clipPath>
   <g clip-path="url(#circle)" fill="oklch(1 0 0)">
     <rect width="100" height="100" fill="oklch(0.56 0.18 38)"/>
