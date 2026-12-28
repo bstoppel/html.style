@@ -1,42 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <title>html.style</title>
-  <!-- "hs" set in Nabla (SIL Open Font License 1.1), default palette, as outlines -->
-  <defs>
-    <linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="0" y1="325" x2="191" y2="654.2"><stop offset="0" stop-color="oklch(0.76 0.171 58.3)"/><stop offset="1" stop-color="oklch(0.678 0.213 34.3)"/></linearGradient>
-    <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" y1="565" x2="130.2" y2="789.5"><stop offset="0" stop-color="oklch(0.76 0.171 58.3)"/><stop offset="0.6667" stop-color="oklch(0.975 0.077 103.7)"/><stop offset="1" stop-color="oklch(0.975 0.077 103.7)"/></linearGradient>
-    <linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="347.2" y2="623.6"><stop offset="0" stop-color="oklch(0.678 0.213 34.3)"/><stop offset="1" stop-color="oklch(0.76 0.171 58.3)"/></linearGradient>
-    <linearGradient id="g4" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="-259.2" y2="351"><stop offset="0" stop-color="oklch(0.877 0.177 92.8)"/><stop offset="1" stop-color="oklch(0.932 0.146 100.3)"/></linearGradient>
-    <linearGradient id="g5" gradientUnits="userSpaceOnUse" x1="0" y1="425" x2="47.7" y2="507.3"><stop offset="0" stop-color="oklch(0.76 0.171 58.3)"/><stop offset="1" stop-color="oklch(0.678 0.213 34.3)"/></linearGradient>
-    <linearGradient id="g6" gradientUnits="userSpaceOnUse" x1="0" y1="125" x2="143.2" y2="371.9"><stop offset="0" stop-color="oklch(0.932 0.146 100.3)"/><stop offset="1" stop-color="oklch(0.76 0.171 58.3)"/></linearGradient>
-    <linearGradient id="g7" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="43.4" y2="99.8"><stop offset="0" stop-color="oklch(0.678 0.213 34.3)"/><stop offset="1" stop-color="oklch(0.76 0.171 58.3)"/></linearGradient>
-    <linearGradient id="g8" gradientUnits="userSpaceOnUse" x1="0" y1="455" x2="117.2" y2="657"><stop offset="0" stop-color="oklch(0.678 0.213 34.3)"/><stop offset="0.2448" stop-color="oklch(0.76 0.171 58.3)"/><stop offset="1" stop-color="oklch(0.932 0.146 100.3)"/></linearGradient>
-    <linearGradient id="g9" gradientUnits="userSpaceOnUse" x1="0" y1="325" x2="260.4" y2="774"><stop offset="0" stop-color="oklch(0.678 0.213 34.3)"/><stop offset="0.1667" stop-color="oklch(0.76 0.171 58.3)"/><stop offset="0.5" stop-color="oklch(0.975 0.077 103.7)"/><stop offset="1" stop-color="oklch(0.975 0.077 103.7)"/></linearGradient>
-    <g id="h">
-      <path fill="oklch(0.877 0.177 92.8)" d="M303 590l87 50q34 20 60 5 26-15 26-55v-440l-86-50v440l-173-100v-440l-87-50v800l87 50v-360q0 27 12 56 12 30 31 56 20 25 43 38zm87-50v-440l-87 50v440zm60 105q-26 15-60-5l-87-50q-23-13-43-38-19-26-31-56-12-29-12-56l-87 50q0 27 12 56 12 30 32 56 20 25 43 38l86 50q35 20 61 5zm-233 155l-87-50-87 50 87 50zm-87-50v-800l-87 50v800z"/>
-      <path fill="url(#g1)" d="M390 540v-440l-87 50v440z"/>
-      <path fill="url(#g2)" d="M450 645q-26 15-60-5l-87-50q-23-13-43-38-19-26-31-56-12-29-12-56l-87 50q0 27 12 56 12 30 32 56 20 25 43 38l86 50q35 20 61 5z"/>
-      <path fill="oklch(0.975 0.077 103.7)" d="M217 800l-87-50-87 50 87 50z"/>
-      <path fill="url(#g3)" d="M130 750v-800l-87 50v800z"/>
-      <path fill="url(#g4)" d="M303 590l87 50q34 20 60 5 26-15 26-55v-440l-86-50v440l-173-100v-440l-87-50v800l87 50v-360q0 27 12 56 12 30 31 56 20 25 43 38z"/>
-      <path fill="oklch(1 0 0)" d="M217 800q-37-16-57-27-19-11-35-20 0-66 0-135 0-68 1-150 0-81 1-184 1-102 3-234 2 130 3 231 1 101 1 182 1 81 1 149 0 69 0 135 16 9 35 21 18 11 47 32zm173-160q-37-16-56-27-20-11-36-20-22-12-42-39-19-26-30-56-12-31-9-58 2 24 16 54 14 29 34 55 20 26 41 38 17 9 35 21 18 11 47 32z"/>
-    </g>
-    <g id="s">
-      <path fill="oklch(0.877 0.177 92.8)" d="M217 200q-35-20-61-5-26 15-26 55v100q0 27 12 56 12 30 32 56 20 25 43 38l259 150v-100l-259-150v-100l173 100q34 20 60 5 26-15 26-55v-100q0-26-12-56-12-30-32-56-19-25-42-38l-260-150v100l260 150v100zm173 100v-100l-87 50v100zm0-100l-260-150-87 50 260 150zm-260-150v-100l-87 50v100zm320 355q-26 15-60-5l-173-100-87 50 173 100q35 20 61 5zm26 245l-259-150q-23-13-43-38-20-26-32-56-12-29-12-56v-100q0-40 26-55l-87 50q-26 15-26 55v100q0 27 12 56 12 30 32 56 20 25 43 38l260 150z"/>
-      <path fill="url(#g5)" d="M390 300v-100l-87 50v100z"/>
-      <path fill="url(#g6)" d="M390 200l-260-150-87 50 260 150z"/>
-      <path fill="url(#g7)" d="M130 50v-100l-87 50v100z"/>
-      <path fill="url(#g8)" d="M450 405q-26 15-60-5l-173-100-87 50 173 100q35 20 61 5z"/>
-      <path fill="url(#g9)" d="M476 650l-259-150q-23-13-43-38-20-26-32-56-12-29-12-56v-100q0-40 26-55l-87 50q-26 15-26 55v100q0 27 12 56 12 30 32 56 20 25 43 38l260 150z"/>
-      <path fill="url(#g4)" d="M217 200q-35-20-61-5-26 15-26 55v100q0 27 12 56 12 30 32 56 20 25 43 38l259 150v-100l-259-150v-100l173 100q34 20 60 5 26-15 26-55v-100q0-26-12-56-12-30-32-56-19-25-42-38l-260-150v100l260 150v100z"/>
-      <path fill="oklch(1 0 0)" d="M476 650q-67-36-114-62-47-26-82-46-36-20-69-39-23-13-43-39-19-25-31-54-12-30-12-57 0-19 1-41 0-22 4-62 4 35 4 56 1 22 1 41 0 27 12 57 12 29 32 54 20 26 43 39 32 19 67 39 35 21 80 48 45 27 107 66zm-86-350q-4-35-4-56-1-22-1-41l-260-150q0-19 1-41 0-22 4-62 4 35 4 56 1 22 1 41l260 150q0 19-1 41 0 22-4 62zm0 100q-37-16-56-27-20-11-36-20-16-9-34-21-19-11-47-32 36 17 55 28 20 10 36 19 17 9 35 21 18 11 47 32z"/>
-    </g>
-  </defs>
+  <!-- "hs" from the front faces of Nabla (SIL Open Font License 1.1), as outlines,
+       flattened to an upright angle. The letters run past the circle, which clips them. -->
   <clipPath id="circle"><circle cx="50" cy="50" r="50"/></clipPath>
-  <g clip-path="url(#circle)">
-    <rect width="100" height="100" fill="oklch(0.2 0.03 58)"/>
-    <g transform="translate(-4.5 96.96) scale(0.1049 -0.1049)">
-      <use href="#h"/>
-      <use href="#s" x="520"/>
-    </g>
+  <g clip-path="url(#circle)" fill="oklch(1 0 0)">
+    <rect width="100" height="100" fill="oklch(0.56 0.18 38)"/>
+    <path transform="translate(-9.200 73.876) scale(0.10126 -0.10126) matrix(1.1547 -0.5747 0 1 0 0)" d="M303 590l87 50q34 20 60 5 26-15 26-55v-440l-86-50v440l-173-100v-440l-87-50v800l87 50v-360q0 27 12 56 12 30 31 56 20 25 43 38z"/>
+    <path transform="translate(38.344 73.876) scale(0.10126 -0.10126) matrix(1.1547 -0.5747 0 1 0 0)" d="M217 200q-35-20-61-5-26 15-26 55v100q0 27 12 56 12 30 32 56 20 25 43 38l259 150v-100l-259-150v-100l173 100q34 20 60 5 26-15 26-55v-100q0-26-12-56-12-30-32-56-19-25-42-38l-260-150v100l260 150v100z"/>
   </g>
 </svg>

@@ -6,7 +6,7 @@
 > or should change refer to the earlier text.
 >
 > **Later change:** `favicon.svg` no longer switches on
-> `prefers-color-scheme`. It is now one design, "hs" letters in a dark circle,
+> `prefers-color-scheme`. It is now one design, "hs" letters on an orange circle,
 > for both themes. The statements below that `favicon.svg` carries dark mode
 > describe the earlier icon.
 
