@@ -91,7 +91,7 @@ takes you through it.
 
 **Option 2: Download the ZIP.**
 [html.style-2026.1798442474.0.zip](https://html.style/releases/2026.1798442474.0/html.style-2026.1798442474.0.zip) has everything in `dist/`. Unzip
-it and open `index.html`.
+it and open `html.style/index.html`.
 
 **Option 3: Clone the repository**
 ```bash

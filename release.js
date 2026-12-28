@@ -48,28 +48,43 @@ const version = `${year}.${Math.floor(Date.now() / 1000)}.0`;
 const folder = `website/releases/${version}`;
 if (fs.existsSync(folder)) throw new Error(`${folder} exists. A release is never written again.`);
 
-run('npm', ['version', version, '--no-git-tag-version']);
-run('npm', ['run', 'build']);
-
-for (const file of LINKED) {
-  fs.mkdirSync(path.dirname(`${folder}/${file}`), { recursive: true });
-  fs.copyFileSync(`dist/${file}`, `${folder}/${file}`);
-}
-
-// Zipped from a copy, so that it opens as one folder named html.style.
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'html-style-'));
 const zip = `html.style-${version}.zip`;
-fs.cpSync('dist', `${tmp}/html.style`, { recursive: true });
-fs.copyFileSync('LICENSE', `${tmp}/html.style/LICENSE`);
-run('zip', ['-rqX', path.resolve(folder, zip), 'html.style', '-x', '*.DS_Store'], { cwd: tmp });
-fs.rmSync(tmp, { recursive: true });
 
-// The usual format, so that `shasum -c SHA256SUMS` works in a download too.
-const sums = [...LINKED, zip].map((file) => {
-  const hash = crypto.createHash('sha256').update(fs.readFileSync(`${folder}/${file}`)).digest('hex');
-  return `${hash}  ${file}\n`;
-});
-fs.writeFileSync(`${folder}/SHA256SUMS`, sums.join(''));
+// If a step fails (zip missing, build error), undo what this run did. A half
+// release folder has no SHA256SUMS, so the "has not changed" test would fail,
+// and the next run takes a new timestamp and would leave it behind.
+const packageFiles = ['package.json', 'package-lock.json'].map((file) => [file, fs.readFileSync(file)]);
+try {
+  run('npm', ['version', version, '--no-git-tag-version']);
+  run('npm', ['run', 'build']);
+
+  for (const file of LINKED) {
+    fs.mkdirSync(path.dirname(`${folder}/${file}`), { recursive: true });
+    fs.copyFileSync(`dist/${file}`, `${folder}/${file}`);
+  }
+
+  // Zipped from a copy, so that it opens as one folder named html.style.
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'html-style-'));
+  try {
+    fs.cpSync('dist', `${tmp}/html.style`, { recursive: true });
+    fs.copyFileSync('LICENSE', `${tmp}/html.style/LICENSE`);
+    run('zip', ['-rqX', path.resolve(folder, zip), 'html.style', '-x', '*.DS_Store'], { cwd: tmp });
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  // The usual format, so that `shasum -c SHA256SUMS` works in a download too.
+  const sums = [...LINKED, zip].map((file) => {
+    const hash = crypto.createHash('sha256').update(fs.readFileSync(`${folder}/${file}`)).digest('hex');
+    return `${hash}  ${file}\n`;
+  });
+  fs.writeFileSync(`${folder}/SHA256SUMS`, sums.join(''));
+} catch (error) {
+  fs.rmSync(folder, { recursive: true, force: true });
+  for (const [file, contents] of packageFiles) fs.writeFileSync(file, contents);
+  console.error(`\nRelease failed. Removed ${folder} and restored package.json. Run npm run build to match.`);
+  throw error;
+}
 
 for (const file of NAMES_VERSION) {
   const before = fs.readFileSync(file, 'utf8');

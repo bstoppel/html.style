@@ -19,9 +19,7 @@ const { version } = JSON.parse(fs.readFileSync('package.json', 'utf8'));
 const serveSite = (page) =>
   page.route(`${SITE}**`, (route) => {
     const file = path.join('website', new URL(route.request().url()).pathname);
-    // The real site sends this header, and a page on disk needs it for a module.
-    const headers = { 'access-control-allow-origin': '*' };
-    return fs.existsSync(file) ? route.fulfill({ path: file, headers }) : route.fulfill({ status: 404 });
+    return fs.existsSync(file) ? route.fulfill({ path: file }) : route.fulfill({ status: 404 });
   });
 
 test('the code on the page makes a working page, opened from disk', async ({ page }, testInfo) => {
