@@ -39,7 +39,8 @@ on:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
   # Fixes are pushed with GITHUB_TOKEN, and GitHub holds the `pull_request` runs
-  # of such a push until a person approves them. A dispatched run starts at once.
+  # of such a push until a person approves them. A dispatched run starts at once,
+  # and `clear-held-runs` deletes the held ones.
   workflow_dispatch:
     inputs:
       pr:
@@ -178,6 +179,47 @@ jobs:
             echo "test_fix_ok=$(ok "$tests" "$MAX_TEST_FIXES")"
             echo "changes_ci=$changes_ci"
           } | tee -a "$GITHUB_OUTPUT"
+
+  # A dispatched run does the work of the runs that GitHub holds after a push
+  # made with GITHUB_TOKEN. Left alone, they ask the maintainer for an approval
+  # that would only repeat the review. `result` does not wait for this job:
+  # a held run that stays is a nuisance, not a reason to block a merge.
+  clear-held-runs:
+    name: Clear held runs
+    needs: context
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Delete the held copies
+        uses: actions/github-script@v7
+        env:
+          HEAD_REF: ${{ needs.context.outputs.head_ref }}
+        with:
+          script: |
+            // Only the two workflows that this run replaces. A held run of any
+            // other workflow is not a copy, and a person must decide on it.
+            const replaced = ['.github/workflows/pr-pipeline.yml', '.github/workflows/pr-description.yml'];
+            const runs = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
+              ...context.repo,
+              branch: process.env.HEAD_REF,
+              event: 'pull_request',
+              status: 'action_required',
+            });
+            for (const run of runs) {
+              // The actor check keeps runs from outside contributors, whose
+              // branch can have the same name. Those do need an approval.
+              if (run.actor?.login !== 'github-actions[bot]' || !replaced.includes(run.path)) continue;
+              try {
+                // Delete, not cancel: GitHub counts a held run as completed and
+                // refuses to cancel it.
+                await github.rest.actions.deleteWorkflowRun({ ...context.repo, run_id: run.id });
+                core.info(`Deleted ${run.name}, run ${run.id}`);
+              } catch (error) {
+                core.warning(`Could not delete run ${run.id}: ${error.message}`);
+              }
+            }
 
   # GitHub holds pr-description.yml after a push made with GITHUB_TOKEN, and
   # the ruleset requires its result. On other runs it starts by itself.
