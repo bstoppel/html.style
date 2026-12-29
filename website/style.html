@@ -78,7 +78,9 @@
     <div class="snippet"><pre><code id="style-hue">:root {
   --p-brand-hue: 260; /* OKLCH angle, not HSL */
 }</code></pre><hs-copy for="style-hue">Copy</hs-copy></div>
-    <p>Lightness and chroma stay fixed per ramp step. Hue 58 is the burnt orange this ships with; 260 is royal blue; violet sits near 290.</p>
+    <p>Lightness and chroma stay fixed per ramp step. Hue 58 is the burnt orange this ships with; 260 is royal blue; violet sits near 290. For a brand that is much more or less colorful, set the steps <code>--p-brand-50</code> to <code>--p-brand-900</code> yourself.</p>
+    <p>Text on a button is always readable: <code>contrast-color()</code> picks black or white for any color you choose. Check text on other surfaces yourself.</p>
+    <p>The grays carry a trace of the hue as well. For plain gray, set <code>--p-neutral-chroma</code> to <code>0</code>. The default is <code>0.03</code>.</p>
     <div class="stack">
   <div class="cluster">
     <label for="hue">Brand hue <output for="hue">58</output></label>
@@ -109,7 +111,25 @@
       <div><p><code>.stack</code></p><div class="stack" style="outline:1px dashed var(--color-border-default);padding:var(--p-space-sm)"><button type="button">One</button><button type="button">Two</button></div></div>
       <div><p><code>.cluster</code></p><div class="cluster" style="outline:1px dashed var(--color-border-default);padding:var(--p-space-sm)"><button type="button">One</button><button type="button">Two</button><button type="button">Three</button></div></div>
     </div>
-    <p>Also <code>.center</code>, <code>.grid</code>, <code>.switcher</code> (two-up until the container is too narrow), <code>.card-grid</code>.</p>
+    <dl class="api">
+      <dt><code>.stack</code></dt><dd>One below the other, with even space between.</dd>
+      <dt><code>.cluster</code></dt><dd>Side by side, and onto the next line when there is no room.</dd>
+      <dt><code>.switcher</code></dt><dd>Side by side with equal widths until the container is too narrow, then stacked.</dd>
+      <dt><code>.grid</code> and <code>.card-grid</code></dt><dd>As many equal columns as fit.</dd>
+      <dt><code>.sidebar</code></dt><dd>The first child keeps its width and the second takes the rest. They stack when there is no room.</dd>
+      <dt><code>.center</code></dt><dd>A column in the middle of the page, no wider than is easy to read.</dd>
+      <dt><code>.frame</code></dt><dd>Keeps the shape of an image or video, and crops what does not fit.</dd>
+    </dl>
+    <div class="snippet"><pre><code id="style-layout">&lt;div class=&quot;switcher&quot;&gt;
+  &lt;div class=&quot;stack&quot;&gt;
+    &lt;h2&gt;Plan&lt;/h2&gt;
+    &lt;p&gt;Change it at any time.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;cluster&quot;&gt;
+    &lt;button&gt;Upgrade&lt;/button&gt;
+    &lt;button class=&quot;button--outline&quot;&gt;Cancel&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre><hs-copy for="style-layout">Copy</hs-copy></div>
     <h2>Dark mode</h2>
     <p><code>color-scheme: light dark</code> and <code>light-dark()</code>. No JavaScript required. <code>&lt;hs-theme-toggle&gt;</code> writes a preference; without it, the system preference is enough.</p>
     <p><a href="elements.html">See the elements that drink these tokens →</a></p>
@@ -158,7 +178,7 @@
             <p class="muted">Semantic HTML is the API. Tokens theme it. Elements extend it.</p>
           </div>
           <div>
-            <p class="muted">MIT License. No tracking. No polyfills.</p>
+            <p class="muted">MIT License. No polyfills. The library collects nothing. This site counts visits with <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a>, which collects no personal data.</p>
             <p><a href="https://github.com/bstoppel/html.style">github.com/bstoppel/html.style</a></p>
           </div>
         </div>

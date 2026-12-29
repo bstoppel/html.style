@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!-- Written by build.js. Edit src/reference/hs-tabs.html for the text, and src/components/ for the reference. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ba4c00">
+  <meta name="description" content="Panels that share one place, with a tab for each.">
+  <title>hs-tabs · html.style</title>
+  <link rel="canonical" href="https://html.style/hs-tabs.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://html.style/hs-tabs.html">
+  <meta property="og:title" content="hs-tabs · html.style">
+  <meta property="og:description" content="Panels that share one place, with a tab for each.">
+  <meta property="og:image" content="https://html.style/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/html.style.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    (() => {
+      const t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.style.colorScheme = t;
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="page-layout">
+    <!-- Written by build.js from src/partials/website-header.html. Edit that file. -->
+    <header class="site-header">
+      <div class="center center--wide">
+        <div class="cluster header-bar">
+          <a href="index.html" class="brand"><img src="logo.svg" alt="html.style" width="160" height="36"></a>
+          <button type="button" class="nav-toggle" popovertarget="nav-links">Menu</button>
+          <nav class="site-nav" aria-label="Primary">
+            <ul id="nav-links" popover>
+              <li><a href="getting-started.html">Start</a></li>
+              <li><a href="compare.html">Replace</a></li>
+              <li><a href="platform-2026.html">Platform</a></li>
+              <li><a href="elements.html" aria-current="true">Reference</a></li>
+              <li><a href="mission.html">Why</a></li>
+              <li><a href="https://github.com/bstoppel/html.style" rel="noreferrer">GitHub</a></li>
+            </ul>
+          </nav>
+          <hs-theme-toggle></hs-theme-toggle>
+        </div>
+      </div>
+    </header>
+    <nav class="section-nav" aria-label="Reference">
+      <div class="center center--wide">
+        <ul class="cluster">
+          <li><a href="elements.html" aria-current="true">Elements</a></li>
+          <li><a href="style.html">Style</a></li>
+          <li><a href="extend.html">Extend</a></li>
+          <li><a href="agents.html">For agents</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="main-content">
+<article class="band"><div class="center center--page prose-block">
+    <p class="kicker"><a href="elements.html#kinds">Shadow DOM</a></p>
+    <h1><code>&lt;hs-tabs&gt;</code></h1>
+    <p class="lede">Panels that share one place, with a tab for each.</p>
+<p>The browser has no tabs, so this element does all of the work: the row of tabs, the keyboard, and what assistive technology needs. You write the panels and their labels.</p>
+<div class="example">
+<hs-tabs>
+  <hs-tab-panel label="Monthly">$5 each month.</hs-tab-panel>
+  <hs-tab-panel label="Yearly">$50 each year.</hs-tab-panel>
+</hs-tabs>
+</div>
+<div class="snippet"><pre><code id="hs-tabs-example-1">&lt;hs-tabs&gt;
+  &lt;hs-tab-panel label=&quot;Monthly&quot;&gt;$5 each month.&lt;/hs-tab-panel&gt;
+  &lt;hs-tab-panel label=&quot;Yearly&quot;&gt;$50 each year.&lt;/hs-tab-panel&gt;
+&lt;/hs-tabs&gt;</code></pre><hs-copy for="hs-tabs-example-1">Copy</hs-copy></div>
+<h2 id="keyboard">Keyboard</h2>
+<ul>
+  <li><kbd>←</kbd> and <kbd>→</kbd> move between tabs, and wrap at the ends.</li>
+  <li><kbd>Home</kbd> and <kbd>End</kbd> go to the first and last tab.</li>
+</ul>
+<p>Moving to a tab also shows it. If showing a panel takes time, add <code>activation="manual"</code>: a tab then waits for <kbd>Enter</kbd> or <kbd>Space</kbd>.</p>
+<p>Content in a hidden panel is easy to miss. If people need to compare the panels, show them all under headings instead.</p>
+    <h2 id="reference">Reference</h2>
+    <h3 id="hs-tabs-attributes">Attributes</h3>
+    <dl class="api">
+      <dt><code>selected</code> <span class="muted">number</span></dt>
+      <dd>Index of the active tab. Reflected.</dd>
+      <dt><code>activation</code> <span class="muted">string</span></dt>
+      <dd><code>auto</code> (default) selects on arrow-key focus; <code>manual</code> requires Enter or Space.</dd>
+    </dl>
+    <h3 id="hs-tabs-content">Content</h3>
+    <dl class="api">
+      <dt>Between the tags</dt>
+      <dd><code>&lt;hs-tab-panel&gt;</code> elements. Anything else is ignored.</dd>
+    </dl>
+    <h3 id="hs-tabs-events">Events</h3>
+    <dl class="api">
+      <dt><code>hs-tab-change</code></dt>
+      <dd>Fired after the active tab changes. <code>detail</code> carries <code>{ index, label }</code>.</dd>
+    </dl>
+    <h3 id="hs-tabs-properties">Properties</h3>
+    <dl class="api">
+      <dt><code>panels</code> <span class="muted">HTMLElement[]</span></dt>
+      <dd>The <code>&lt;hs-tab-panel&gt;</code> children, in document order.</dd>
+    </dl>
+    <h3 id="hs-tabs-settings">CSS settings</h3>
+    <dl class="api">
+      <dt><code>--hs-tabs-gap</code></dt>
+      <dd>Space between tabs. <span class="muted">Default: <code>--p-space-xs</code></span></dd>
+      <dt><code>--hs-tabs-tab-padding-block</code></dt>
+      <dd>Vertical padding inside a tab. <span class="muted">Default: <code>--space-component</code></span></dd>
+      <dt><code>--hs-tabs-tab-padding-inline</code></dt>
+      <dd>Horizontal padding inside a tab. <span class="muted">Default: <code>--space-inline</code></span></dd>
+      <dt><code>--hs-tabs-indicator-size</code></dt>
+      <dd>Thickness of the active-tab underline. <span class="muted">Default: <code>--border-width-emphasis</code></span></dd>
+      <dt><code>--hs-tabs-indicator-color</code></dt>
+      <dd>Color of that underline. <span class="muted">Default: <code>--color-action-primary</code></span></dd>
+      <dt><code>--hs-tabs-tab-color</code></dt>
+      <dd>Inactive tab text. <span class="muted">Default: <code>--color-text-secondary</code></span></dd>
+      <dt><code>--hs-tabs-tab-color-active</code></dt>
+      <dd>Active tab text. <span class="muted">Default: <code>--color-action-primary</code></span></dd>
+      <dt><code>--hs-tabs-border-color</code></dt>
+      <dd>Rule under the tablist. <span class="muted">Default: <code>--color-border-default</code></span></dd>
+      <dt><code>--hs-tabs-panel-spacing</code></dt>
+      <dd>Gap between the tablist and the panel. <span class="muted">Default: <code>--space-block</code></span></dd>
+    </dl>
+    <h3 id="hs-tabs-parts">Parts</h3>
+    <dl class="api">
+      <dt><code>::part(tablist)</code></dt>
+      <dd>The row of tabs.</dd>
+      <dt><code>::part(tab)</code></dt>
+      <dd>Every tab button.</dd>
+      <dt><code>::part(tab-active)</code></dt>
+      <dd>The active tab button, in addition to <code>tab</code>.</dd>
+      <dt><code>::part(panel)</code></dt>
+      <dd>The active panel wrapper.</dd>
+    </dl>
+    <h3 id="hs-tab-panel"><code>&lt;hs-tab-panel&gt;</code></h3>
+    <p>The content of one tab in <code>&lt;hs-tabs&gt;</code>.</p>
+    <h4 id="hs-tab-panel-attributes">Attributes</h4>
+    <dl class="api">
+      <dt><code>label</code> <span class="muted">string</span></dt>
+      <dd>Text shown on this panel's tab.</dd>
+    </dl>
+    <h2 id="elements">All elements</h2>
+    <nav aria-label="All elements">
+      <ul class="cluster link-row">
+        <li><a href="hs-accordion.html"><code>&lt;hs-accordion&gt;</code></a></li>
+        <li><a href="hs-alert.html"><code>&lt;hs-alert&gt;</code></a></li>
+        <li><a href="hs-badge.html"><code>&lt;hs-badge&gt;</code></a></li>
+        <li><a href="hs-card.html"><code>&lt;hs-card&gt;</code></a></li>
+        <li><a href="hs-combobox.html"><code>&lt;hs-combobox&gt;</code></a></li>
+        <li><a href="hs-copy.html"><code>&lt;hs-copy&gt;</code></a></li>
+        <li><a href="hs-dialog.html"><code>&lt;hs-dialog&gt;</code></a></li>
+        <li><a href="hs-field.html"><code>&lt;hs-field&gt;</code></a></li>
+        <li><a href="hs-menu.html"><code>&lt;hs-menu&gt;</code></a></li>
+        <li><a href="hs-sortable.html"><code>&lt;hs-sortable&gt;</code></a></li>
+        <li><a href="hs-tabs.html" aria-current="page"><code>&lt;hs-tabs&gt;</code></a></li>
+        <li><a href="hs-theme-toggle.html"><code>&lt;hs-theme-toggle&gt;</code></a></li>
+        <li><a href="hs-toast.html"><code>&lt;hs-toast&gt;</code></a></li>
+        <li><a href="hs-toggle.html"><code>&lt;hs-toggle&gt;</code></a></li>
+        <li><a href="hs-tooltip.html"><code>&lt;hs-tooltip&gt;</code></a></li>
+      </ul>
+    </nav>
+  </div></article>
+    </main>
+    <!-- Written by build.js from src/partials/website-footer.html. Edit that file. -->
+    <footer class="site-footer">
+      <div class="center center--wide">
+        <div class="footer-grid">
+          <nav aria-label="Footer">
+            <ul class="footer-sections">
+              <li>Start
+                <ul>
+                  <li><a href="getting-started.html">Get started</a></li>
+                  <li><a href="cookbook.html">Cookbook</a></li>
+                </ul>
+              </li>
+              <li>Replace
+                <ul>
+                  <li><a href="compare.html">Compare</a></li>
+                </ul>
+              </li>
+              <li>Platform
+                <ul>
+                  <li><a href="platform-2026.html">2026 platform</a></li>
+                  <li><a href="support.html">Browser support</a></li>
+                </ul>
+              </li>
+              <li>Reference
+                <ul>
+                  <li><a href="elements.html">Elements</a></li>
+                  <li><a href="style.html">Style</a></li>
+                  <li><a href="extend.html">Extend</a></li>
+                  <li><a href="agents.html">For agents</a></li>
+                </ul>
+              </li>
+              <li>Why
+                <ul>
+                  <li><a href="mission.html">Mission</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+          <div>
+            <p><strong>html.style</strong></p>
+            <p class="muted">Semantic HTML is the API. Tokens theme it. Elements extend it.</p>
+          </div>
+          <div>
+            <p class="muted">MIT License. No polyfills. The library collects nothing. This site counts visits with <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a>, which collects no personal data.</p>
+            <p><a href="https://github.com/bstoppel/html.style">github.com/bstoppel/html.style</a></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="js/html.style.js"></script>
+  <script type="module" src="js/html.style.components.js"></script>
+  <script type="module" src="js/site.js"></script>
+</body>
+</html>

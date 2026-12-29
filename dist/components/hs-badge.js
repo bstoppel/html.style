@@ -9,18 +9,16 @@
  * reasoning behind this tier.
  *
  * @element hs-badge
+ * @summary A small label for a status or a count.
  *
  * @cssprop [--hs-badge-background] - Badge background.
- * @cssprop [--hs-badge-color] - Badge text colour.
+ * @cssprop [--hs-badge-color] - Badge text color.
  * @cssprop [--hs-badge-radius] - Corner radius.
  * @cssprop [--hs-badge-padding-block] - Vertical padding.
  * @cssprop [--hs-badge-padding-inline] - Horizontal padding.
  * @cssprop [--hs-badge-font-size] - Label size.
  *
  * @slot - The badge's label.
- *
- * @cssprop [--color-action-surface] - Badge background.
- * @cssprop [--color-action-on-surface] - Badge text.
  */
 export class HsBadge extends HTMLElement {}
 

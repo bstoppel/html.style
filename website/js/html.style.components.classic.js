@@ -11,7 +11,7 @@
       box-sizing: border-box;
     }
 
-    /* Every dimension and colour is a custom property with a default, so a
+    /* Every dimension and color is a custom property with a default, so a
        consumer can resize or recolour without ::part() surgery — which would
        otherwise lose to the sizes declared in here. */
     :host {
@@ -376,7 +376,7 @@
       box-sizing: border-box;
     }
 
-    /* Every dimension and colour is a custom property with a default, so a
+    /* Every dimension and color is a custom property with a default, so a
        consumer can resize or recolour the switch without ::part() surgery —
        which would otherwise lose to the sizes declared in here. */
     :host {

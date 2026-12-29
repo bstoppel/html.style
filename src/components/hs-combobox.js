@@ -46,6 +46,7 @@ import { LitElement, html, css } from 'lit';
  * stylesheet hides it, and once the combobox upgrades it is not slotted at all.
  *
  * @element hs-option
+ * @summary One choice in an `<hs-combobox>`.
  * @attr {string} value - Value submitted when this option is chosen. Defaults
  *   to the element's text content.
  */
@@ -57,6 +58,7 @@ if (!customElements.get('hs-option')) {
 
 /**
  * @element hs-combobox
+ * @summary A text input that filters a long list as you type.
  *
  * @attr {string} name - Field name used when the form is submitted.
  * @attr {string} value - Value of the chosen option. Reflected.
@@ -85,14 +87,14 @@ if (!customElements.get('hs-option')) {
  * @cssprop [--hs-combobox-padding-block] - Vertical padding inside the input.
  * @cssprop [--hs-combobox-padding-inline] - Horizontal padding inside the input.
  * @cssprop [--hs-combobox-radius] - Corner radius of input and listbox.
- * @cssprop [--hs-combobox-border-color] - Input and listbox border colour.
+ * @cssprop [--hs-combobox-border-color] - Input and listbox border color.
  * @cssprop [--hs-combobox-background] - Input and listbox background.
- * @cssprop [--hs-combobox-color] - Text colour.
+ * @cssprop [--hs-combobox-color] - Text color.
  * @cssprop [--hs-combobox-listbox-max-block-size] - Height before the list
- *   scrolls. Default 16rem.
+ *   scrolls.
  * @cssprop [--hs-combobox-option-background-active] - Background of the active
  *   option.
- * @cssprop [--hs-combobox-empty-color] - Colour of the "no matches" text.
+ * @cssprop [--hs-combobox-empty-color] - Color of the "no matches" text.
  */
 export class HsCombobox extends LitElement {
   static formAssociated = true;
@@ -119,7 +121,7 @@ export class HsCombobox extends LitElement {
       box-sizing: border-box;
     }
 
-    /* Every dimension and colour is a custom property with a default, so a
+    /* Every dimension and color is a custom property with a default, so a
        consumer can resize or recolour without ::part() surgery — which would
        otherwise lose to the sizes declared in here. */
     :host {

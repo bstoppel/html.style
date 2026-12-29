@@ -12,7 +12,9 @@ export interface HsAccordionElementEventMap {
 export interface HsAccordionElement extends HTMLElement {
   /** The `<details>` children, in document order. */
   panels: HTMLDetailsElement[];
+  /** Open every panel. Does nothing with `exclusive`, where only one can be open. */
   openAll(): void;
+  /** Close every panel. */
   closeAll(): void;
 
   addEventListener<K extends keyof HsAccordionElementEventMap>(
@@ -130,6 +132,7 @@ export interface HsCopyElementEventMap {
 export interface HsCopyElement extends HTMLElement {
   /** The text this element would copy. */
   text: string;
+  /** Copy the text, as a click on the button does. */
   copy(): void;
 
   addEventListener<K extends keyof HsCopyElementEventMap>(
@@ -165,6 +168,7 @@ export interface HsDialogElementEventMap {
 export interface HsDialogElement extends HTMLElement {
   /** The wrapped native element, for anything this API does not cover. */
   dialog: HTMLDialogElement | null;
+  /** Whether the dialog is open. Set it to open or close the dialog. */
   open: boolean;
   /** Open as a modal. Idempotent. */
   show(): void;
@@ -352,6 +356,7 @@ export interface HsThemeToggleElementEventMap {
 export interface HsThemeToggleElement extends HTMLElement {
   /** The scheme in effect: an explicit choice, else the system preference. */
   scheme: 'light' | 'dark';
+  /** Switch to the other scheme and remember the choice. */
   toggle(): void;
 
   addEventListener<K extends keyof HsThemeToggleElementEventMap>(

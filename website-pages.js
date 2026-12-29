@@ -38,10 +38,16 @@ const link = ([href, label], current) =>
 
 const indent = (lines, by) => lines.map((line) => ' '.repeat(by) + line).join('\n');
 
+/** build.js writes these whole: see website-reference.js. */
+const isElementPage = (file) => /^hs-[\w-]+\.html$/.test(file);
+
+/** The page that the navigation shows for this one. */
+const listedAs = (file) => (isElementPage(file) ? 'elements.html' : file);
+
 /** The text for each slot of the two partials, for one page. */
 function slots(file) {
   const isHere = ([href]) => href === file;
-  const section = SECTIONS.find((s) => s.pages.some(isHere));
+  const section = SECTIONS.find((s) => s.pages.some(([href]) => href === listedAs(file)));
 
   return {
     // "true" says that the visitor is inside the section, but on another page.
@@ -58,7 +64,7 @@ function slots(file) {
               `<nav class="section-nav" aria-label="${section.name}">`,
               '  <div class="center center--wide">',
               '    <ul class="cluster">',
-              ...section.pages.map((p) => `      ${link(p, isHere(p) && 'page')}`),
+              ...section.pages.map((p) => `      ${link(p, isHere(p) ? 'page' : p[0] === listedAs(file) && 'true')}`),
               '    </ul>',
               '  </div>',
               '</nav>',
@@ -76,7 +82,7 @@ function slots(file) {
 /** The page with its shared parts written again. `fill` puts text in slots. */
 function writeSharedParts(file, html, partials, fill) {
   if (REDIRECTS.includes(file)) return html;
-  if (!OUTSIDE.includes(file) && !SECTIONS.some((s) => s.pages.some(([href]) => href === file))) {
+  if (!OUTSIDE.includes(file) && !SECTIONS.some((s) => s.pages.some(([href]) => href === listedAs(file)))) {
     throw new Error(`website/${file} is in no section, so nothing links to it. Add it to website-pages.js.`);
   }
 
@@ -100,4 +106,4 @@ function writeSharedParts(file, html, partials, fill) {
   return `${parts[1]}${header}\n${parts[2]}${footer}${parts[3]}`;
 }
 
-module.exports = { SECTIONS, OUTSIDE, REDIRECTS, writeSharedParts };
+module.exports = { SECTIONS, OUTSIDE, REDIRECTS, isElementPage, writeSharedParts };

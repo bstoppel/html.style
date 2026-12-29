@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<!-- Written by build.js. Edit src/reference/hs-menu.html for the text, and src/components/ for the reference. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ba4c00">
+  <meta name="description" content="A button that opens a list of commands.">
+  <title>hs-menu · html.style</title>
+  <link rel="canonical" href="https://html.style/hs-menu.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://html.style/hs-menu.html">
+  <meta property="og:title" content="hs-menu · html.style">
+  <meta property="og:description" content="A button that opens a list of commands.">
+  <meta property="og:image" content="https://html.style/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/html.style.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    (() => {
+      const t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.style.colorScheme = t;
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="page-layout">
+    <!-- Written by build.js from src/partials/website-header.html. Edit that file. -->
+    <header class="site-header">
+      <div class="center center--wide">
+        <div class="cluster header-bar">
+          <a href="index.html" class="brand"><img src="logo.svg" alt="html.style" width="160" height="36"></a>
+          <button type="button" class="nav-toggle" popovertarget="nav-links">Menu</button>
+          <nav class="site-nav" aria-label="Primary">
+            <ul id="nav-links" popover>
+              <li><a href="getting-started.html">Start</a></li>
+              <li><a href="compare.html">Replace</a></li>
+              <li><a href="platform-2026.html">Platform</a></li>
+              <li><a href="elements.html" aria-current="true">Reference</a></li>
+              <li><a href="mission.html">Why</a></li>
+              <li><a href="https://github.com/bstoppel/html.style" rel="noreferrer">GitHub</a></li>
+            </ul>
+          </nav>
+          <hs-theme-toggle></hs-theme-toggle>
+        </div>
+      </div>
+    </header>
+    <nav class="section-nav" aria-label="Reference">
+      <div class="center center--wide">
+        <ul class="cluster">
+          <li><a href="elements.html" aria-current="true">Elements</a></li>
+          <li><a href="style.html">Style</a></li>
+          <li><a href="extend.html">Extend</a></li>
+          <li><a href="agents.html">For agents</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="main-content">
+<article class="band"><div class="center center--page prose-block">
+    <p class="kicker"><a href="elements.html#kinds">Shadow DOM</a></p>
+    <h1><code>&lt;hs-menu&gt;</code></h1>
+    <p class="lede">A button that opens a list of commands.</p>
+<p>Use it for commands, such as Rename or Delete. For links to other pages, use a <code>&lt;nav&gt;</code> with a list. The HTML element <code>&lt;menu&gt;</code> is only a list, and the browser has nothing that joins a button to a list of commands.</p>
+<div class="example">
+<hs-menu label="Actions">
+  <hs-menu-item value="duplicate">Duplicate</hs-menu-item>
+  <hs-menu-item value="rename">Rename</hs-menu-item>
+  <hs-menu-item value="delete">Delete</hs-menu-item>
+</hs-menu>
+</div>
+<div class="snippet"><pre><code id="hs-menu-example-1">&lt;hs-menu label=&quot;Actions&quot;&gt;
+  &lt;hs-menu-item value=&quot;duplicate&quot;&gt;Duplicate&lt;/hs-menu-item&gt;
+  &lt;hs-menu-item value=&quot;rename&quot;&gt;Rename&lt;/hs-menu-item&gt;
+  &lt;hs-menu-item value=&quot;delete&quot;&gt;Delete&lt;/hs-menu-item&gt;
+&lt;/hs-menu&gt;</code></pre><hs-copy for="hs-menu-example-1">Copy</hs-copy></div>
+<div class="snippet"><pre><code id="hs-menu-example-2">document.querySelector('hs-menu').addEventListener('hs-menu-select', (event) =&gt; {
+  console.log(event.detail.value); // &quot;rename&quot;
+});</code></pre><hs-copy for="hs-menu-example-2">Copy</hs-copy></div>
+<p>The browser keeps the menu above everything else and closes it on a click outside or on <kbd>Esc</kbd>. CSS places it at the button, and on the other side if there is no room.</p>
+<h2 id="keyboard">Keyboard</h2>
+<ul>
+  <li><kbd>↓</kbd> and <kbd>↑</kbd> on the button open the menu at the first or last item. In the menu they move, and wrap at the ends.</li>
+  <li><kbd>Home</kbd> and <kbd>End</kbd> go to the first and last item.</li>
+  <li>A letter goes to the next item that starts with it.</li>
+  <li><kbd>Tab</kbd> closes the menu and moves on. A menu never traps the keyboard.</li>
+</ul>
+<h2 id="limits">Good to know</h2>
+<ul>
+  <li>The <code>&lt;hs-menu-item&gt;</code> elements are data. The element draws its own buttons from them, so styles on them have no effect. Use the settings and parts below.</li>
+  <li>After you add or change items in a script, call <code>refresh()</code>.</li>
+</ul>
+    <h2 id="reference">Reference</h2>
+    <h3 id="hs-menu-attributes">Attributes</h3>
+    <dl class="api">
+      <dt><code>label</code> <span class="muted">string</span></dt>
+      <dd>Text on the trigger button. Also what the pre-upgrade rule in the global stylesheet draws, so the box is reserved at the right width.</dd>
+      <dt><code>disabled</code> <span class="muted">boolean</span></dt>
+      <dd>Inactive and removed from the tab order.</dd>
+      <dt><code>open</code> <span class="muted">boolean</span></dt>
+      <dd>Whether the menu is showing. Reflected. Setting it opens or closes the menu.</dd>
+    </dl>
+    <h3 id="hs-menu-content">Content</h3>
+    <dl class="api">
+      <dt><code>slot=&quot;trigger&quot;</code></dt>
+      <dd>Replaces the trigger's text, for a trigger that needs an icon or markup. Falls back to <code>label</code>.</dd>
+    </dl>
+    <h3 id="hs-menu-events">Events</h3>
+    <dl class="api">
+      <dt><code>hs-open</code></dt>
+      <dd>Fired after the menu opens.</dd>
+      <dt><code>hs-close</code></dt>
+      <dd>Fired after it closes.</dd>
+      <dt><code>hs-menu-select</code></dt>
+      <dd>Fired when an item is chosen. <code>detail</code> carries <code>{ value, label, index }</code>.</dd>
+    </dl>
+    <h3 id="hs-menu-methods">Methods</h3>
+    <dl class="api">
+      <dt><code>refresh()</code></dt>
+      <dd>Re-read the <code>&lt;hs-menu-item&gt;</code> children. Call after changing them.</dd>
+    </dl>
+    <h3 id="hs-menu-settings">CSS settings</h3>
+    <dl class="api">
+      <dt><code>--hs-menu-trigger-background</code></dt>
+      <dd>Trigger background. <span class="muted">Default: <code>--color-action-primary</code></span></dd>
+      <dt><code>--hs-menu-trigger-background-hover</code></dt>
+      <dd>Trigger background on hover. <span class="muted">Default: <code>--color-action-hover</code></span></dd>
+      <dt><code>--hs-menu-trigger-color</code></dt>
+      <dd>Trigger text color. <span class="muted">Default: <code>contrast-color(var(--_fill))</code></span></dd>
+      <dt><code>--hs-menu-trigger-padding-block</code></dt>
+      <dd>Vertical padding on the trigger. <span class="muted">Default: <code>--space-component</code></span></dd>
+      <dt><code>--hs-menu-trigger-padding-inline</code></dt>
+      <dd>Horizontal padding on it. <span class="muted">Default: <code>--space-inline</code></span></dd>
+      <dt><code>--hs-menu-radius</code></dt>
+      <dd>Corner radius of trigger and menu box. <span class="muted">Default: <code>--p-radius-md</code></span></dd>
+      <dt><code>--hs-menu-min-inline-size</code></dt>
+      <dd>Narrowest the menu box may be. <span class="muted">Default: <code>12rem</code></span></dd>
+      <dt><code>--hs-menu-padding</code></dt>
+      <dd>Padding inside the menu box. <span class="muted">Default: <code>--p-space-xs</code></span></dd>
+      <dt><code>--hs-menu-border-color</code></dt>
+      <dd>Menu box border. <span class="muted">Default: <code>--color-border-default</code></span></dd>
+      <dt><code>--hs-menu-background</code></dt>
+      <dd>Menu box surface. <span class="muted">Default: <code>--color-surface-elevated</code></span></dd>
+      <dt><code>--hs-menu-color</code></dt>
+      <dd>Menu text color. <span class="muted">Default: <code>--color-text-primary</code></span></dd>
+      <dt><code>--hs-menu-shadow</code></dt>
+      <dd>Menu box shadow. <span class="muted">Default: <code>--p-shadow-md</code></span></dd>
+      <dt><code>--hs-menu-item-padding-block</code></dt>
+      <dd>Vertical padding in an item. <span class="muted">Default: <code>--space-component</code></span></dd>
+      <dt><code>--hs-menu-item-padding-inline</code></dt>
+      <dd>Horizontal padding in an item. <span class="muted">Default: <code>--space-inline</code></span></dd>
+      <dt><code>--hs-menu-item-radius</code></dt>
+      <dd>Corner radius of an item. <span class="muted">Default: <code>--p-radius-sm</code></span></dd>
+      <dt><code>--hs-menu-item-background-active</code></dt>
+      <dd>Background of the item under the pointer or the keyboard. <span class="muted">Default: <code>--color-surface-sunken</code></span></dd>
+      <dt><code>--hs-anchor-gap</code></dt>
+      <dd>Distance from the trigger. Read by position.js.</dd>
+    </dl>
+    <h3 id="hs-menu-parts">Parts</h3>
+    <dl class="api">
+      <dt><code>::part(trigger)</code></dt>
+      <dd>The trigger button.</dd>
+      <dt><code>::part(menu)</code></dt>
+      <dd>The menu box.</dd>
+      <dt><code>::part(item)</code></dt>
+      <dd>Every menu item.</dd>
+    </dl>
+    <h3 id="hs-menu-item"><code>&lt;hs-menu-item&gt;</code></h3>
+    <p>One command in an <code>&lt;hs-menu&gt;</code>.</p>
+    <h4 id="hs-menu-item-attributes">Attributes</h4>
+    <dl class="api">
+      <dt><code>value</code> <span class="muted">string</span></dt>
+      <dd>Value reported when this item is chosen. Defaults to the element's text content.</dd>
+    </dl>
+    <h2 id="elements">All elements</h2>
+    <nav aria-label="All elements">
+      <ul class="cluster link-row">
+        <li><a href="hs-accordion.html"><code>&lt;hs-accordion&gt;</code></a></li>
+        <li><a href="hs-alert.html"><code>&lt;hs-alert&gt;</code></a></li>
+        <li><a href="hs-badge.html"><code>&lt;hs-badge&gt;</code></a></li>
+        <li><a href="hs-card.html"><code>&lt;hs-card&gt;</code></a></li>
+        <li><a href="hs-combobox.html"><code>&lt;hs-combobox&gt;</code></a></li>
+        <li><a href="hs-copy.html"><code>&lt;hs-copy&gt;</code></a></li>
+        <li><a href="hs-dialog.html"><code>&lt;hs-dialog&gt;</code></a></li>
+        <li><a href="hs-field.html"><code>&lt;hs-field&gt;</code></a></li>
+        <li><a href="hs-menu.html" aria-current="page"><code>&lt;hs-menu&gt;</code></a></li>
+        <li><a href="hs-sortable.html"><code>&lt;hs-sortable&gt;</code></a></li>
+        <li><a href="hs-tabs.html"><code>&lt;hs-tabs&gt;</code></a></li>
+        <li><a href="hs-theme-toggle.html"><code>&lt;hs-theme-toggle&gt;</code></a></li>
+        <li><a href="hs-toast.html"><code>&lt;hs-toast&gt;</code></a></li>
+        <li><a href="hs-toggle.html"><code>&lt;hs-toggle&gt;</code></a></li>
+        <li><a href="hs-tooltip.html"><code>&lt;hs-tooltip&gt;</code></a></li>
+      </ul>
+    </nav>
+  </div></article>
+    </main>
+    <!-- Written by build.js from src/partials/website-footer.html. Edit that file. -->
+    <footer class="site-footer">
+      <div class="center center--wide">
+        <div class="footer-grid">
+          <nav aria-label="Footer">
+            <ul class="footer-sections">
+              <li>Start
+                <ul>
+                  <li><a href="getting-started.html">Get started</a></li>
+                  <li><a href="cookbook.html">Cookbook</a></li>
+                </ul>
+              </li>
+              <li>Replace
+                <ul>
+                  <li><a href="compare.html">Compare</a></li>
+                </ul>
+              </li>
+              <li>Platform
+                <ul>
+                  <li><a href="platform-2026.html">2026 platform</a></li>
+                  <li><a href="support.html">Browser support</a></li>
+                </ul>
+              </li>
+              <li>Reference
+                <ul>
+                  <li><a href="elements.html">Elements</a></li>
+                  <li><a href="style.html">Style</a></li>
+                  <li><a href="extend.html">Extend</a></li>
+                  <li><a href="agents.html">For agents</a></li>
+                </ul>
+              </li>
+              <li>Why
+                <ul>
+                  <li><a href="mission.html">Mission</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+          <div>
+            <p><strong>html.style</strong></p>
+            <p class="muted">Semantic HTML is the API. Tokens theme it. Elements extend it.</p>
+          </div>
+          <div>
+            <p class="muted">MIT License. No polyfills. The library collects nothing. This site counts visits with <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a>, which collects no personal data.</p>
+            <p><a href="https://github.com/bstoppel/html.style">github.com/bstoppel/html.style</a></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="js/html.style.js"></script>
+  <script type="module" src="js/html.style.components.js"></script>
+  <script type="module" src="js/site.js"></script>
+</body>
+</html>

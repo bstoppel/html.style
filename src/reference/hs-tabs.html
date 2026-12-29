@@ -1,0 +1,14 @@
+<p>The browser has no tabs, so this element does all of the work: the row of tabs, the keyboard, and what assistive technology needs. You write the panels and their labels.</p>
+<example-code>
+<hs-tabs>
+  <hs-tab-panel label="Monthly">$5 each month.</hs-tab-panel>
+  <hs-tab-panel label="Yearly">$50 each year.</hs-tab-panel>
+</hs-tabs>
+</example-code>
+<h2 id="keyboard">Keyboard</h2>
+<ul>
+  <li><kbd>←</kbd> and <kbd>→</kbd> move between tabs, and wrap at the ends.</li>
+  <li><kbd>Home</kbd> and <kbd>End</kbd> go to the first and last tab.</li>
+</ul>
+<p>Moving to a tab also shows it. If showing a panel takes time, add <code>activation="manual"</code>: a tab then waits for <kbd>Enter</kbd> or <kbd>Space</kbd>.</p>
+<p>Content in a hidden panel is easy to miss. If people need to compare the panels, show them all under headings instead.</p>

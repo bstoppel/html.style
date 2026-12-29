@@ -16,7 +16,7 @@
  *
  * It generates the id, associates the label, points aria-describedby at the
  * hint, and on failure shows the browser's own validationMessage — never a
- * hand-written one, so the text stays localised and consistent with the
+ * hand-written one, so the text stays localized and consistent with the
  * platform.
  *
  * An author-supplied <label> is left alone; the component only fills gaps.
@@ -37,12 +37,13 @@ let fieldCount = 0;
 
 /**
  * @element hs-field
+ * @summary A label, a hint, and an error message for one form control.
  *
  * @cssprop [--hs-field-gap] - Space between label, control, hint and error.
  * @cssprop [--hs-field-spacing] - Space below the whole field.
- * @cssprop [--hs-field-hint-color] - Hint text colour.
+ * @cssprop [--hs-field-hint-color] - Hint text color.
  * @cssprop [--hs-field-hint-font-size] - Hint text size.
- * @cssprop [--hs-field-error-color] - Error text colour.
+ * @cssprop [--hs-field-error-color] - Error text color.
  * @cssprop [--hs-field-error-font-size] - Error text size.
  * @cssprop [--hs-field-invalid-border-color] - Control border when invalid.
  *
@@ -173,7 +174,7 @@ export class HsField extends HTMLElement {
   #show(message) {
     if (this.hasAttribute('novalidate')) return;
     // The browser's own message, not a hand-written one: it is already
-    // localised and already matches what the platform would have said.
+    // localized and already matches what the platform would have said.
     this.#error.textContent = message;
     this.#error.hidden = false;
     this.#control.setAttribute('aria-invalid', 'true');

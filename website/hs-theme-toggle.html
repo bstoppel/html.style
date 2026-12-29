@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!-- Written by build.js. Edit src/reference/hs-theme-toggle.html for the text, and src/components/ for the reference. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ba4c00">
+  <meta name="description" content="A button that switches between light and dark.">
+  <title>hs-theme-toggle · html.style</title>
+  <link rel="canonical" href="https://html.style/hs-theme-toggle.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://html.style/hs-theme-toggle.html">
+  <meta property="og:title" content="hs-theme-toggle · html.style">
+  <meta property="og:description" content="A button that switches between light and dark.">
+  <meta property="og:image" content="https://html.style/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/html.style.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    (() => {
+      const t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.style.colorScheme = t;
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="page-layout">
+    <!-- Written by build.js from src/partials/website-header.html. Edit that file. -->
+    <header class="site-header">
+      <div class="center center--wide">
+        <div class="cluster header-bar">
+          <a href="index.html" class="brand"><img src="logo.svg" alt="html.style" width="160" height="36"></a>
+          <button type="button" class="nav-toggle" popovertarget="nav-links">Menu</button>
+          <nav class="site-nav" aria-label="Primary">
+            <ul id="nav-links" popover>
+              <li><a href="getting-started.html">Start</a></li>
+              <li><a href="compare.html">Replace</a></li>
+              <li><a href="platform-2026.html">Platform</a></li>
+              <li><a href="elements.html" aria-current="true">Reference</a></li>
+              <li><a href="mission.html">Why</a></li>
+              <li><a href="https://github.com/bstoppel/html.style" rel="noreferrer">GitHub</a></li>
+            </ul>
+          </nav>
+          <hs-theme-toggle></hs-theme-toggle>
+        </div>
+      </div>
+    </header>
+    <nav class="section-nav" aria-label="Reference">
+      <div class="center center--wide">
+        <ul class="cluster">
+          <li><a href="elements.html" aria-current="true">Elements</a></li>
+          <li><a href="style.html">Style</a></li>
+          <li><a href="extend.html">Extend</a></li>
+          <li><a href="agents.html">For agents</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="main-content">
+<article class="band"><div class="center center--page prose-block">
+    <p class="kicker"><a href="elements.html#kinds">Light DOM</a></p>
+    <h1><code>&lt;hs-theme-toggle&gt;</code></h1>
+    <p class="lede">A button that switches between light and dark.</p>
+<p>The one at the top of this page is this element. It is a real <code>&lt;button&gt;</code>. It sets <code>color-scheme</code>, and remembers the choice for the next visit.</p>
+<div class="snippet"><pre><code id="hs-theme-toggle-example-1">&lt;hs-theme-toggle&gt;&lt;/hs-theme-toggle&gt;</code></pre><hs-copy for="hs-theme-toggle-example-1">Copy</hs-copy></div>
+<p>You don't need it to have a dark theme. Every page follows the setting of the device. This button is for people who want something else on your site.</p>
+<h2 id="first-paint">Before the page appears</h2>
+<p>A stored choice is applied when the script runs, so a page can show the wrong theme for a moment. This small file prevents that. Load it in the <code>&lt;head&gt;</code>, without <code>defer</code>:</p>
+<div class="snippet"><pre><code id="hs-theme-toggle-example-2">&lt;script src=&quot;js/html.style.theme.js&quot;&gt;&lt;/script&gt;</code></pre><hs-copy for="hs-theme-toggle-example-2">Copy</hs-copy></div>
+<h2 id="from-a-script">From a script</h2>
+<p>The optional script exports the same function, for a control of your own:</p>
+<div class="snippet"><pre><code id="hs-theme-toggle-example-3">import { ThemeManager } from './js/html.style.js';
+
+ThemeManager.setTheme('dark'); // 'light', 'dark', or 'auto'</code></pre><hs-copy for="hs-theme-toggle-example-3">Copy</hs-copy></div>
+    <h2 id="reference">Reference</h2>
+    <h3 id="hs-theme-toggle-attributes">Attributes</h3>
+    <dl class="api">
+      <dt><code>label</code> <span class="muted">string</span></dt>
+      <dd>Accessible name for the button. Defaults to &quot;Toggle colour scheme&quot;.</dd>
+    </dl>
+    <h3 id="hs-theme-toggle-content">Content</h3>
+    <dl class="api">
+      <dt>Between the tags</dt>
+      <dd>Not used; the component renders its own button.</dd>
+    </dl>
+    <h3 id="hs-theme-toggle-events">Events</h3>
+    <dl class="api">
+      <dt><code>hs-theme-change</code></dt>
+      <dd>Fired after the scheme changes. <code>detail</code> carries <code>{ scheme }</code>, one of <code>light</code> or <code>dark</code>.</dd>
+    </dl>
+    <h3 id="hs-theme-toggle-methods">Methods</h3>
+    <dl class="api">
+      <dt><code>toggle()</code></dt>
+      <dd>Switch to the other scheme and remember the choice.</dd>
+    </dl>
+    <h3 id="hs-theme-toggle-properties">Properties</h3>
+    <dl class="api">
+      <dt><code>scheme</code> <span class="muted">'light' | 'dark'</span></dt>
+      <dd>The scheme in effect: an explicit choice, else the system preference.</dd>
+    </dl>
+    <h3 id="hs-theme-toggle-settings">CSS settings</h3>
+    <dl class="api">
+      <dt><code>--hs-theme-toggle-background</code></dt>
+      <dd>Button background. <span class="muted">Default: <code>none</code></span></dd>
+      <dt><code>--hs-theme-toggle-background-hover</code></dt>
+      <dd>Button background on hover. <span class="muted">Default: <code>--color-surface-sunken</code></span></dd>
+      <dt><code>--hs-theme-toggle-border-color</code></dt>
+      <dd>Button border color. <span class="muted">Default: <code>--color-border-default</code></span></dd>
+      <dt><code>--hs-theme-toggle-color</code></dt>
+      <dd>Icon color. <span class="muted">Default: <code>--color-text-primary</code></span></dd>
+      <dt><code>--hs-theme-toggle-radius</code></dt>
+      <dd>Corner radius. <span class="muted">Default: <code>--p-radius-md</code></span></dd>
+      <dt><code>--hs-theme-toggle-padding-block</code></dt>
+      <dd>Vertical padding. <span class="muted">Default: <code>--p-space-xs</code></span></dd>
+      <dt><code>--hs-theme-toggle-padding-inline</code></dt>
+      <dd>Horizontal padding. <span class="muted">Default: <code>--space-component</code></span></dd>
+      <dt><code>--hs-theme-toggle-font-size</code></dt>
+      <dd>Icon size. <span class="muted">Default: <code>--text-body</code></span></dd>
+    </dl>
+    <h2 id="elements">All elements</h2>
+    <nav aria-label="All elements">
+      <ul class="cluster link-row">
+        <li><a href="hs-accordion.html"><code>&lt;hs-accordion&gt;</code></a></li>
+        <li><a href="hs-alert.html"><code>&lt;hs-alert&gt;</code></a></li>
+        <li><a href="hs-badge.html"><code>&lt;hs-badge&gt;</code></a></li>
+        <li><a href="hs-card.html"><code>&lt;hs-card&gt;</code></a></li>
+        <li><a href="hs-combobox.html"><code>&lt;hs-combobox&gt;</code></a></li>
+        <li><a href="hs-copy.html"><code>&lt;hs-copy&gt;</code></a></li>
+        <li><a href="hs-dialog.html"><code>&lt;hs-dialog&gt;</code></a></li>
+        <li><a href="hs-field.html"><code>&lt;hs-field&gt;</code></a></li>
+        <li><a href="hs-menu.html"><code>&lt;hs-menu&gt;</code></a></li>
+        <li><a href="hs-sortable.html"><code>&lt;hs-sortable&gt;</code></a></li>
+        <li><a href="hs-tabs.html"><code>&lt;hs-tabs&gt;</code></a></li>
+        <li><a href="hs-theme-toggle.html" aria-current="page"><code>&lt;hs-theme-toggle&gt;</code></a></li>
+        <li><a href="hs-toast.html"><code>&lt;hs-toast&gt;</code></a></li>
+        <li><a href="hs-toggle.html"><code>&lt;hs-toggle&gt;</code></a></li>
+        <li><a href="hs-tooltip.html"><code>&lt;hs-tooltip&gt;</code></a></li>
+      </ul>
+    </nav>
+  </div></article>
+    </main>
+    <!-- Written by build.js from src/partials/website-footer.html. Edit that file. -->
+    <footer class="site-footer">
+      <div class="center center--wide">
+        <div class="footer-grid">
+          <nav aria-label="Footer">
+            <ul class="footer-sections">
+              <li>Start
+                <ul>
+                  <li><a href="getting-started.html">Get started</a></li>
+                  <li><a href="cookbook.html">Cookbook</a></li>
+                </ul>
+              </li>
+              <li>Replace
+                <ul>
+                  <li><a href="compare.html">Compare</a></li>
+                </ul>
+              </li>
+              <li>Platform
+                <ul>
+                  <li><a href="platform-2026.html">2026 platform</a></li>
+                  <li><a href="support.html">Browser support</a></li>
+                </ul>
+              </li>
+              <li>Reference
+                <ul>
+                  <li><a href="elements.html">Elements</a></li>
+                  <li><a href="style.html">Style</a></li>
+                  <li><a href="extend.html">Extend</a></li>
+                  <li><a href="agents.html">For agents</a></li>
+                </ul>
+              </li>
+              <li>Why
+                <ul>
+                  <li><a href="mission.html">Mission</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+          <div>
+            <p><strong>html.style</strong></p>
+            <p class="muted">Semantic HTML is the API. Tokens theme it. Elements extend it.</p>
+          </div>
+          <div>
+            <p class="muted">MIT License. No polyfills. The library collects nothing. This site counts visits with <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a>, which collects no personal data.</p>
+            <p><a href="https://github.com/bstoppel/html.style">github.com/bstoppel/html.style</a></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="js/html.style.js"></script>
+  <script type="module" src="js/html.style.components.js"></script>
+  <script type="module" src="js/site.js"></script>
+</body>
+</html>

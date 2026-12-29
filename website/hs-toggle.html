@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<!-- Written by build.js. Edit src/reference/hs-toggle.html for the text, and src/components/ for the reference. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ba4c00">
+  <meta name="description" content="An on and off switch that works in a form.">
+  <title>hs-toggle · html.style</title>
+  <link rel="canonical" href="https://html.style/hs-toggle.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://html.style/hs-toggle.html">
+  <meta property="og:title" content="hs-toggle · html.style">
+  <meta property="og:description" content="An on and off switch that works in a form.">
+  <meta property="og:image" content="https://html.style/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/html.style.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    (() => {
+      const t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.style.colorScheme = t;
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="page-layout">
+    <!-- Written by build.js from src/partials/website-header.html. Edit that file. -->
+    <header class="site-header">
+      <div class="center center--wide">
+        <div class="cluster header-bar">
+          <a href="index.html" class="brand"><img src="logo.svg" alt="html.style" width="160" height="36"></a>
+          <button type="button" class="nav-toggle" popovertarget="nav-links">Menu</button>
+          <nav class="site-nav" aria-label="Primary">
+            <ul id="nav-links" popover>
+              <li><a href="getting-started.html">Start</a></li>
+              <li><a href="compare.html">Replace</a></li>
+              <li><a href="platform-2026.html">Platform</a></li>
+              <li><a href="elements.html" aria-current="true">Reference</a></li>
+              <li><a href="mission.html">Why</a></li>
+              <li><a href="https://github.com/bstoppel/html.style" rel="noreferrer">GitHub</a></li>
+            </ul>
+          </nav>
+          <hs-theme-toggle></hs-theme-toggle>
+        </div>
+      </div>
+    </header>
+    <nav class="section-nav" aria-label="Reference">
+      <div class="center center--wide">
+        <ul class="cluster">
+          <li><a href="elements.html" aria-current="true">Elements</a></li>
+          <li><a href="style.html">Style</a></li>
+          <li><a href="extend.html">Extend</a></li>
+          <li><a href="agents.html">For agents</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="main-content">
+<article class="band"><div class="center center--page prose-block">
+    <p class="kicker"><a href="elements.html#kinds">Shadow DOM</a></p>
+    <h1><code>&lt;hs-toggle&gt;</code></h1>
+    <p class="lede">An on and off switch that works in a form.</p>
+<p>Use it for a setting that applies at once. For a choice that someone submits later, use a native checkbox. No switch works in every browser yet, which is why this element exists.</p>
+<div class="example">
+<form class="stack">
+  <hs-toggle name="notifications" checked>Email notifications</hs-toggle>
+  <hs-toggle name="digest">Weekly digest</hs-toggle>
+</form>
+</div>
+<div class="snippet"><pre><code id="hs-toggle-example-1">&lt;form class=&quot;stack&quot;&gt;
+  &lt;hs-toggle name=&quot;notifications&quot; checked&gt;Email notifications&lt;/hs-toggle&gt;
+  &lt;hs-toggle name=&quot;digest&quot;&gt;Weekly digest&lt;/hs-toggle&gt;
+&lt;/form&gt;</code></pre><hs-copy for="hs-toggle-example-1">Copy</hs-copy></div>
+<p>It is a form control: a form submits it, resets it, and restores it when someone goes back. Like a checkbox, it fires <code>change</code> and sends nothing when it is off.</p>
+<p>Change its size with the settings below, not with <code>::part()</code>. The other sizes follow from the ones you set:</p>
+<div class="snippet"><pre><code id="hs-toggle-example-2">hs-toggle {
+  --hs-toggle-track-inline-size: 3.5rem;
+  --hs-toggle-track-block-size: 2rem;
+  --hs-toggle-thumb-size: 1.625rem;
+}</code></pre><hs-copy for="hs-toggle-example-2">Copy</hs-copy></div>
+    <h2 id="reference">Reference</h2>
+    <h3 id="hs-toggle-attributes">Attributes</h3>
+    <dl class="api">
+      <dt><code>checked</code> <span class="muted">boolean</span></dt>
+      <dd>Whether the switch is on.</dd>
+      <dt><code>disabled</code> <span class="muted">boolean</span></dt>
+      <dd>Inactive and removed from the tab order.</dd>
+      <dt><code>name</code> <span class="muted">string</span></dt>
+      <dd>Field name used when the form is submitted.</dd>
+      <dt><code>value</code> <span class="muted">string</span></dt>
+      <dd>Value submitted when checked. Defaults to &quot;on&quot;.</dd>
+    </dl>
+    <h3 id="hs-toggle-content">Content</h3>
+    <dl class="api">
+      <dt>Between the tags</dt>
+      <dd>The switch's label.</dd>
+    </dl>
+    <h3 id="hs-toggle-events">Events</h3>
+    <dl class="api">
+      <dt><code>change</code></dt>
+      <dd>Fired when the state changes, like a native control.</dd>
+    </dl>
+    <h3 id="hs-toggle-methods">Methods</h3>
+    <dl class="api">
+      <dt><code>toggle()</code></dt>
+      <dd>Flip the switch, unless disabled. Fires <code>change</code> like a native control.</dd>
+    </dl>
+    <h3 id="hs-toggle-settings">CSS settings</h3>
+    <dl class="api">
+      <dt><code>--hs-toggle-track-inline-size</code></dt>
+      <dd>Track width. <span class="muted">Default: <code>2.5rem</code></span></dd>
+      <dt><code>--hs-toggle-track-block-size</code></dt>
+      <dd>Track height. <span class="muted">Default: <code>1.5rem</code></span></dd>
+      <dt><code>--hs-toggle-track-padding</code></dt>
+      <dd>Inset around the thumb. <span class="muted">Default: <code>0.1875rem</code></span></dd>
+      <dt><code>--hs-toggle-thumb-size</code></dt>
+      <dd>Thumb diameter. <span class="muted">Default: <code>1.125rem</code></span></dd>
+      <dt><code>--hs-toggle-radius</code></dt>
+      <dd>Corner radius of track and thumb. <span class="muted">Default: <code>--p-radius-full</code></span></dd>
+      <dt><code>--hs-toggle-gap</code></dt>
+      <dd>Space between the switch and its label. <span class="muted">Default: <code>--space-component</code></span></dd>
+      <dt><code>--hs-toggle-track-color</code></dt>
+      <dd>Track color when off. <span class="muted">Default: <code>--color-border-emphasis</code></span></dd>
+      <dt><code>--hs-toggle-track-color-checked</code></dt>
+      <dd>Track color when on. <span class="muted">Default: <code>--color-action-primary</code></span></dd>
+      <dt><code>--hs-toggle-thumb-color</code></dt>
+      <dd>Thumb color. <span class="muted">Default: <code>--color-surface-elevated</code></span></dd>
+    </dl>
+    <h3 id="hs-toggle-parts">Parts</h3>
+    <dl class="api">
+      <dt><code>::part(track)</code></dt>
+      <dd>The switch's background rail.</dd>
+      <dt><code>::part(thumb)</code></dt>
+      <dd>The moving knob.</dd>
+    </dl>
+    <h2 id="elements">All elements</h2>
+    <nav aria-label="All elements">
+      <ul class="cluster link-row">
+        <li><a href="hs-accordion.html"><code>&lt;hs-accordion&gt;</code></a></li>
+        <li><a href="hs-alert.html"><code>&lt;hs-alert&gt;</code></a></li>
+        <li><a href="hs-badge.html"><code>&lt;hs-badge&gt;</code></a></li>
+        <li><a href="hs-card.html"><code>&lt;hs-card&gt;</code></a></li>
+        <li><a href="hs-combobox.html"><code>&lt;hs-combobox&gt;</code></a></li>
+        <li><a href="hs-copy.html"><code>&lt;hs-copy&gt;</code></a></li>
+        <li><a href="hs-dialog.html"><code>&lt;hs-dialog&gt;</code></a></li>
+        <li><a href="hs-field.html"><code>&lt;hs-field&gt;</code></a></li>
+        <li><a href="hs-menu.html"><code>&lt;hs-menu&gt;</code></a></li>
+        <li><a href="hs-sortable.html"><code>&lt;hs-sortable&gt;</code></a></li>
+        <li><a href="hs-tabs.html"><code>&lt;hs-tabs&gt;</code></a></li>
+        <li><a href="hs-theme-toggle.html"><code>&lt;hs-theme-toggle&gt;</code></a></li>
+        <li><a href="hs-toast.html"><code>&lt;hs-toast&gt;</code></a></li>
+        <li><a href="hs-toggle.html" aria-current="page"><code>&lt;hs-toggle&gt;</code></a></li>
+        <li><a href="hs-tooltip.html"><code>&lt;hs-tooltip&gt;</code></a></li>
+      </ul>
+    </nav>
+  </div></article>
+    </main>
+    <!-- Written by build.js from src/partials/website-footer.html. Edit that file. -->
+    <footer class="site-footer">
+      <div class="center center--wide">
+        <div class="footer-grid">
+          <nav aria-label="Footer">
+            <ul class="footer-sections">
+              <li>Start
+                <ul>
+                  <li><a href="getting-started.html">Get started</a></li>
+                  <li><a href="cookbook.html">Cookbook</a></li>
+                </ul>
+              </li>
+              <li>Replace
+                <ul>
+                  <li><a href="compare.html">Compare</a></li>
+                </ul>
+              </li>
+              <li>Platform
+                <ul>
+                  <li><a href="platform-2026.html">2026 platform</a></li>
+                  <li><a href="support.html">Browser support</a></li>
+                </ul>
+              </li>
+              <li>Reference
+                <ul>
+                  <li><a href="elements.html">Elements</a></li>
+                  <li><a href="style.html">Style</a></li>
+                  <li><a href="extend.html">Extend</a></li>
+                  <li><a href="agents.html">For agents</a></li>
+                </ul>
+              </li>
+              <li>Why
+                <ul>
+                  <li><a href="mission.html">Mission</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+          <div>
+            <p><strong>html.style</strong></p>
+            <p class="muted">Semantic HTML is the API. Tokens theme it. Elements extend it.</p>
+          </div>
+          <div>
+            <p class="muted">MIT License. No polyfills. The library collects nothing. This site counts visits with <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a>, which collects no personal data.</p>
+            <p><a href="https://github.com/bstoppel/html.style">github.com/bstoppel/html.style</a></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="js/html.style.js"></script>
+  <script type="module" src="js/html.style.components.js"></script>
+  <script type="module" src="js/site.js"></script>
+</body>
+</html>

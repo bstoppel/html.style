@@ -21,6 +21,7 @@ const RESET_AFTER = 2000;
 
 /**
  * @element hs-copy
+ * @summary A button that copies text to the clipboard.
  *
  * @cssprop [--hs-copy-copied-background] - Button background while confirming.
  * @cssprop [--hs-copy-copied-color] - Button text while confirming.
@@ -76,6 +77,7 @@ export class HsCopy extends HTMLElement {
     return this.getAttribute('value') ?? '';
   }
 
+  /** Copy the text, as a click on the button does. */
   async copy() {
     const text = this.text;
     if (!text) return;

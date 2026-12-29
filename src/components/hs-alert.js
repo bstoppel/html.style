@@ -17,9 +17,10 @@ const DEFAULT_DISMISS_LABEL = 'Dismiss';
 
 /**
  * @element hs-alert
+ * @summary A message in the page that people can dismiss.
  *
  * @cssprop [--hs-alert-background] - Overrides the variant's background.
- * @cssprop [--hs-alert-color] - Overrides the variant's text colour.
+ * @cssprop [--hs-alert-color] - Overrides the variant's text color.
  * @cssprop [--hs-alert-accent-color] - Overrides the variant's leading rule.
  * @cssprop [--hs-alert-accent-width] - Thickness of the leading rule.
  * @cssprop [--hs-alert-padding] - Internal padding.

@@ -142,7 +142,10 @@ discussion and make the case before writing the component.
 Before submitting:
 
 - Run `npm run docs:check` — verifies the docs still match the code: file trees,
-  internal links, npm scripts, and that every shipped element is documented
+  internal links, and npm scripts
+- For a new or changed element, write its JSDoc tags, with a `@summary`, and its
+  text and examples in `src/reference/<element>.html`. The build makes its page
+  on the site from both, and fails if something is missing
 - Run `npm test` — note this covers **Chromium only**; it is the single project configured
   in `playwright.config.js` (see [tests/README.md](tests/README.md))
 - Manually verify in Firefox and Safari, at or above the supported floors in the
@@ -160,7 +163,7 @@ Use conventional commits format:
 ```
 feat: add split hero organism
 fix: correct container query breakpoint
-docs: update README with new examples
+docs: add an example to hs-tabs
 refactor: simplify theme toggle logic
 test: add visual regression tests
 ```

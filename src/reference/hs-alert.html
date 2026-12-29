@@ -1,0 +1,20 @@
+<p>The stylesheet styles the tag, so an alert looks right before any script runs. The script adds only the button that dismisses it.</p>
+<example-code>
+<hs-alert variant="success" dismissible>
+  <strong>Saved.</strong> Your changes are stored.
+</hs-alert>
+</example-code>
+<p>To keep an alert that someone dismisses, or to animate it away first, cancel <code>hs-dismiss</code>:</p>
+<example-code code-only>
+document.querySelector('hs-alert').addEventListener('hs-dismiss', (event) => {
+  event.preventDefault();
+});
+</example-code>
+<h2 id="without-script">Without a script</h2>
+<p>An alert that nobody needs to dismiss can be a class. Add <code>role="alert"</code> only if a script shows the message while the page is open, because it interrupts a screen reader.</p>
+<example-code>
+<div class="alert alert--warning">
+  <p><strong>Read-only.</strong> Someone else is editing this page.</p>
+</div>
+</example-code>
+<p>For a message that goes away by itself, use <a href="hs-toast.html"><code>&lt;hs-toast&gt;</code></a>.</p>

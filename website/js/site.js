@@ -16,6 +16,12 @@ document.querySelectorAll("[data-hue]").forEach((btn) => {
 document.getElementById("open-confirm")?.addEventListener("click", () => {
   document.getElementById("confirm-demo")?.show?.();
 });
-document.getElementById("open-el-dialog")?.addEventListener("click", () => {
-  document.getElementById("el-dialog")?.show?.();
+
+// The examples on the element pages. Each page shows this same code: see
+// src/reference/hs-dialog.html and hs-toast.html.
+document.getElementById("delete-file")?.addEventListener("click", () => {
+  document.getElementById("confirm")?.show?.();
+});
+document.getElementById("save-draft")?.addEventListener("click", () => {
+  document.querySelector("hs-toast-region")?.show?.("Draft saved", { variant: "success" });
 });

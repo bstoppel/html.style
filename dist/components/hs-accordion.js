@@ -25,6 +25,7 @@ let groupCount = 0;
 
 /**
  * @element hs-accordion
+ * @summary A group of native `<details>` elements that can keep one open at a time.
  *
  * @cssprop [--hs-accordion-gap] - Space between panels.
  *
@@ -71,6 +72,7 @@ export class HsAccordion extends HTMLElement {
     return [...this.querySelectorAll(':scope > details')];
   }
 
+  /** Open every panel. Does nothing with `exclusive`, where only one can be open. */
   openAll() {
     // Meaningless under exclusive grouping — the browser would immediately
     // close all but one, so say so rather than appearing to work.
@@ -78,6 +80,7 @@ export class HsAccordion extends HTMLElement {
     for (const panel of this.panels) panel.open = true;
   }
 
+  /** Close every panel. */
   closeAll() {
     for (const panel of this.panels) panel.open = false;
   }

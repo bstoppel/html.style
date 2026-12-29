@@ -1,0 +1,14 @@
+<p>Write ordinary <code>&lt;details&gt;</code> elements. The browser opens and closes them, handles the keyboard, and tells assistive technology their state. This element gives the group what single panels lack: one open panel at a time without a name to repeat on each, one event for all of them, and methods that open or close them together.</p>
+<example-code>
+<hs-accordion exclusive>
+  <details open>
+    <summary>Shipping</summary>
+    <p>Orders leave within two days.</p>
+  </details>
+  <details>
+    <summary>Returns</summary>
+    <p>Send it back within 30 days.</p>
+  </details>
+</hs-accordion>
+</example-code>
+<p>Do you need only one open panel, and no event? Then you don't need this element: give each <code>&lt;details&gt;</code> the same <code>name</code>.</p>

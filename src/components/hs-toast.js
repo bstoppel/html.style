@@ -58,6 +58,7 @@ const DEFAULT_DURATION = 5000;
 
 /**
  * @element hs-toast
+ * @summary A short message that goes away by itself.
  *
  * @attr {'success'|'warning'|'error'|'info'} variant - Feedback tone, styled by
  *   the global stylesheet. `error` also makes this toast announce assertively.
@@ -71,7 +72,7 @@ const DEFAULT_DURATION = 5000;
  *   preventDefault() to keep it in place.
  *
  * @cssprop [--hs-toast-background] - Overrides the variant's background.
- * @cssprop [--hs-toast-color] - Overrides the variant's text colour.
+ * @cssprop [--hs-toast-color] - Overrides the variant's text color.
  * @cssprop [--hs-toast-accent-color] - Overrides the variant's leading rule.
  * @cssprop [--hs-toast-accent-width] - Thickness of that rule.
  * @cssprop [--hs-toast-padding] - Internal padding.
@@ -192,6 +193,7 @@ if (!customElements.get('hs-toast')) {
 
 /**
  * @element hs-toast-region
+ * @summary The place on the page where toasts appear.
  *
  * @slot - `<hs-toast>` elements, newest last.
  *

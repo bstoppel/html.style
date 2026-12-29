@@ -1,0 +1,16 @@
+<p>There is no script. The stylesheet styles the tag, so a card works with JavaScript off. The class <code>.card</code> looks the same, for example on an <code>&lt;article&gt;</code>.</p>
+<h2 id="example">A card</h2>
+<example-code>
+<hs-card>
+  <h3>Invoice <hs-badge>Due</hs-badge></h3>
+  <p>Payment is due on Friday.</p>
+</hs-card>
+</example-code>
+<h2 id="width">It fits its place</h2>
+<p>A card looks at its own width, not at the window. In a wide place its children stand side by side, and in a narrow place they stack. The same card therefore fits a sidebar and a full page. Put children that belong together in one <code>&lt;div&gt;</code>:</p>
+<example-code>
+<div class="card-grid">
+  <hs-card><div><h3>Personal</h3><p>One user.</p></div></hs-card>
+  <hs-card><div><h3>Team</h3><p>Up to 20 users.</p></div></hs-card>
+</div>
+</example-code>

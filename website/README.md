@@ -22,7 +22,8 @@ never the copies in the pages. A new page needs an entry in `website-pages.js`.
 | index.html | Home |
 | getting-started.html | Install |
 | style.html | Tokens, layers, atoms |
-| elements.html | hs-* catalog + live demos |
+| elements.html | hs-* catalog. The build writes the cards |
+| hs-*.html | One page for each element. The build writes them from `src/reference/` and `src/components/`: never edit one |
 | extend.html | Extension ladder |
 | cookbook.html | Article / settings / pricing |
 | compare.html | vs Pico, Open Props, Web Awesome, Tailwind, daisyUI |

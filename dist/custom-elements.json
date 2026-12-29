@@ -52,11 +52,13 @@
             },
             {
               "kind": "method",
-              "name": "openAll"
+              "name": "openAll",
+              "description": "Open every panel. Does nothing with `exclusive`, where only one can be open."
             },
             {
               "kind": "method",
-              "name": "closeAll"
+              "name": "closeAll",
+              "description": "Close every panel."
             },
             {
               "kind": "method",
@@ -88,7 +90,8 @@
             "name": "HTMLElement"
           },
           "tagName": "hs-accordion",
-          "customElement": true
+          "customElement": true,
+          "summary": "A group of native `<details>` elements that can keep one open at a time."
         }
       ],
       "exports": [
@@ -124,7 +127,7 @@
               "name": "--hs-alert-background"
             },
             {
-              "description": "Overrides the variant's text colour.",
+              "description": "Overrides the variant's text color.",
               "name": "--hs-alert-color"
             },
             {
@@ -202,7 +205,8 @@
             "name": "HTMLElement"
           },
           "tagName": "hs-alert",
-          "customElement": true
+          "customElement": true,
+          "summary": "A message in the page that people can dismiss."
         }
       ],
       "exports": [
@@ -238,7 +242,7 @@
               "name": "--hs-badge-background"
             },
             {
-              "description": "Badge text colour.",
+              "description": "Badge text color.",
               "name": "--hs-badge-color"
             },
             {
@@ -256,14 +260,6 @@
             {
               "description": "Label size.",
               "name": "--hs-badge-font-size"
-            },
-            {
-              "description": "Badge background.",
-              "name": "--color-action-surface"
-            },
-            {
-              "description": "Badge text.",
-              "name": "--color-action-on-surface"
             }
           ],
           "slots": [
@@ -276,7 +272,8 @@
             "name": "HTMLElement"
           },
           "tagName": "hs-badge",
-          "customElement": true
+          "customElement": true,
+          "summary": "A small label for a status or a count."
         }
       ],
       "exports": [
@@ -312,7 +309,7 @@
               "name": "--hs-card-background"
             },
             {
-              "description": "Card border colour.",
+              "description": "Card border color.",
               "name": "--hs-card-border-color"
             },
             {
@@ -338,22 +335,6 @@
             {
               "description": "Card width at which children switch from stacked to side by side. Approximate: it is compared against the card's content box, so padding and gap shift the real switch point outward.",
               "name": "--hs-card-threshold"
-            },
-            {
-              "description": "Card background.",
-              "name": "--color-surface-elevated"
-            },
-            {
-              "description": "Card border.",
-              "name": "--color-border-default"
-            },
-            {
-              "description": "Internal padding.",
-              "name": "--space-inline"
-            },
-            {
-              "description": "Gap between children.",
-              "name": "--space-component"
             }
           ],
           "slots": [
@@ -366,7 +347,8 @@
             "name": "HTMLElement"
           },
           "tagName": "hs-card",
-          "customElement": true
+          "customElement": true,
+          "summary": "A box that lays out its content by its own width."
         }
       ],
       "exports": [
@@ -409,7 +391,8 @@
             "name": "HTMLElement"
           },
           "tagName": "hs-option",
-          "customElement": true
+          "customElement": true,
+          "summary": "One choice in an `<hs-combobox>`."
         },
         {
           "kind": "class",
@@ -437,7 +420,7 @@
               "name": "--hs-combobox-radius"
             },
             {
-              "description": "Input and listbox border colour.",
+              "description": "Input and listbox border color.",
               "name": "--hs-combobox-border-color"
             },
             {
@@ -445,11 +428,11 @@
               "name": "--hs-combobox-background"
             },
             {
-              "description": "Text colour.",
+              "description": "Text color.",
               "name": "--hs-combobox-color"
             },
             {
-              "description": "Height before the list scrolls. Default 16rem.",
+              "description": "Height before the list scrolls.",
               "name": "--hs-combobox-listbox-max-block-size"
             },
             {
@@ -457,7 +440,7 @@
               "name": "--hs-combobox-option-background-active"
             },
             {
-              "description": "Colour of the \"no matches\" text.",
+              "description": "Color of the \"no matches\" text.",
               "name": "--hs-combobox-empty-color"
             }
           ],
@@ -792,7 +775,8 @@
             "package": "lit"
           },
           "tagName": "hs-combobox",
-          "customElement": true
+          "customElement": true,
+          "summary": "A text input that filters a long list as you type."
         }
       ],
       "exports": [
@@ -902,7 +886,8 @@
             },
             {
               "kind": "method",
-              "name": "copy"
+              "name": "copy",
+              "description": "Copy the text, as a click on the button does."
             },
             {
               "kind": "method",
@@ -953,7 +938,8 @@
             "name": "HTMLElement"
           },
           "tagName": "hs-copy",
-          "customElement": true
+          "customElement": true,
+          "summary": "A button that copies text to the clipboard."
         }
       ],
       "exports": [
@@ -1001,7 +987,7 @@
               "name": "--hs-dialog-background"
             },
             {
-              "description": "Backdrop colour.",
+              "description": "Backdrop color.",
               "name": "--hs-dialog-backdrop"
             }
           ],
@@ -1055,6 +1041,7 @@
             {
               "kind": "field",
               "name": "open",
+              "description": "Whether the dialog is open. Set it to open or close the dialog.",
               "type": {
                 "text": "boolean"
               }
@@ -1127,7 +1114,8 @@
             "name": "HTMLElement"
           },
           "tagName": "hs-dialog",
-          "customElement": true
+          "customElement": true,
+          "summary": "A modal dialog, built on the native `<dialog>`."
         }
       ],
       "exports": [
@@ -1167,7 +1155,7 @@
               "name": "--hs-field-spacing"
             },
             {
-              "description": "Hint text colour.",
+              "description": "Hint text color.",
               "name": "--hs-field-hint-color"
             },
             {
@@ -1175,7 +1163,7 @@
               "name": "--hs-field-hint-font-size"
             },
             {
-              "description": "Error text colour.",
+              "description": "Error text color.",
               "name": "--hs-field-error-color"
             },
             {
@@ -1333,7 +1321,8 @@
             "name": "HTMLElement"
           },
           "tagName": "hs-field",
-          "customElement": true
+          "customElement": true,
+          "summary": "A label, a hint, and an error message for one form control."
         }
       ],
       "exports": [
@@ -1376,7 +1365,8 @@
             "name": "HTMLElement"
           },
           "tagName": "hs-menu-item",
-          "customElement": true
+          "customElement": true,
+          "summary": "One command in an `<hs-menu>`."
         },
         {
           "kind": "class",
@@ -1392,7 +1382,7 @@
               "name": "--hs-menu-trigger-background-hover"
             },
             {
-              "description": "Trigger text colour.",
+              "description": "Trigger text color.",
               "name": "--hs-menu-trigger-color"
             },
             {
@@ -1424,7 +1414,7 @@
               "name": "--hs-menu-background"
             },
             {
-              "description": "Menu text colour.",
+              "description": "Menu text color.",
               "name": "--hs-menu-color"
             },
             {
@@ -1714,7 +1704,8 @@
             "package": "lit"
           },
           "tagName": "hs-menu",
-          "customElement": true
+          "customElement": true,
+          "summary": "A button that opens a list of commands."
         }
       ],
       "exports": [
@@ -1890,7 +1881,8 @@
             "name": "HTMLElement"
           },
           "tagName": "hs-sortable",
-          "customElement": true
+          "customElement": true,
+          "summary": "Sortable columns for a native `<table>`."
         }
       ],
       "exports": [
@@ -1933,7 +1925,8 @@
             "name": "HTMLElement"
           },
           "tagName": "hs-tab-panel",
-          "customElement": true
+          "customElement": true,
+          "summary": "The content of one tab in `<hs-tabs>`."
         },
         {
           "kind": "class",
@@ -1957,7 +1950,7 @@
               "name": "--hs-tabs-indicator-size"
             },
             {
-              "description": "Colour of that underline.",
+              "description": "Color of that underline.",
               "name": "--hs-tabs-indicator-color"
             },
             {
@@ -2120,7 +2113,8 @@
             "package": "lit"
           },
           "tagName": "hs-tabs",
-          "customElement": true
+          "customElement": true,
+          "summary": "Panels that share one place, with a tab for each."
         }
       ],
       "exports": [
@@ -2176,11 +2170,11 @@
               "name": "--hs-theme-toggle-background-hover"
             },
             {
-              "description": "Button border colour.",
+              "description": "Button border color.",
               "name": "--hs-theme-toggle-border-color"
             },
             {
-              "description": "Icon colour.",
+              "description": "Icon color.",
               "name": "--hs-theme-toggle-color"
             },
             {
@@ -2226,7 +2220,8 @@
             },
             {
               "kind": "method",
-              "name": "toggle"
+              "name": "toggle",
+              "description": "Switch to the other scheme and remember the choice."
             },
             {
               "kind": "method",
@@ -2253,7 +2248,8 @@
             "name": "HTMLElement"
           },
           "tagName": "hs-theme-toggle",
-          "customElement": true
+          "customElement": true,
+          "summary": "A button that switches between light and dark."
         }
       ],
       "exports": [
@@ -2289,7 +2285,7 @@
               "name": "--hs-toast-background"
             },
             {
-              "description": "Overrides the variant's text colour.",
+              "description": "Overrides the variant's text color.",
               "name": "--hs-toast-color"
             },
             {
@@ -2454,7 +2450,8 @@
             "name": "HTMLElement"
           },
           "tagName": "hs-toast",
-          "customElement": true
+          "customElement": true,
+          "summary": "A short message that goes away by itself."
         },
         {
           "kind": "class",
@@ -2527,7 +2524,8 @@
             "name": "HTMLElement"
           },
           "tagName": "hs-toast-region",
-          "customElement": true
+          "customElement": true,
+          "summary": "The place on the page where toasts appear."
         }
       ],
       "exports": [
@@ -2575,19 +2573,19 @@
           "name": "HsToggle",
           "cssProperties": [
             {
-              "description": "Track width. Default 2.5rem.",
+              "description": "Track width.",
               "name": "--hs-toggle-track-inline-size"
             },
             {
-              "description": "Track height. Default 1.5rem.",
+              "description": "Track height.",
               "name": "--hs-toggle-track-block-size"
             },
             {
-              "description": "Inset around the thumb. Default 0.1875rem.",
+              "description": "Inset around the thumb.",
               "name": "--hs-toggle-track-padding"
             },
             {
-              "description": "Thumb diameter. Default 1.125rem.",
+              "description": "Thumb diameter.",
               "name": "--hs-toggle-thumb-size"
             },
             {
@@ -2599,15 +2597,15 @@
               "name": "--hs-toggle-gap"
             },
             {
-              "description": "Track colour when off.",
+              "description": "Track color when off.",
               "name": "--hs-toggle-track-color"
             },
             {
-              "description": "Track colour when on.",
+              "description": "Track color when on.",
               "name": "--hs-toggle-track-color-checked"
             },
             {
-              "description": "Thumb colour.",
+              "description": "Thumb color.",
               "name": "--hs-toggle-thumb-color"
             }
           ],
@@ -2780,7 +2778,8 @@
             "package": "lit"
           },
           "tagName": "hs-toggle",
-          "customElement": true
+          "customElement": true,
+          "summary": "An on and off switch that works in a form."
         }
       ],
       "exports": [
@@ -2816,7 +2815,7 @@
               "name": "--hs-tooltip-background"
             },
             {
-              "description": "Bubble text colour.",
+              "description": "Bubble text color.",
               "name": "--hs-tooltip-color"
             },
             {
@@ -2966,7 +2965,8 @@
             "name": "HTMLElement"
           },
           "tagName": "hs-tooltip",
-          "customElement": true
+          "customElement": true,
+          "summary": "A short description that appears on hover and focus."
         }
       ],
       "exports": [

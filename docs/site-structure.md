@@ -16,10 +16,10 @@ visitor never needs the repository.
   platform can do now was not in the navigation.
 - **Nothing says what a feature replaces.** Compare rates html.style against
   other libraries. It does not start from what a visitor builds today.
-- **The reference is in the README.** Attributes, events, and examples for each
-  element are there. The site has a demo and one line for each.
-- **Facts are written twice and have drifted.** The README says that there are
-  eleven elements. The site says fifteen, which is correct, in twelve files.
+- **The reference is in the README** (fixed in step 3). Attributes, events, and
+  examples for each element were there. The site had a demo and one line for each.
+- **Facts are written twice and have drifted** (elements fixed in step 3). The
+  README said that there were eleven elements. The site said fifteen.
 
 ## Five sections
 
@@ -87,7 +87,10 @@ Each fact has one source. The build writes every other copy, and
 
 | Fact | Source | Written into |
 |---|---|---|
-| Attributes, events, slots, and properties of an element | JSDoc tags on each class in `src/components/`, which the build already collects into `custom-elements.json` | A reference page for each element |
+| Attributes, events, slots, and properties of an element | JSDoc tags on each class in `src/components/` | `custom-elements.json`, and a page for each element |
+| Defaults of an element's CSS settings | The CSS that uses them | The page of the element |
+| Explanation and examples of an element | `src/reference/<element>.html`. An example is written once, and shown running and as code | The page of the element |
+| What an element is, in one line | Its `@summary` tag | Its page, the catalog, and `llms.txt` |
 | Number of elements | `src/components/` | Any page that states it |
 | Browser floor | `docs/standards/<year>.md` | Browser support, `llms.txt`, README |
 | Features of a year | `docs/standards/<year>.md` | The Platform page for the year |
@@ -99,8 +102,8 @@ The site keeps its rule: the published pages are plain HTML files that work
 without a build step. Only this repository runs the build.
 
 The mission rules out build-time complexity without a clear benefit. Here the
-benefit is ending the drift described above: the README and the site already
-disagree on the number of elements. The build writes its copies into committed
+benefit is ending the drift described above: the README and the site
+disagreed on the number of elements. The build writes its copies into committed
 files, so nobody who uses html.style needs a build step.
 
 ### The README
@@ -136,7 +139,9 @@ Each step is one pull request that leaves the site better by itself.
    build writes them into each page in `website/`, so the pages stay committed
    plain HTML. `website-pages.js` lists the sections and their pages, and the
    build fails for a page that is in no section.
-3. **Reference generated from the components.** The README sections go.
+3. **Reference generated from the components.** Done: each element has a page,
+   such as [html.style/hs-dialog](https://html.style/hs-dialog). The README only
+   says what html.style is and how to get it.
 4. **The first Replace page: dialogs.** Agree on its shape before writing more.
 5. **The other three tasks, Still missing, and the new home page.**
 6. **Platform pages generated from the yearly list.**

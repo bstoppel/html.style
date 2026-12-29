@@ -39,6 +39,7 @@ let ids = 0;
 
 /**
  * @element hs-tooltip
+ * @summary A short description that appears on hover and focus.
  *
  * @attr {string} for - Id of the element this describes. Required: without a
  *   trigger there is nothing to attach to and the tooltip stays hidden.
@@ -52,7 +53,7 @@ let ids = 0;
  * @fires hs-close - Fired after it hides.
  *
  * @cssprop [--hs-tooltip-background] - Bubble background.
- * @cssprop [--hs-tooltip-color] - Bubble text colour.
+ * @cssprop [--hs-tooltip-color] - Bubble text color.
  * @cssprop [--hs-tooltip-max-inline-size] - Widest the bubble may be.
  * @cssprop [--hs-tooltip-padding-block] - Vertical padding in the bubble.
  * @cssprop [--hs-tooltip-padding-inline] - Horizontal padding in it.

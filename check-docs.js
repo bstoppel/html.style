@@ -6,8 +6,10 @@
  * Verifies the claims in the Markdown that a machine can verify. It does not
  * judge prose — it catches the specific way these docs have gone wrong
  * repeatedly: naming a file that does not exist, linking to a heading that was
- * renamed, documenting a script that was removed, and describing a component
- * layer that has moved on.
+ * renamed, and documenting a script that was removed.
+ *
+ * The elements are documented on the site, not in Markdown. build.js writes
+ * those pages and fails if one is missing: see website-reference.js.
  *
  * No dependencies, consistent with the rest of the project.
  */
@@ -43,8 +45,6 @@ const DOCS = [
   'docs/agents/issue-tracker.md',
   'docs/agents/triage-labels.md',
 ];
-
-const MANIFEST = 'dist/custom-elements.json';
 
 const problems = [];
 const fail = (file, message) => problems.push({ file, message });
@@ -158,28 +158,6 @@ function checkAdr(file, source, index) {
   if (!index.includes(`(${path.basename(file)})`)) fail(file, 'missing from docs/adr/README.md');
 }
 
-/** The README should document every element the build actually ships. */
-function checkComponentsDocumented() {
-  if (!fs.existsSync(MANIFEST)) {
-    fail(MANIFEST, 'missing — run `npm run build` first');
-    return;
-  }
-
-  const readme = fs.readFileSync('README.md', 'utf8');
-  const manifest = readJson(MANIFEST);
-  const tags = manifest.modules
-    .flatMap((m) => m.declarations ?? [])
-    .filter((d) => d.customElement && d.tagName)
-    .map((d) => d.tagName);
-
-  for (const tag of tags) {
-    if (!readme.includes(`<${tag}`) && !readme.includes(`\`${tag}\``)) {
-      fail('README.md', `ships ${tag} but never mentions it`);
-    }
-  }
-  return tags.length;
-}
-
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
@@ -200,8 +178,6 @@ for (const file of DOCS) {
 const adrIndex = fs.readFileSync(`${ADR_DIR}/README.md`, 'utf8');
 for (const file of adrFiles()) checkAdr(file, fs.readFileSync(file, 'utf8'), adrIndex);
 
-const elementCount = checkComponentsDocumented();
-
 if (problems.length > 0) {
   console.error(`Documentation is out of date (${problems.length} problem(s)):\n`);
   for (const { file, message } of problems) console.error(`  ${file}: ${message}`);
@@ -209,4 +185,4 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-console.log(`Docs OK: ${checked} file(s), ${elementCount} element(s) documented.`);
+console.log(`Docs OK: ${checked} file(s).`);

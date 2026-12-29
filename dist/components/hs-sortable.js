@@ -63,6 +63,7 @@ const CONTROL = 'data-hs-sort';
 
 /**
  * @element hs-sortable
+ * @summary Sortable columns for a native `<table>`.
  *
  * @attr {string} data-sort - On a `<th>`, not on this element: marks the column
  *   sortable. `data-sort="number"` compares as numbers instead of collating.
