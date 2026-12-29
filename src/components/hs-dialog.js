@@ -172,6 +172,9 @@ export class HsDialog extends HTMLElement {
     if (!this.#dialog || this.#dialog.open) return;
     // Again here: content can arrive after connect, as a framework render does.
     this.#syncName();
+    // Firefox and Safari keep the last answer when Escape or a click outside
+    // closes the dialog, so a cancelled "Delete" would report "delete" again.
+    this.#dialog.returnValue = '';
     // showModal(), not the `open` attribute: only the method puts the dialog in
     // the top layer, traps focus, and inerts the rest of the page.
     this.#dialog.showModal();

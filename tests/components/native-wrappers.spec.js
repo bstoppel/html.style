@@ -112,6 +112,21 @@ test.describe('hs-dialog', () => {
     expect(focused).toBe('open-dialog');
   });
 
+  test('opening again forgets the last answer', async ({ page }) => {
+    await page.goto('/examples.html');
+    // Chromium clears returnValue on Escape by itself, and Firefox and Safari
+    // keep it. So check the value while the dialog is open, which fails in any
+    // browser without the reset.
+    const values = await page.locator('#dialog-demo').evaluate((el) => {
+      el.show();
+      el.close('delete');
+      const closed = el.dialog.returnValue;
+      el.show();
+      return { closed, reopened: el.dialog.returnValue };
+    });
+    expect(values).toEqual({ closed: 'delete', reopened: '' });
+  });
+
   test('a form method="dialog" submission closes with its returnValue', async ({ page }) => {
     await page.goto('/examples.html');
     await openAndWaitForModal(page);
