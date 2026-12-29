@@ -4,7 +4,8 @@
  * Single source of truth: everything in dist/ is generated from src/, and the
  * framework assets under website/ are mirrored too - most from src/ directly,
  * the component bundles from dist/ since bundling is what produces them.
- * Nothing under dist/ or website/css|js is hand-edited.
+ * Nothing under dist/ or website/css|js is hand-edited. The pages in website/
+ * are, except for the header and footer, which come from src/partials/.
  *
  *   node build.js           write dist/ and mirror website assets
  *   node build.js --check   verify both are in sync; exit 1 if not
@@ -18,6 +19,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const { writeSharedParts } = require('./website-pages.js');
 
 const CHECK = process.argv.includes('--check');
 
@@ -169,6 +171,10 @@ function render(partial, instanceInner) {
     overrides[match[2]] = match[3].trim();
   }
 
+  return fillSlots(partial, overrides);
+}
+
+function fillSlots(partial, overrides) {
   return partial.replace(
     /<slot\b(?:[^>]*?\sname=["']([^"']+)["'])?[^>]*>([\s\S]*?)<\/slot\s*>/g,
     (_, name, fallback) => (name && name in overrides ? overrides[name] : fallback)
@@ -462,6 +468,17 @@ function buildHtml(partials) {
   return changed;
 }
 
+/** The one place where the build writes into hand-edited files: see website-pages.js. */
+function buildWebsitePages(partials) {
+  let changed = 0;
+  for (const file of fs.readdirSync(WEBSITE).filter((f) => f.endsWith('.html'))) {
+    const page = path.join(WEBSITE, file);
+    const html = writeSharedParts(file, fs.readFileSync(page, 'utf8'), partials, fillSlots);
+    if (sync(page, Buffer.from(html))) changed++;
+  }
+  return changed;
+}
+
 const partials = loadPartials();
 
 let changed = buildHtml(partials);
@@ -477,6 +494,7 @@ changed += generateTypes();
 if (fs.existsSync(WEBSITE)) {
   for (const dir of WEBSITE_ASSET_DIRS) changed += copyDir(path.join(SRC, dir), path.join(WEBSITE, dir));
   changed += copyFiles(WEBSITE_STATIC_FILES, SRC, WEBSITE);
+  changed += buildWebsitePages(partials);
   // The component bundles are DIST output, not a raw src/ copy, so they are
   // mirrored from there instead - same reason as the two lines above: the
   // website is a second consumer of what this build produces, and it cannot
