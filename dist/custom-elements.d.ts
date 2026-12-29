@@ -160,7 +160,7 @@ export interface HsCopyElement extends HTMLElement {
 export interface HsDialogElementEventMap {
   /** Fired after the dialog opens. */
   'hs-open': CustomEvent;
-  /** Fired after it closes. `detail` carries `{ returnValue }`. */
+  /** Fired after it closes. `detail` carries `{ returnValue }`, the value of the button that closed it, or an empty string when Escape or a click outside did. It is cleared each time the dialog opens. */
   'hs-close': Event;
 }
 

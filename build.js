@@ -20,7 +20,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const { isElementPage, writeSharedParts } = require('./website-pages.js');
-const { readElements, elementPages, catalog, agentList } = require('./website-reference.js');
+const { readElements, elementPages, replacePages, catalog, agentList } = require('./website-reference.js');
 
 const CHECK = process.argv.includes('--check');
 
@@ -472,11 +472,14 @@ function buildHtml(partials) {
 /**
  * The one place where the build writes into hand-edited files: the header and
  * footer of each page (website-pages.js), and the list of elements in two files
- * (website-reference.js). The page of an element is written whole.
+ * (website-reference.js). The page of an element or a task is written whole.
  */
 function buildWebsitePages(partials) {
   const elements = readElements(path.join(DIST, MANIFEST));
-  const generated = elementPages(elements, partials['website-element'], fillSlots);
+  const generated = {
+    ...elementPages(elements, partials, fillSlots),
+    ...replacePages(partials, fillSlots),
+  };
   let changed = 0;
 
   for (const file of fs.readdirSync(WEBSITE).filter((f) => isElementPage(f) && !(f in generated))) {
@@ -486,7 +489,7 @@ function buildWebsitePages(partials) {
     changed++;
   }
 
-  const byHand = fs.readdirSync(WEBSITE).filter((f) => f.endsWith('.html') && !isElementPage(f));
+  const byHand = fs.readdirSync(WEBSITE).filter((f) => f.endsWith('.html') && !(f in generated));
   for (const file of [...byHand, ...Object.keys(generated)]) {
     const page = path.join(WEBSITE, file);
     let html = generated[file] ?? fs.readFileSync(page, 'utf8');

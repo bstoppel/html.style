@@ -47,6 +47,7 @@ Each page has examples and every attribute, event, method, and CSS setting.
 - elements.html
 - extend.html
 - cookbook.html
+- dialogs.html (what replaces a dialog library, and what it can't do)
 - compare.html
 - agents.html
 - support.html

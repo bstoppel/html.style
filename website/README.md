@@ -26,6 +26,7 @@ never the copies in the pages. A new page needs an entry in `website-pages.js`.
 | hs-*.html | One page for each element. The build writes them from `src/reference/` and `src/components/`: never edit one |
 | extend.html | Extension ladder |
 | cookbook.html | Article / settings / pricing |
+| dialogs.html | Replace: dialogs. The build writes it from `src/replace/`: never edit it |
 | compare.html | vs Pico, Open Props, Web Awesome, Tailwind, daisyUI |
 | agents.html | CEM, llms.txt, system prompt |
 | support.html | 2026 browser floor |

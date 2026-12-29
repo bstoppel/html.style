@@ -5,13 +5,15 @@ import AxeBuilder from '@axe-core/playwright';
 import { settled } from '../settled.js';
 
 /**
- * The page of each element. The build fails if a page or a description is
+ * The page of each element, and of each task under Replace. The build fails if a page or a description is
  * missing. These tests open the pages: an example that does not run teaches
  * something wrong.
  */
 
 const SITE = 'http://website.test/';
-const pages = fs.readdirSync('website').filter((f) => /^hs-.+\.html$/.test(f));
+// The same filter as the build, so a stray file is not tested as a page.
+const tasks = fs.readdirSync('src/replace').filter((f) => f.endsWith('.html'));
+const pages = [...fs.readdirSync('website').filter((f) => /^hs-.+\.html$/.test(f)), ...tasks];
 
 const open = async (page, address) => {
   const errors = [];
@@ -30,8 +32,9 @@ const open = async (page, address) => {
 for (const file of pages) {
   test(`${file}: the examples run, and every link leads somewhere`, async ({ page }) => {
     const errors = await open(page, file);
-    const tag = path.basename(file, '.html');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(`<${tag}>`);
+    if (!tasks.includes(file)) {
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(`<${path.basename(file, '.html')}>`);
+    }
     await expect(page.locator(':not(:defined)')).toHaveCount(0);
 
     const problems = await page.evaluate(() => {
@@ -83,6 +86,28 @@ test('the demos that need a script have one', async ({ page }) => {
   await open(page, 'hs-toast.html');
   await page.getByRole('button', { name: 'Save draft' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Draft saved' })).toBeVisible();
+});
+
+test('the dialog on the Replace page needs no script', async ({ browser }) => {
+  // What the page promises, so JavaScript is off.
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await open(page, 'dialogs.html');
+  const dialog = page.getByRole('dialog', { name: 'Delete this file?' });
+  const button = page.getByRole('button', { name: 'Delete file' });
+
+  for (const close of [
+    () => dialog.getByRole('button', { name: 'Cancel' }).click(),
+    () => page.keyboard.press('Escape'),
+    () => page.mouse.click(5, 300),
+  ]) {
+    await button.click();
+    await expect(dialog).toBeVisible();
+    await close();
+    await expect(dialog).toBeHidden();
+    await expect(button).toBeFocused();
+  }
+  await context.close();
 });
 
 test('the reference has the facts from the source', async ({ page }) => {

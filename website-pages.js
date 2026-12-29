@@ -11,7 +11,7 @@
 /** The first page of a section is where the main navigation goes. */
 const SECTIONS = [
   { name: 'Start', pages: [['getting-started.html', 'Get started'], ['cookbook.html', 'Cookbook']] },
-  { name: 'Replace', pages: [['compare.html', 'Compare']] },
+  { name: 'Replace', pages: [['dialogs.html', 'Dialogs'], ['compare.html', 'Compare']] },
   { name: 'Platform', pages: [['platform-2026.html', '2026 platform'], ['support.html', 'Browser support']] },
   {
     name: 'Reference',

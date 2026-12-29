@@ -121,6 +121,20 @@ test.describe('hs-dialog', () => {
     await expect(page.locator('#dialog-demo')).not.toHaveAttribute('open', '');
   });
 
+  // Firefox and WebKit keep the native returnValue across an Escape close, so
+  // without a reset a cancelled second dialog would report "delete".
+  test('Escape after an earlier answer reports no answer', async ({ page }) => {
+    await page.goto('/examples.html');
+    await openAndWaitForModal(page);
+    await page.locator('#dialog-demo button[value="delete"]').click();
+    await expect(page.locator('#dialog-result')).toContainText('delete');
+
+    await openAndWaitForModal(page);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#dialog-demo')).not.toHaveAttribute('open', '');
+    await expect(page.locator('#dialog-result')).toContainText('(none)');
+  });
+
   test('clicking the backdrop dismisses, which the platform does not do', async ({ page }) => {
     await page.goto('/examples.html');
     await openAndWaitForModal(page);

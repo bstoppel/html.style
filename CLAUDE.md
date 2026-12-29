@@ -34,6 +34,7 @@ html.style/
 │   ├── components/  # Web components, one <hs-*> element per file
 │   ├── partials/  # Build-time HTML partials
 │   ├── reference/  # Text and examples for each element's page on the site
+│   ├── replace/   # Pages on the site about what you can stop using
 │   └── *.html     # HTML templates
 ├── dist/          # Distribution files (what users download)
 ├── docs/          # Documentation
@@ -293,6 +294,7 @@ Do NOT add polyfills, or a fallback built to stand in for a missing feature. A p
 
 - [docs/adr/](docs/adr/README.md) - Architecture Decision Records: why the project is built the way it is. They are living documents. Edit a record in place, raise its version, and add a change log line; never add a record for one platform feature or put a year or browser version in one ([ADR-0001](docs/adr/0001-living-decision-records.md)). Start here before assuming a stated rule has no rationale behind it.
 - [README.md](README.md) - What html.style is and how to get it. Usage lives on the site, not here
+- [src/replace/](src/replace/) - One file for each page under Replace on the site. Each says what people use today, what the browser does now, what html.style adds, and what you still give up. Every claim about a product has a source, a version, and a date
 - [src/reference/](src/reference/) - The text and examples of each element's page on the site. The build adds the attributes, events, and settings from the JSDoc tags, and defaults from the CSS. Never edit `website/hs-*.html`
 - [src/css/](src/css/) - CSS source files
 - [src/examples.html](src/examples.html) - Component showcase covering every pattern
