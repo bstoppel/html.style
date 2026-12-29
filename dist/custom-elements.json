@@ -1032,7 +1032,7 @@
             {
               "kind": "field",
               "name": "dialog",
-              "description": "The wrapped native element, for anything this API does not cover.",
+              "description": "The wrapped native element, for anything this API does not cover.\nOpening it directly with `dialog.showModal()` skips `show()`, so the\nelement neither resets `returnValue` nor fires `hs-open`.",
               "type": {
                 "text": "HTMLDialogElement | null"
               },
@@ -1049,7 +1049,7 @@
             {
               "kind": "method",
               "name": "show",
-              "description": "Open as a modal. Idempotent."
+              "description": "Open as a modal. Idempotent. Resets the native `returnValue` to an empty\nstring, so a value set on `.dialog` before opening is not kept."
             },
             {
               "kind": "method",

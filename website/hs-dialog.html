@@ -140,14 +140,14 @@ dialog.addEventListener('hs-close', (event) =&gt; {
     <h3 id="hs-dialog-methods">Methods</h3>
     <dl class="api">
       <dt><code>show()</code></dt>
-      <dd>Open as a modal. Idempotent.</dd>
+      <dd>Open as a modal. Idempotent. Resets the native <code>returnValue</code> to an empty string, so a value set on <code>.dialog</code> before opening is not kept.</dd>
       <dt><code>close(returnValue)</code></dt>
       <dd>Close, optionally setting the native returnValue.</dd>
     </dl>
     <h3 id="hs-dialog-properties">Properties</h3>
     <dl class="api">
       <dt><code>dialog</code> <span class="muted">HTMLDialogElement | null</span></dt>
-      <dd>The wrapped native element, for anything this API does not cover.</dd>
+      <dd>The wrapped native element, for anything this API does not cover. Opening it directly with <code>dialog.showModal()</code> skips <code>show()</code>, so the element neither resets <code>returnValue</code> nor fires <code>hs-open</code>.</dd>
       <dt><code>open</code> <span class="muted">boolean</span></dt>
       <dd>Whether the dialog is open. Set it to open or close the dialog.</dd>
     </dl>
