@@ -149,6 +149,8 @@ export class HsDialog extends HTMLElement {
 
   /**
    * The wrapped native element, for anything this API does not cover.
+   * Opening it directly with `dialog.showModal()` skips `show()`, so the
+   * element neither resets `returnValue` nor fires `hs-open`.
    * @type {HTMLDialogElement | null}
    */
   get dialog() {
@@ -167,7 +169,10 @@ export class HsDialog extends HTMLElement {
     this.toggleAttribute('open', Boolean(value));
   }
 
-  /** Open as a modal. Idempotent. */
+  /**
+   * Open as a modal. Idempotent. Resets the native `returnValue` to an empty
+   * string, so a value set on `.dialog` before opening is not kept.
+   */
   show() {
     if (!this.#dialog || this.#dialog.open) return;
     // Again here: content can arrive after connect, as a framework render does.
