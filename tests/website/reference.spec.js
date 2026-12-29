@@ -17,6 +17,8 @@ const open = async (page, address) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(String(error)));
   page.on('response', (r) => r.status() >= 400 && errors.push(r.url()));
+  // The accessibility scan opens many pages in one tab: drop the last route so handlers don't pile up.
+  await page.unroute(`${SITE}**`);
   await page.route(`${SITE}**`, (route) => {
     const file = path.join('website', new URL(route.request().url()).pathname);
     return fs.existsSync(file) ? route.fulfill({ path: file }) : route.fulfill({ status: 404 });
