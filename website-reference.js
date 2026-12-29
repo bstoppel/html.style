@@ -228,7 +228,17 @@ function replacePages(partials, fill) {
     const inner = (pattern, what) => {
       const found = text.match(pattern);
       if (!found) throw new Error(`${REPLACE}/${file} needs ${what}.`);
-      return found[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      // The text goes into <title> and into content="..." attributes. Removing
+      // tags once can still leave a "<" (for example "<<b>script>"), and a '"'
+      // would end the attribute, so escape what is left. "&" is not escaped:
+      // the source is HTML, so an "&" there already starts an entity.
+      return found[1]
+        .replace(/<[^>]+>/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     };
     // Every Replace page has these four parts (docs/site-structure.md). It is
     // honest only if it always says what you still give up.
