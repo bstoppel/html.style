@@ -84,7 +84,7 @@ html:has(dialog:modal) {
 
     <h2 id="adds">What html.style adds</h2>
     <p>The stylesheet makes a plain <code>&lt;dialog&gt;</code> look finished, in light and dark. The one above has no styles of its own. That is all most dialogs need.</p>
-    <p><a href="hs-dialog.html"><code>&lt;hs-dialog&gt;</code></a> wraps the same element, for when a script controls it. An <code>open</code> attribute opens and closes it, its heading becomes its name for screen readers, and it has events for opening and closing.</p>
+    <p><a href="hs-dialog.html"><code>&lt;hs-dialog&gt;</code></a> wraps the same element, for when a script controls it. An <code>open</code> attribute opens and closes it, its heading becomes its name for screen readers, and it has events for opening and closing. It clears <code>returnValue</code> each time it opens, so <kbd>Esc</kbd> never reports the last answer.</p>
 
     <h2 id="give-up">What you still give up</h2>
     <ul>

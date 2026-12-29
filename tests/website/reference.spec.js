@@ -11,7 +11,8 @@ import { settled } from '../settled.js';
  */
 
 const SITE = 'http://website.test/';
-const tasks = fs.readdirSync('src/replace');
+// The same filter as the build, so a stray file is not tested as a page.
+const tasks = fs.readdirSync('src/replace').filter((f) => f.endsWith('.html'));
 const pages = [...fs.readdirSync('website').filter((f) => /^hs-.+\.html$/.test(f)), ...tasks];
 
 const open = async (page, address) => {

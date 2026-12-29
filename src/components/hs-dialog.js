@@ -51,7 +51,9 @@
  * @slot - The dialog's content.
  *
  * @fires hs-open - Fired after the dialog opens.
- * @fires hs-close - Fired after it closes. `detail` carries `{ returnValue }`.
+ * @fires hs-close - Fired after it closes. `detail` carries `{ returnValue }`,
+ *   the value of the button that closed it, or an empty string when Escape or
+ *   a click outside did. It is cleared each time the dialog opens.
  */
 
 export class HsDialog extends HTMLElement {
@@ -172,6 +174,10 @@ export class HsDialog extends HTMLElement {
     if (!this.#dialog || this.#dialog.open) return;
     // Again here: content can arrive after connect, as a framework render does.
     this.#syncName();
+    // Firefox and WebKit keep the last returnValue when Escape or a click
+    // outside closes the dialog, so a cancel would report the previous answer,
+    // such as "delete". Clearing it here makes every close report its own.
+    this.#dialog.returnValue = '';
     // showModal(), not the `open` attribute: only the method puts the dialog in
     // the top layer, traps focus, and inerts the rest of the page.
     this.#dialog.showModal();

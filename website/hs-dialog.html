@@ -135,7 +135,7 @@ dialog.addEventListener('hs-close', (event) =&gt; {
       <dt><code>hs-open</code></dt>
       <dd>Fired after the dialog opens.</dd>
       <dt><code>hs-close</code></dt>
-      <dd>Fired after it closes. <code>detail</code> carries <code>{ returnValue }</code>.</dd>
+      <dd>Fired after it closes. <code>detail</code> carries <code>{ returnValue }</code>, the value of the button that closed it, or an empty string when Escape or a click outside did. It is cleared each time the dialog opens.</dd>
     </dl>
     <h3 id="hs-dialog-methods">Methods</h3>
     <dl class="api">

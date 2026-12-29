@@ -1076,7 +1076,7 @@
               "description": "Fired after the dialog opens."
             },
             {
-              "description": "Fired after it closes. `detail` carries `{ returnValue }`.",
+              "description": "Fired after it closes. `detail` carries `{ returnValue }`, the value of the button that closed it, or an empty string when Escape or a click outside did. It is cleared each time the dialog opens.",
               "name": "hs-close"
             }
           ],

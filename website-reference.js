@@ -230,8 +230,16 @@ function replacePages(partials, fill) {
       if (!found) throw new Error(`${REPLACE}/${file} needs ${what}.`);
       return found[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     };
-    // The page is honest only if it always has this part.
-    inner(/<h2 id="give-up">([\s\S]*?)<\/h2>/, '<h2 id="give-up">, what you still give up');
+    // Every Replace page has these four parts (docs/site-structure.md). It is
+    // honest only if it always says what you still give up.
+    for (const [id, what] of [
+      ['today', 'what you use today'],
+      ['now', 'what the browser does now'],
+      ['adds', 'what html.style adds'],
+      ['give-up', 'what you still give up'],
+    ]) {
+      inner(new RegExp(`<h2 id="${id}">([\\s\\S]*?)</h2>`), `<h2 id="${id}">, ${what}`);
+    }
     pages[file] = fill(partials['website-page'], {
       source: `${REPLACE}/${file}`,
       file,
