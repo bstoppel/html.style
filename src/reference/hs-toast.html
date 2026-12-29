@@ -1,0 +1,24 @@
+<p>Put one <code>&lt;hs-toast-region&gt;</code> in the page, and show messages in it from a script. The region must be there first: a screen reader announces only what arrives in a region it already knows.</p>
+<example-code>
+<button type="button" id="save-draft">Save draft</button>
+<hs-toast-region></hs-toast-region>
+</example-code>
+<example-code code-only>
+const region = document.querySelector('hs-toast-region');
+
+document.querySelector('#save-draft').addEventListener('click', () => {
+  region.show('Draft saved', { variant: 'success' });
+});
+</example-code>
+<p>A toast stays for five seconds. It waits while the pointer or the focus is on it. Set another time with <code>duration</code>, where <code>0</code> means that it stays. <code>show()</code> returns the toast, so you can dismiss it earlier.</p>
+<h2 id="when-not">When not to use it</h2>
+<ul>
+  <li><strong>The message needs an answer.</strong> Use <a href="hs-dialog.html"><code>&lt;hs-dialog&gt;</code></a>. A toast should hold only text, because a button in it can go away while someone reaches for it.</li>
+  <li><strong>The message must not be missed.</strong> Use <a href="hs-alert.html"><code>&lt;hs-alert&gt;</code></a>, which stays in the page.</li>
+</ul>
+<h2 id="limits">Good to know</h2>
+<ul>
+  <li>An <code>error</code> toast interrupts a screen reader. The others wait for a pause.</li>
+  <li>Toasts appear in the bottom corner. To move them, restyle <code>hs-toast-region</code>.</li>
+  <li>An open modal dialog covers toasts.</li>
+</ul>

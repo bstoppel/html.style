@@ -19,7 +19,8 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { writeSharedParts } = require('./website-pages.js');
+const { isElementPage, writeSharedParts } = require('./website-pages.js');
+const { readElements, elementPages, catalog, agentList } = require('./website-reference.js');
 
 const CHECK = process.argv.includes('--check');
 
@@ -468,14 +469,33 @@ function buildHtml(partials) {
   return changed;
 }
 
-/** The one place where the build writes into hand-edited files: see website-pages.js. */
+/**
+ * The one place where the build writes into hand-edited files: the header and
+ * footer of each page (website-pages.js), and the list of elements in two files
+ * (website-reference.js). The page of an element is written whole.
+ */
 function buildWebsitePages(partials) {
+  const elements = readElements(path.join(DIST, MANIFEST));
+  const generated = elementPages(elements, partials['website-element'], fillSlots);
   let changed = 0;
-  for (const file of fs.readdirSync(WEBSITE).filter((f) => f.endsWith('.html'))) {
-    const page = path.join(WEBSITE, file);
-    const html = writeSharedParts(file, fs.readFileSync(page, 'utf8'), partials, fillSlots);
-    if (sync(page, Buffer.from(html))) changed++;
+
+  for (const file of fs.readdirSync(WEBSITE).filter((f) => isElementPage(f) && !(f in generated))) {
+    // The element is gone, so its page would describe nothing.
+    if (CHECK) stale.push(path.join(WEBSITE, file));
+    else fs.rmSync(path.join(WEBSITE, file));
+    changed++;
   }
+
+  const byHand = fs.readdirSync(WEBSITE).filter((f) => f.endsWith('.html') && !isElementPage(f));
+  for (const file of [...byHand, ...Object.keys(generated)]) {
+    const page = path.join(WEBSITE, file);
+    let html = generated[file] ?? fs.readFileSync(page, 'utf8');
+    if (file === 'elements.html') html = catalog(elements, html);
+    if (sync(page, Buffer.from(writeSharedParts(file, html, partials, fillSlots)))) changed++;
+  }
+
+  const forAgents = path.join(WEBSITE, 'llms.txt');
+  if (sync(forAgents, Buffer.from(agentList(elements, fs.readFileSync(forAgents, 'utf8'))))) changed++;
   return changed;
 }
 

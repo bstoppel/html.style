@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ba4c00">
-  <meta name="description" content="Fifteen additive hs-* elements. Wrap the platform instead of replacing it.">
+  <meta name="description" content="Every hs-* element, what it adds to HTML, and its attributes, events, and settings.">
   <title>Elements · html.style</title>
   <link rel="canonical" href="https://html.style/elements.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://html.style/elements.html">
   <meta property="og:title" content="Elements · html.style">
-  <meta property="og:description" content="Fifteen additive hs-* elements. Wrap the platform instead of replacing it.">
+  <meta property="og:description" content="Every hs-* element, what it adds to HTML, and its attributes, events, and settings.">
   <meta property="og:image" content="https://html.style/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="site.webmanifest">
@@ -63,57 +63,53 @@
 <article class="band"><div class="center center--page prose-block">
     <p class="kicker">hs-*</p>
     <h1>Elements</h1>
-    <p class="lede">Additive. You never have to reach for one. Where the platform already solves a problem, the component wraps it rather than reimplementing it.</p>
-    <hs-tabs>
-      <hs-tab-panel label="Catalog">
-        <div class="card-grid" style="margin-block-start:var(--p-space-lg)">
-          <article class="card"><p class="muted"><hs-badge>CSS-only</hs-badge></p><h3><code>&lt;hs-card&gt;</code></h3><p>Container-query padding on top of a styled article.</p></article><article class="card"><p class="muted"><hs-badge>CSS-only</hs-badge></p><h3><code>&lt;hs-badge&gt;</code></h3><p>Inline status mark. Same as .badge.</p></article><article class="card"><p class="muted"><hs-badge>Light DOM</hs-badge></p><h3><code>&lt;hs-alert&gt;</code></h3><p>Looks like .alert before JS; dismissal is the upgrade.</p></article><article class="card"><p class="muted"><hs-badge>Light DOM</hs-badge></p><h3><code>&lt;hs-toast&gt;</code></h3><p>Transient sibling of alert. Lives in hs-toast-region.</p></article><article class="card"><p class="muted"><hs-badge>Light DOM</hs-badge></p><h3><code>&lt;hs-field&gt;</code></h3><p>Wires label, hint, and the browser’s own validationMessage.</p></article><article class="card"><p class="muted"><hs-badge>Light DOM</hs-badge></p><h3><code>&lt;hs-copy&gt;</code></h3><p>A real button plus the Clipboard API.</p></article><article class="card"><p class="muted"><hs-badge>Light DOM</hs-badge></p><h3><code>&lt;hs-dialog&gt;</code></h3><p>A real &lt;dialog&gt;: top layer, backdrop, focus trap, Escape.</p></article><article class="card"><p class="muted"><hs-badge>Light DOM</hs-badge></p><h3><code>&lt;hs-accordion&gt;</code></h3><p>Coordinates real &lt;details&gt; with exclusive grouping.</p></article><article class="card"><p class="muted"><hs-badge>Light DOM</hs-badge></p><h3><code>&lt;hs-theme-toggle&gt;</code></h3><p>A real button that flips color-scheme.</p></article><article class="card"><p class="muted"><hs-badge>Light DOM</hs-badge></p><h3><code>&lt;hs-tooltip&gt;</code></h3><p>aria-describedby cannot cross shadow, so the bubble stays light.</p></article><article class="card"><p class="muted"><hs-badge>Light DOM</hs-badge></p><h3><code>&lt;hs-sortable&gt;</code></h3><p>Enhances a real &lt;table&gt;. Without JS it is still a table.</p></article><article class="card"><p class="muted"><hs-badge>Shadow</hs-badge></p><h3><code>&lt;hs-tabs&gt;</code></h3><p>No platform widget. Roving tabindex and ARIA from the panels.</p></article><article class="card"><p class="muted"><hs-badge>Shadow</hs-badge></p><h3><code>&lt;hs-toggle&gt;</code></h3><p>No cross-browser switch. Form-associated via ElementInternals.</p></article><article class="card"><p class="muted"><hs-badge>Shadow</hs-badge></p><h3><code>&lt;hs-combobox&gt;</code></h3><p>Not a &lt;select&gt;. Filtering a long list by typing.</p></article><article class="card"><p class="muted"><hs-badge>Shadow</hs-badge></p><h3><code>&lt;hs-menu&gt;</code></h3><p>&lt;menu&gt; is a list, not a widget. Popover + commands.</p></article>
-        </div>
-      </hs-tab-panel>
-      <hs-tab-panel label="Live">
-        <div class="stack" style="margin-block-start:var(--p-space-lg)">
-          <hs-card><div><h3>Invoice <hs-badge>Due</hs-badge></h3><p>CSS-only card. Container queries, not viewport media.</p></div></hs-card>
-          <hs-field label="Email" hint="We never share it."><input type="email" name="email" required></hs-field>
-          <hs-combobox name="city" label="City" placeholder="Start typing…">
-            <hs-option value="berlin">Berlin</hs-option>
-            <hs-option value="hamburg">Hamburg</hs-option>
-            <hs-option value="munich">Munich</hs-option>
-          </hs-combobox>
-          <form class="cluster"><hs-toggle name="notifications" checked>Email notifications</hs-toggle></form>
-          <hs-menu label="Actions">
-            <hs-menu-item value="duplicate">Duplicate</hs-menu-item>
-            <hs-menu-item value="rename">Rename</hs-menu-item>
-            <hs-menu-item value="delete">Delete</hs-menu-item>
-          </hs-menu>
-          <div class="alert alert--info" role="status"><p>Same tokens on <code>&lt;p&gt;</code> and <code>&lt;hs-combobox&gt;</code>.</p></div>
-          <div>
-            <button type="button" class="button--secondary" id="open-el-dialog">Open a real dialog</button>
-            <hs-dialog id="el-dialog">
-              <h2>A platform dialog</h2>
-              <p>Top layer, backdrop, focus trap, Escape. <code>&lt;form method=&quot;dialog&quot;&gt;</code> still closes it.</p>
-              <form method="dialog" class="cluster">
-                <button value="ok">OK</button>
-              </form>
-            </hs-dialog>
-          </div>
-          <hs-accordion exclusive>
-            <details><summary>What if JavaScript is off?</summary><p>Light-DOM elements look right before they upgrade.</p></details>
-            <details><summary>Do I need a class?</summary><p>No. Tags are styled. Classes are opt-in atoms and variants.</p></details>
-          </hs-accordion>
-          <hs-sortable>
-            <table>
-              <thead><tr><th data-sort>Name</th><th data-sort="number">Size</th></tr></thead>
-              <tbody>
-                <tr><td>Report</td><td>12</td></tr>
-                <tr><td>Archive</td><td>128</td></tr>
-                <tr><td>Notes</td><td>3</td></tr>
-              </tbody>
-            </table>
-          </hs-sortable>
-        </div>
-      </hs-tab-panel>
-    </hs-tabs>
-    <p>Full attributes, events, and parts: the <a href="https://github.com/bstoppel/html.style/blob/main/README.md">README</a> and <code>custom-elements.json</code> on this site. <a href="extend.html">Use these tokens on markup you invented →</a> · <a href="agents.html">Wire the manifest into an agent →</a></p>
+    <p class="lede">You never have to use one. Plain HTML is styled already. These add what the browser does not have yet, or what takes a script to get right.</p>
+    <h2 id="all">All elements</h2>
+    <!-- Catalog: written by build.js from src/components/. -->
+    <div class="card-grid">
+      <article class="card"><h3><a href="hs-accordion.html"><code>&lt;hs-accordion&gt;</code></a></h3><p>A group of native <code>&lt;details&gt;</code> elements that can keep one open at a time.</p><p><hs-badge>Light DOM</hs-badge></p></article>
+      <article class="card"><h3><a href="hs-alert.html"><code>&lt;hs-alert&gt;</code></a></h3><p>A message in the page that people can dismiss.</p><p><hs-badge>Light DOM</hs-badge></p></article>
+      <article class="card"><h3><a href="hs-badge.html"><code>&lt;hs-badge&gt;</code></a></h3><p>A small label for a status or a count.</p><p><hs-badge>CSS only</hs-badge></p></article>
+      <article class="card"><h3><a href="hs-card.html"><code>&lt;hs-card&gt;</code></a></h3><p>A box that lays out its content by its own width.</p><p><hs-badge>CSS only</hs-badge></p></article>
+      <article class="card"><h3><a href="hs-combobox.html"><code>&lt;hs-combobox&gt;</code></a></h3><p>A text input that filters a long list as you type.</p><p><hs-badge>Shadow DOM</hs-badge></p></article>
+      <article class="card"><h3><a href="hs-copy.html"><code>&lt;hs-copy&gt;</code></a></h3><p>A button that copies text to the clipboard.</p><p><hs-badge>Light DOM</hs-badge></p></article>
+      <article class="card"><h3><a href="hs-dialog.html"><code>&lt;hs-dialog&gt;</code></a></h3><p>A modal dialog, built on the native <code>&lt;dialog&gt;</code>.</p><p><hs-badge>Light DOM</hs-badge></p></article>
+      <article class="card"><h3><a href="hs-field.html"><code>&lt;hs-field&gt;</code></a></h3><p>A label, a hint, and an error message for one form control.</p><p><hs-badge>Light DOM</hs-badge></p></article>
+      <article class="card"><h3><a href="hs-menu.html"><code>&lt;hs-menu&gt;</code></a></h3><p>A button that opens a list of commands.</p><p><hs-badge>Shadow DOM</hs-badge></p></article>
+      <article class="card"><h3><a href="hs-sortable.html"><code>&lt;hs-sortable&gt;</code></a></h3><p>Sortable columns for a native <code>&lt;table&gt;</code>.</p><p><hs-badge>Light DOM</hs-badge></p></article>
+      <article class="card"><h3><a href="hs-tabs.html"><code>&lt;hs-tabs&gt;</code></a></h3><p>Panels that share one place, with a tab for each.</p><p><hs-badge>Shadow DOM</hs-badge></p></article>
+      <article class="card"><h3><a href="hs-theme-toggle.html"><code>&lt;hs-theme-toggle&gt;</code></a></h3><p>A button that switches between light and dark.</p><p><hs-badge>Light DOM</hs-badge></p></article>
+      <article class="card"><h3><a href="hs-toast.html"><code>&lt;hs-toast&gt;</code></a></h3><p>A short message that goes away by itself.</p><p><hs-badge>Light DOM</hs-badge></p></article>
+      <article class="card"><h3><a href="hs-toggle.html"><code>&lt;hs-toggle&gt;</code></a></h3><p>An on and off switch that works in a form.</p><p><hs-badge>Shadow DOM</hs-badge></p></article>
+      <article class="card"><h3><a href="hs-tooltip.html"><code>&lt;hs-tooltip&gt;</code></a></h3><p>A short description that appears on hover and focus.</p><p><hs-badge>Light DOM</hs-badge></p></article>
+    </div>
+    <!-- End of catalog. -->
+    <h2 id="kinds">Three kinds</h2>
+    <dl class="api">
+      <dt>CSS only</dt>
+      <dd>No script. The stylesheet styles the tag, so it works with JavaScript off.</dd>
+      <dt>Light DOM</dt>
+      <dd>Your markup stays yours. The element looks right before its script runs, and the script adds the behavior. Your own CSS applies inside it.</dd>
+      <dt>Shadow DOM</dt>
+      <dd>The element draws parts of its own, so it needs its script. Until then the page keeps space for it. To style it, use its CSS settings and parts.</dd>
+    </dl>
+    <h2 id="platform">What they are built on</h2>
+    <p>Where the browser has an element for the job, ours contains the real one. What you know about it still applies.</p>
+    <dl class="api">
+      <dt><a href="hs-dialog.html"><code>&lt;hs-dialog&gt;</code></a></dt>
+      <dd>A <code>&lt;dialog&gt;</code>, which covers the page, keeps the focus, and closes with <kbd>Esc</kbd>.</dd>
+      <dt><a href="hs-accordion.html"><code>&lt;hs-accordion&gt;</code></a></dt>
+      <dd>Your <code>&lt;details&gt;</code> elements, which open and close by themselves.</dd>
+      <dt><a href="hs-field.html"><code>&lt;hs-field&gt;</code></a></dt>
+      <dd>Your <code>&lt;input&gt;</code>, which checks its own value and writes the error message.</dd>
+      <dt><a href="hs-sortable.html"><code>&lt;hs-sortable&gt;</code></a></dt>
+      <dd>Your <code>&lt;table&gt;</code>. Without the script it is a normal table.</dd>
+      <dt><a href="hs-copy.html"><code>&lt;hs-copy&gt;</code></a> and <a href="hs-theme-toggle.html"><code>&lt;hs-theme-toggle&gt;</code></a></dt>
+      <dd>A <code>&lt;button&gt;</code>, with its focus, keyboard, and name.</dd>
+      <dt><a href="hs-menu.html"><code>&lt;hs-menu&gt;</code></a> and <a href="hs-tooltip.html"><code>&lt;hs-tooltip&gt;</code></a></dt>
+      <dd>The Popover API, which keeps them above the page and closes them.</dd>
+    </dl>
+    <p>To use one, add the script from <a href="getting-started.html">Get started</a>. For editors and agents, everything here is also in <a href="custom-elements.json">custom-elements.json</a>. <a href="agents.html">See how to use it</a>.</p>
   </div></article>
     </main>
     <!-- Written by build.js from src/partials/website-footer.html. Edit that file. -->
@@ -159,7 +155,7 @@
             <p class="muted">Semantic HTML is the API. Tokens theme it. Elements extend it.</p>
           </div>
           <div>
-            <p class="muted">MIT License. No tracking. No polyfills.</p>
+            <p class="muted">MIT License. No polyfills. The library collects nothing. This site counts visits with <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a>, which collects no personal data.</p>
             <p><a href="https://github.com/bstoppel/html.style">github.com/bstoppel/html.style</a></p>
           </div>
         </div>

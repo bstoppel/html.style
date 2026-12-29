@@ -1,0 +1,36 @@
+<p>The browser does the hard parts. The dialog is above everything else, the page behind it can't be used, <kbd>Esc</kbd> closes it, and focus goes back to where it was. This element adds an <code>open</code> attribute that opens the dialog as a modal, closes it on a click outside, and names it from its first heading for screen readers.</p>
+<example-code>
+<button type="button" id="delete-file">Delete file</button>
+<hs-dialog id="confirm">
+  <h2>Delete this file?</h2>
+  <p>You can't undo this.</p>
+  <form method="dialog" class="cluster">
+    <button value="cancel" class="button--outline">Cancel</button>
+    <button value="delete">Delete</button>
+  </form>
+</hs-dialog>
+</example-code>
+<p>The script that opens it, and reads which button closed it:</p>
+<example-code code-only>
+const dialog = document.querySelector('#confirm');
+
+document.querySelector('#delete-file').addEventListener('click', () => dialog.show());
+
+dialog.addEventListener('hs-close', (event) => {
+  if (event.detail.returnValue === 'delete') {
+    // Delete the file.
+  }
+});
+</example-code>
+<p>What you know about <code>&lt;dialog&gt;</code> still applies. A <code>&lt;form method="dialog"&gt;</code> closes it, and <code>::backdrop</code> styles what is behind it.</p>
+<p>With <code>persistent</code>, a click outside no longer closes the dialog. <kbd>Esc</kbd> always does, because a dialog that the keyboard can't close is a trap.</p>
+<h2 id="plain-dialog">The plain element</h2>
+<p>You may not need this element. A <code>&lt;dialog&gt;</code> is styled too, and a button can open it without a script:</p>
+<example-code>
+<button type="button" commandfor="about" command="show-modal">About</button>
+<dialog id="about" closedby="any" aria-labelledby="about-title">
+  <h2 id="about-title">About</h2>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+</example-code>
+<p><code>closedby="any"</code> closes it on a click outside. The optional script <code>html.style.js</code> sets that for you on every plain dialog that opens as a modal.</p>

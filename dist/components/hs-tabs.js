@@ -28,6 +28,7 @@ import { LitElement, html, css } from 'lit';
  * children, and `hs-tabs` does the rest.
  *
  * @element hs-tab-panel
+ * @summary The content of one tab in `<hs-tabs>`.
  * @attr {string} label - Text shown on this panel's tab.
  */
 export class HsTabPanel extends HTMLElement {}
@@ -38,6 +39,7 @@ if (!customElements.get('hs-tab-panel')) {
 
 /**
  * @element hs-tabs
+ * @summary Panels that share one place, with a tab for each.
  *
  * @attr {number} selected - Index of the active tab. Reflected.
  * @attr {'auto'|'manual'} activation - `auto` (default) selects on arrow-key
@@ -57,7 +59,7 @@ if (!customElements.get('hs-tab-panel')) {
  * @cssprop [--hs-tabs-tab-padding-block] - Vertical padding inside a tab.
  * @cssprop [--hs-tabs-tab-padding-inline] - Horizontal padding inside a tab.
  * @cssprop [--hs-tabs-indicator-size] - Thickness of the active-tab underline.
- * @cssprop [--hs-tabs-indicator-color] - Colour of that underline.
+ * @cssprop [--hs-tabs-indicator-color] - Color of that underline.
  * @cssprop [--hs-tabs-tab-color] - Inactive tab text.
  * @cssprop [--hs-tabs-tab-color-active] - Active tab text.
  * @cssprop [--hs-tabs-border-color] - Rule under the tablist.

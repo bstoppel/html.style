@@ -1,0 +1,17 @@
+<p>The one at the top of this page is this element. It is a real <code>&lt;button&gt;</code>. It sets <code>color-scheme</code>, and remembers the choice for the next visit.</p>
+<example-code code-only>
+<hs-theme-toggle></hs-theme-toggle>
+</example-code>
+<p>You don't need it to have a dark theme. Every page follows the setting of the device. This button is for people who want something else on your site.</p>
+<h2 id="first-paint">Before the page appears</h2>
+<p>A stored choice is applied when the script runs, so a page can show the wrong theme for a moment. This small file prevents that. Load it in the <code>&lt;head&gt;</code>, without <code>defer</code>:</p>
+<example-code code-only>
+<script src="js/html.style.theme.js"></script>
+</example-code>
+<h2 id="from-a-script">From a script</h2>
+<p>The optional script exports the same function, for a control of your own:</p>
+<example-code code-only>
+import { ThemeManager } from './js/html.style.js';
+
+ThemeManager.setTheme('dark'); // 'light', 'dark', or 'auto'
+</example-code>

@@ -1,0 +1,7 @@
+<p>It describes a control that has a name already. The browser's own <code>title</code> attribute does not work on touch screens, can't be styled, and is read differently by each screen reader.</p>
+<example-code>
+<button type="button" id="publish">Publish</button>
+<hs-tooltip for="publish">Everyone with the link can see it</hs-tooltip>
+</example-code>
+<p>The tooltip appears when the pointer or the focus is on the control. <kbd>Esc</kbd> hides it, and the focus stays where it is. Screen readers get the text through <code>aria-describedby</code>, together with any description the control had.</p>
+<p>Write only text. The pointer can't reach a tooltip, so a link or button in it would be useless. And don't put anything in it that people need to know: on a touch screen, many will never see it.</p>

@@ -497,6 +497,13 @@
     padding: 0;
   }
 
+  /* The link color has enough contrast on a page, but not on the darker fill
+     behind code (4.4:1, below the 4.5:1 of WCAG AA). */
+  a code {
+    background: none;
+    padding: 0;
+  }
+
   /* The reset zeroes every margin, which leaves a quotation rendering exactly
      like body text. What the UA had is replaced rather than restored: an indent
      on its own reads as an accident, a rule beside it reads as a quote. */

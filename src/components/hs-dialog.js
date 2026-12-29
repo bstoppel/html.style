@@ -31,12 +31,13 @@
  *   </hs-dialog>
  *
  * @element hs-dialog
+ * @summary A modal dialog, built on the native `<dialog>`.
  *
  * @cssprop [--hs-dialog-max-inline-size] - Maximum dialog width.
  * @cssprop [--hs-dialog-padding] - Internal padding.
  * @cssprop [--hs-dialog-radius] - Corner radius.
  * @cssprop [--hs-dialog-background] - Dialog surface.
- * @cssprop [--hs-dialog-backdrop] - Backdrop colour.
+ * @cssprop [--hs-dialog-backdrop] - Backdrop color.
  *
  * @attr {boolean} open - Present means the dialog is open, as a modal.
  * @attr {boolean} persistent - Do not close on backdrop click. Escape still
@@ -154,7 +155,10 @@ export class HsDialog extends HTMLElement {
     return this.#dialog;
   }
 
-  /** @type {boolean} */
+  /**
+   * Whether the dialog is open. Set it to open or close the dialog.
+   * @type {boolean}
+   */
   get open() {
     return this.hasAttribute('open');
   }

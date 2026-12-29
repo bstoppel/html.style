@@ -3,8 +3,8 @@
 > CSS framework that styles semantic HTML, plus additive hs-* web components. Version 2026. No polyfills. No build step for plain pages.
 
 ## Load first
-- https://github.com/bstoppel/html.style/blob/main/README.md
-- https://github.com/bstoppel/html.style/blob/main/docs/mission.md (what html.style is for, and what it rejects)
+- https://html.style/mission (what html.style is for)
+- https://html.style/elements (every hs-* element; each has a page with examples)
 - This site: custom-elements.json and llms.txt in the same folder as index.html
 
 ## Add it to a page
@@ -21,6 +21,24 @@ These addresses never change what they serve. Nothing to install, and they work 
 - hs-* only to add behaviour the platform lacks.
 - Theme with --p-brand-hue and --color-* custom properties.
 - Browsers: Chrome/Edge 159+, Firefox 162+, Safari 27.3+ (the last release of each in 2026). No polyfills.
+
+## Elements
+Each page has examples and every attribute, event, method, and CSS setting.
+- https://html.style/hs-accordion: A group of native <details> elements that can keep one open at a time.
+- https://html.style/hs-alert: A message in the page that people can dismiss.
+- https://html.style/hs-badge: A small label for a status or a count.
+- https://html.style/hs-card: A box that lays out its content by its own width.
+- https://html.style/hs-combobox: A text input that filters a long list as you type.
+- https://html.style/hs-copy: A button that copies text to the clipboard.
+- https://html.style/hs-dialog: A modal dialog, built on the native <dialog>.
+- https://html.style/hs-field: A label, a hint, and an error message for one form control.
+- https://html.style/hs-menu: A button that opens a list of commands.
+- https://html.style/hs-sortable: Sortable columns for a native <table>.
+- https://html.style/hs-tabs: Panels that share one place, with a tab for each.
+- https://html.style/hs-theme-toggle: A button that switches between light and dark.
+- https://html.style/hs-toast: A short message that goes away by itself.
+- https://html.style/hs-toggle: An on and off switch that works in a form.
+- https://html.style/hs-tooltip: A short description that appears on hover and focus.
 
 ## Site
 - index.html

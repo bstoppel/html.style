@@ -1,0 +1,22 @@
+<p>Use a native <code>&lt;select&gt;</code> for a short list: it is styled, and it works without a script. This element is for a list so long that people need to type to find an entry. The browser has nothing for that. <code>&lt;datalist&gt;</code> comes closest, but you can't style its options or control what matches, and each browser shows it differently.</p>
+<example-code>
+<hs-combobox name="city" label="City" placeholder="Start typing…">
+  <hs-option value="berlin">Berlin</hs-option>
+  <hs-option value="hamburg">Hamburg</hs-option>
+  <hs-option value="munich">Munich</hs-option>
+</hs-combobox>
+</example-code>
+<p>It is a form control: a form submits it, resets it, and restores it when someone goes back.</p>
+<h2 id="keyboard">Keyboard</h2>
+<ul>
+  <li><kbd>↑</kbd> and <kbd>↓</kbd> move through the options, and wrap at the ends.</li>
+  <li><kbd>Home</kbd> and <kbd>End</kbd> go to the first and last option.</li>
+  <li><kbd>Enter</kbd> chooses the option.</li>
+  <li><kbd>Esc</kbd> drops what you typed and keeps the last choice.</li>
+</ul>
+<h2 id="limits">Good to know</h2>
+<ul>
+  <li>The <code>&lt;hs-option&gt;</code> elements are data. The element draws its own list from their text and values, so styles on them have no effect. Use the settings and parts below.</li>
+  <li>The list is cut off by a parent that has <code>overflow: hidden</code>.</li>
+  <li>After you add or change options in a script, call <code>refresh()</code>.</li>
+</ul>

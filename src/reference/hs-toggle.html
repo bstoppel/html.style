@@ -1,0 +1,16 @@
+<p>Use it for a setting that applies at once. For a choice that someone submits later, use a native checkbox. No switch works in every browser yet, which is why this element exists.</p>
+<example-code>
+<form class="stack">
+  <hs-toggle name="notifications" checked>Email notifications</hs-toggle>
+  <hs-toggle name="digest">Weekly digest</hs-toggle>
+</form>
+</example-code>
+<p>It is a form control: a form submits it, resets it, and restores it when someone goes back. Like a checkbox, it fires <code>change</code> and sends nothing when it is off.</p>
+<p>Change its size with the settings below, not with <code>::part()</code>. The other sizes follow from the ones you set:</p>
+<example-code code-only>
+hs-toggle {
+  --hs-toggle-track-inline-size: 3.5rem;
+  --hs-toggle-track-block-size: 2rem;
+  --hs-toggle-thumb-size: 1.625rem;
+}
+</example-code>

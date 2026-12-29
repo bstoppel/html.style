@@ -67,6 +67,8 @@
     <h2>custom-elements.json</h2>
     <p>It lists every element with its attributes, events, slots, and custom properties. Each release has its own copy:</p>
     <div class="snippet"><pre><code id="ag-json">https://html.style/releases/2026.1798442474.0/custom-elements.json</code></pre><hs-copy for="ag-json">Copy</hs-copy></div>
+    <h2>Editors and TypeScript</h2>
+    <p>The ZIP has the same manifest for your editor, and <code>custom-elements.d.ts</code> with types for every element. Add that file to your TypeScript project. Then <code>document.querySelector('hs-menu')</code> has the right type and its events are typed by name, with no cast. Elements in JSX are typed too, in React 19 or later.</p>
     <h2>llms.txt</h2>
     <p>This site serves <a href="llms.txt">llms.txt</a> — a short index of what to load for a given task.</p>
     <h2>System prompt you can paste</h2>
@@ -129,7 +131,7 @@
             <p class="muted">Semantic HTML is the API. Tokens theme it. Elements extend it.</p>
           </div>
           <div>
-            <p class="muted">MIT License. No tracking. No polyfills.</p>
+            <p class="muted">MIT License. No polyfills. The library collects nothing. This site counts visits with <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a>, which collects no personal data.</p>
             <p><a href="https://github.com/bstoppel/html.style">github.com/bstoppel/html.style</a></p>
           </div>
         </div>

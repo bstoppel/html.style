@@ -1,0 +1,26 @@
+<p>Use it for commands, such as Rename or Delete. For links to other pages, use a <code>&lt;nav&gt;</code> with a list. The HTML element <code>&lt;menu&gt;</code> is only a list, and the browser has nothing that joins a button to a list of commands.</p>
+<example-code>
+<hs-menu label="Actions">
+  <hs-menu-item value="duplicate">Duplicate</hs-menu-item>
+  <hs-menu-item value="rename">Rename</hs-menu-item>
+  <hs-menu-item value="delete">Delete</hs-menu-item>
+</hs-menu>
+</example-code>
+<example-code code-only>
+document.querySelector('hs-menu').addEventListener('hs-menu-select', (event) => {
+  console.log(event.detail.value); // "rename"
+});
+</example-code>
+<p>The browser keeps the menu above everything else and closes it on a click outside or on <kbd>Esc</kbd>. CSS places it at the button, and on the other side if there is no room.</p>
+<h2 id="keyboard">Keyboard</h2>
+<ul>
+  <li><kbd>↓</kbd> and <kbd>↑</kbd> on the button open the menu at the first or last item. In the menu they move, and wrap at the ends.</li>
+  <li><kbd>Home</kbd> and <kbd>End</kbd> go to the first and last item.</li>
+  <li>A letter goes to the next item that starts with it.</li>
+  <li><kbd>Tab</kbd> closes the menu and moves on. A menu never traps the keyboard.</li>
+</ul>
+<h2 id="limits">Good to know</h2>
+<ul>
+  <li>The <code>&lt;hs-menu-item&gt;</code> elements are data. The element draws its own buttons from them, so styles on them have no effect. Use the settings and parts below.</li>
+  <li>After you add or change items in a script, call <code>refresh()</code>.</li>
+</ul>

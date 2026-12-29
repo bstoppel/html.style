@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<!-- Written by build.js. Edit src/reference/hs-tooltip.html for the text, and src/components/ for the reference. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ba4c00">
+  <meta name="description" content="A short description that appears on hover and focus.">
+  <title>hs-tooltip · html.style</title>
+  <link rel="canonical" href="https://html.style/hs-tooltip.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://html.style/hs-tooltip.html">
+  <meta property="og:title" content="hs-tooltip · html.style">
+  <meta property="og:description" content="A short description that appears on hover and focus.">
+  <meta property="og:image" content="https://html.style/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/html.style.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    (() => {
+      const t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.style.colorScheme = t;
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="page-layout">
+    <!-- Written by build.js from src/partials/website-header.html. Edit that file. -->
+    <header class="site-header">
+      <div class="center center--wide">
+        <div class="cluster header-bar">
+          <a href="index.html" class="brand"><img src="logo.svg" alt="html.style" width="160" height="36"></a>
+          <button type="button" class="nav-toggle" popovertarget="nav-links">Menu</button>
+          <nav class="site-nav" aria-label="Primary">
+            <ul id="nav-links" popover>
+              <li><a href="getting-started.html">Start</a></li>
+              <li><a href="compare.html">Replace</a></li>
+              <li><a href="platform-2026.html">Platform</a></li>
+              <li><a href="elements.html" aria-current="true">Reference</a></li>
+              <li><a href="mission.html">Why</a></li>
+              <li><a href="https://github.com/bstoppel/html.style" rel="noreferrer">GitHub</a></li>
+            </ul>
+          </nav>
+          <hs-theme-toggle></hs-theme-toggle>
+        </div>
+      </div>
+    </header>
+    <nav class="section-nav" aria-label="Reference">
+      <div class="center center--wide">
+        <ul class="cluster">
+          <li><a href="elements.html" aria-current="true">Elements</a></li>
+          <li><a href="style.html">Style</a></li>
+          <li><a href="extend.html">Extend</a></li>
+          <li><a href="agents.html">For agents</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="main-content">
+<article class="band"><div class="center center--page prose-block">
+    <p class="kicker"><a href="elements.html#kinds">Light DOM</a></p>
+    <h1><code>&lt;hs-tooltip&gt;</code></h1>
+    <p class="lede">A short description that appears on hover and focus.</p>
+<p>It describes a control that has a name already. The browser's own <code>title</code> attribute does not work on touch screens, can't be styled, and is read differently by each screen reader.</p>
+<div class="example">
+<button type="button" id="publish">Publish</button>
+<hs-tooltip for="publish">Everyone with the link can see it</hs-tooltip>
+</div>
+<div class="snippet"><pre><code id="hs-tooltip-example-1">&lt;button type=&quot;button&quot; id=&quot;publish&quot;&gt;Publish&lt;/button&gt;
+&lt;hs-tooltip for=&quot;publish&quot;&gt;Everyone with the link can see it&lt;/hs-tooltip&gt;</code></pre><hs-copy for="hs-tooltip-example-1">Copy</hs-copy></div>
+<p>The tooltip appears when the pointer or the focus is on the control. <kbd>Esc</kbd> hides it, and the focus stays where it is. Screen readers get the text through <code>aria-describedby</code>, together with any description the control had.</p>
+<p>Write only text. The pointer can't reach a tooltip, so a link or button in it would be useless. And don't put anything in it that people need to know: on a touch screen, many will never see it.</p>
+    <h2 id="reference">Reference</h2>
+    <h3 id="hs-tooltip-attributes">Attributes</h3>
+    <dl class="api">
+      <dt><code>for</code> <span class="muted">string</span></dt>
+      <dd>Id of the element this describes. Required: without a trigger there is nothing to attach to and the tooltip stays hidden.</dd>
+      <dt><code>placement</code> <span class="muted">'block-end' | 'block-start'</span></dt>
+      <dd>Preferred side. Defaults to <code>block-end</code>, and flips when there is no room.</dd>
+    </dl>
+    <h3 id="hs-tooltip-content">Content</h3>
+    <dl class="api">
+      <dt>Between the tags</dt>
+      <dd>The description. Text, never interactive content — the bubble does not take the pointer and has no tab stop.</dd>
+    </dl>
+    <h3 id="hs-tooltip-events">Events</h3>
+    <dl class="api">
+      <dt><code>hs-open</code></dt>
+      <dd>Fired after the tooltip appears.</dd>
+      <dt><code>hs-close</code></dt>
+      <dd>Fired after it hides.</dd>
+    </dl>
+    <h3 id="hs-tooltip-methods">Methods</h3>
+    <dl class="api">
+      <dt><code>show()</code></dt>
+      <dd>Show it. An arrow field, so it doubles as the listener. Safe to call when it is already showing.</dd>
+      <dt><code>hide()</code></dt>
+      <dd>Hide it. Safe to call when it is already hidden.</dd>
+    </dl>
+    <h3 id="hs-tooltip-properties">Properties</h3>
+    <dl class="api">
+      <dt><code>trigger</code> <span class="muted">HTMLElement | null</span></dt>
+      <dd>The element this describes, or null while <code>for</code> names nothing.</dd>
+    </dl>
+    <h3 id="hs-tooltip-settings">CSS settings</h3>
+    <dl class="api">
+      <dt><code>--hs-tooltip-background</code></dt>
+      <dd>Bubble background. <span class="muted">Default: <code>--color-text-primary</code></span></dd>
+      <dt><code>--hs-tooltip-color</code></dt>
+      <dd>Bubble text color. <span class="muted">Default: <code>contrast-color(var(--_tooltip-fill))</code></span></dd>
+      <dt><code>--hs-tooltip-max-inline-size</code></dt>
+      <dd>Widest the bubble may be. <span class="muted">Default: <code>20rem</code></span></dd>
+      <dt><code>--hs-tooltip-padding-block</code></dt>
+      <dd>Vertical padding in the bubble. <span class="muted">Default: <code>--p-space-xs</code></span></dd>
+      <dt><code>--hs-tooltip-padding-inline</code></dt>
+      <dd>Horizontal padding in it. <span class="muted">Default: <code>--space-component</code></span></dd>
+      <dt><code>--hs-tooltip-radius</code></dt>
+      <dd>Corner radius. <span class="muted">Default: <code>--p-radius-sm</code></span></dd>
+      <dt><code>--hs-tooltip-font-size</code></dt>
+      <dd>Bubble text size. <span class="muted">Default: <code>--text-small</code></span></dd>
+      <dt><code>--hs-anchor-gap</code></dt>
+      <dd>Distance from the trigger. Read by position.js.</dd>
+    </dl>
+    <h2 id="elements">All elements</h2>
+    <nav aria-label="All elements">
+      <ul class="cluster link-row">
+        <li><a href="hs-accordion.html"><code>&lt;hs-accordion&gt;</code></a></li>
+        <li><a href="hs-alert.html"><code>&lt;hs-alert&gt;</code></a></li>
+        <li><a href="hs-badge.html"><code>&lt;hs-badge&gt;</code></a></li>
+        <li><a href="hs-card.html"><code>&lt;hs-card&gt;</code></a></li>
+        <li><a href="hs-combobox.html"><code>&lt;hs-combobox&gt;</code></a></li>
+        <li><a href="hs-copy.html"><code>&lt;hs-copy&gt;</code></a></li>
+        <li><a href="hs-dialog.html"><code>&lt;hs-dialog&gt;</code></a></li>
+        <li><a href="hs-field.html"><code>&lt;hs-field&gt;</code></a></li>
+        <li><a href="hs-menu.html"><code>&lt;hs-menu&gt;</code></a></li>
+        <li><a href="hs-sortable.html"><code>&lt;hs-sortable&gt;</code></a></li>
+        <li><a href="hs-tabs.html"><code>&lt;hs-tabs&gt;</code></a></li>
+        <li><a href="hs-theme-toggle.html"><code>&lt;hs-theme-toggle&gt;</code></a></li>
+        <li><a href="hs-toast.html"><code>&lt;hs-toast&gt;</code></a></li>
+        <li><a href="hs-toggle.html"><code>&lt;hs-toggle&gt;</code></a></li>
+        <li><a href="hs-tooltip.html" aria-current="page"><code>&lt;hs-tooltip&gt;</code></a></li>
+      </ul>
+    </nav>
+  </div></article>
+    </main>
+    <!-- Written by build.js from src/partials/website-footer.html. Edit that file. -->
+    <footer class="site-footer">
+      <div class="center center--wide">
+        <div class="footer-grid">
+          <nav aria-label="Footer">
+            <ul class="footer-sections">
+              <li>Start
+                <ul>
+                  <li><a href="getting-started.html">Get started</a></li>
+                  <li><a href="cookbook.html">Cookbook</a></li>
+                </ul>
+              </li>
+              <li>Replace
+                <ul>
+                  <li><a href="compare.html">Compare</a></li>
+                </ul>
+              </li>
+              <li>Platform
+                <ul>
+                  <li><a href="platform-2026.html">2026 platform</a></li>
+                  <li><a href="support.html">Browser support</a></li>
+                </ul>
+              </li>
+              <li>Reference
+                <ul>
+                  <li><a href="elements.html">Elements</a></li>
+                  <li><a href="style.html">Style</a></li>
+                  <li><a href="extend.html">Extend</a></li>
+                  <li><a href="agents.html">For agents</a></li>
+                </ul>
+              </li>
+              <li>Why
+                <ul>
+                  <li><a href="mission.html">Mission</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+          <div>
+            <p><strong>html.style</strong></p>
+            <p class="muted">Semantic HTML is the API. Tokens theme it. Elements extend it.</p>
+          </div>
+          <div>
+            <p class="muted">MIT License. No polyfills. The library collects nothing. This site counts visits with <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a>, which collects no personal data.</p>
+            <p><a href="https://github.com/bstoppel/html.style">github.com/bstoppel/html.style</a></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="js/html.style.js"></script>
+  <script type="module" src="js/html.style.components.js"></script>
+  <script type="module" src="js/site.js"></script>
+</body>
+</html>

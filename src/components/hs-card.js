@@ -15,9 +15,10 @@
  * stays supported.
  *
  * @element hs-card
+ * @summary A box that lays out its content by its own width.
  *
  * @cssprop [--hs-card-background] - Card background.
- * @cssprop [--hs-card-border-color] - Card border colour.
+ * @cssprop [--hs-card-border-color] - Card border color.
  * @cssprop [--hs-card-border-width] - Card border width.
  * @cssprop [--hs-card-radius] - Corner radius.
  * @cssprop [--hs-card-padding] - Internal padding.
@@ -28,11 +29,6 @@
  *   content box, so padding and gap shift the real switch point outward.
  *
  * @slot - The card's content.
- *
- * @cssprop [--color-surface-elevated] - Card background.
- * @cssprop [--color-border-default] - Card border.
- * @cssprop [--space-inline] - Internal padding.
- * @cssprop [--space-component] - Gap between children.
  */
 export class HsCard extends HTMLElement {}
 

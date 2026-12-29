@@ -47,6 +47,7 @@ import { anchorStyles, tether } from './position.js';
  * hides it, and once the menu upgrades it is not slotted at all.
  *
  * @element hs-menu-item
+ * @summary One command in an `<hs-menu>`.
  * @attr {string} value - Value reported when this item is chosen. Defaults to
  *   the element's text content.
  */
@@ -73,6 +74,7 @@ const isTypeahead = (event) =>
 
 /**
  * @element hs-menu
+ * @summary A button that opens a list of commands.
  *
  * @attr {string} label - Text on the trigger button. Also what the pre-upgrade
  *   rule in the global stylesheet draws, so the box is reserved at the right
@@ -95,7 +97,7 @@ const isTypeahead = (event) =>
  *
  * @cssprop [--hs-menu-trigger-background] - Trigger background.
  * @cssprop [--hs-menu-trigger-background-hover] - Trigger background on hover.
- * @cssprop [--hs-menu-trigger-color] - Trigger text colour.
+ * @cssprop [--hs-menu-trigger-color] - Trigger text color.
  * @cssprop [--hs-menu-trigger-padding-block] - Vertical padding on the trigger.
  * @cssprop [--hs-menu-trigger-padding-inline] - Horizontal padding on it.
  * @cssprop [--hs-menu-radius] - Corner radius of trigger and menu box.
@@ -103,7 +105,7 @@ const isTypeahead = (event) =>
  * @cssprop [--hs-menu-padding] - Padding inside the menu box.
  * @cssprop [--hs-menu-border-color] - Menu box border.
  * @cssprop [--hs-menu-background] - Menu box surface.
- * @cssprop [--hs-menu-color] - Menu text colour.
+ * @cssprop [--hs-menu-color] - Menu text color.
  * @cssprop [--hs-menu-shadow] - Menu box shadow.
  * @cssprop [--hs-menu-item-padding-block] - Vertical padding in an item.
  * @cssprop [--hs-menu-item-padding-inline] - Horizontal padding in an item.

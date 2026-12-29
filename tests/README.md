@@ -75,8 +75,8 @@ change being baselined is on that branch.
 
 `npm run docs:check` is not a Playwright test — it runs standalone, because the
 Markdown is not served to a browser. It verifies that file trees name real
-files, internal links resolve to real headings, referenced npm scripts exist,
-and every element in `custom-elements.json` is documented in the README.
+files, internal links resolve to real headings, and referenced npm scripts
+exist. The build checks that every element has a page on the site.
 
 It runs in CI ahead of the browser tests, since it needs no browser.
 
@@ -121,6 +121,7 @@ tests/
 │   └── web-vitals.spec.js      # Core Web Vitals tests
 ├── website/
 │   ├── get-started.spec.js     # Follows the Get started page, and checks that no release changed
+│   ├── reference.spec.js       # The page of each element: examples run, and nothing is missing
 │   └── navigation.spec.js      # The shared header and footer: sections, links, phone menu, 404 page
 └── settled.js                  # Waits for animations to finish; call before every axe scan
 ```

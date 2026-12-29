@@ -23,6 +23,7 @@ import { LitElement, html, css } from 'lit';
 
 /**
  * @element hs-toggle
+ * @summary An on and off switch that works in a form.
  *
  * @attr {boolean} checked - Whether the switch is on.
  * @attr {boolean} disabled - Inactive and removed from the tab order.
@@ -36,15 +37,15 @@ import { LitElement, html, css } from 'lit';
  * @csspart track - The switch's background rail.
  * @csspart thumb - The moving knob.
  *
- * @cssprop [--hs-toggle-track-inline-size] - Track width. Default 2.5rem.
- * @cssprop [--hs-toggle-track-block-size] - Track height. Default 1.5rem.
- * @cssprop [--hs-toggle-track-padding] - Inset around the thumb. Default 0.1875rem.
- * @cssprop [--hs-toggle-thumb-size] - Thumb diameter. Default 1.125rem.
+ * @cssprop [--hs-toggle-track-inline-size] - Track width.
+ * @cssprop [--hs-toggle-track-block-size] - Track height.
+ * @cssprop [--hs-toggle-track-padding] - Inset around the thumb.
+ * @cssprop [--hs-toggle-thumb-size] - Thumb diameter.
  * @cssprop [--hs-toggle-radius] - Corner radius of track and thumb.
  * @cssprop [--hs-toggle-gap] - Space between the switch and its label.
- * @cssprop [--hs-toggle-track-color] - Track colour when off.
- * @cssprop [--hs-toggle-track-color-checked] - Track colour when on.
- * @cssprop [--hs-toggle-thumb-color] - Thumb colour.
+ * @cssprop [--hs-toggle-track-color] - Track color when off.
+ * @cssprop [--hs-toggle-track-color-checked] - Track color when on.
+ * @cssprop [--hs-toggle-thumb-color] - Thumb color.
  */
 export class HsToggle extends LitElement {
   static formAssociated = true;
@@ -67,7 +68,7 @@ export class HsToggle extends LitElement {
       box-sizing: border-box;
     }
 
-    /* Every dimension and colour is a custom property with a default, so a
+    /* Every dimension and color is a custom property with a default, so a
        consumer can resize or recolour the switch without ::part() surgery —
        which would otherwise lose to the sizes declared in here. */
     :host {

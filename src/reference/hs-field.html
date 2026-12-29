@@ -1,0 +1,22 @@
+<p>Put one control inside. The element connects the label and the hint to it, and shows an error when the value is not valid.</p>
+<example-code>
+<form>
+  <hs-field label="Email address" hint="We never share it.">
+    <input type="email" name="email" required>
+  </hs-field>
+  <button>Sign up</button>
+</form>
+</example-code>
+<p>The error is the browser's own message, so it is in the reader's language and you don't write it. If you write your own <code>&lt;label&gt;</code>, the element leaves it alone.</p>
+<h2 id="without-script">Without a script</h2>
+<p>Everything it does can be written by hand, except showing the error next to the control:</p>
+<example-code>
+<form class="stack">
+  <div class="form-group">
+    <label for="message">Message</label>
+    <textarea id="message" rows="4" aria-describedby="message-hint"></textarea>
+    <small id="message-hint">Up to 500 characters.</small>
+  </div>
+  <button>Send</button>
+</form>
+</example-code>
