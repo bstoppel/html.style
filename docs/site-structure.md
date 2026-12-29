@@ -142,7 +142,9 @@ Each step is one pull request that leaves the site better by itself.
 3. **Reference generated from the components.** Done: each element has a page,
    such as [html.style/hs-dialog](https://html.style/hs-dialog). The README only
    says what html.style is and how to get it.
-4. **The first Replace page: dialogs.** Agree on its shape before writing more.
+4. **The first Replace page: dialogs.** Written:
+   [html.style/dialogs](https://html.style/dialogs). The build makes it from
+   `src/replace/dialogs.html`. Agree on its shape before writing more.
 5. **The other three tasks, Still missing, and the new home page.**
 6. **Platform pages generated from the yearly list.**
 

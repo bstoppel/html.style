@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- Written by build.js from <slot name="source"></slot>. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ba4c00">
+  <meta name="description" content="<slot name="description"></slot>">
+  <title><slot name="title"></slot> · html.style</title>
+  <link rel="canonical" href="https://html.style/<slot name="file"></slot>">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://html.style/<slot name="file"></slot>">
+  <meta property="og:title" content="<slot name="title"></slot> · html.style">
+  <meta property="og:description" content="<slot name="description"></slot>">
+  <meta property="og:image" content="https://html.style/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/html.style.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    (() => {
+      const t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.style.colorScheme = t;
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="page-layout">
+    <main id="main-content">
+<article class="band"><div class="center center--page prose-block">
+<slot name="content"></slot>
+  </div></article>
+    </main>
+
+  </div>
+  <script type="module" src="js/html.style.js"></script>
+  <script type="module" src="js/html.style.components.js"></script>
+  <script type="module" src="js/site.js"></script>
+</body>
+</html>

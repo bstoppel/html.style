@@ -1,6 +1,7 @@
 /**
- * The element reference on the site: one page for each element, the catalog on
- * elements.html, and the list in llms.txt.
+ * The pages that the build writes whole: one for each element, and one for each
+ * task under Replace. Also the catalog on elements.html, and the list in
+ * llms.txt.
  *
  * Names, types, and descriptions come from the JSDoc tags in src/components/,
  * through custom-elements.json. Defaults of the CSS settings come from the
@@ -13,6 +14,7 @@ const fs = require('fs');
 const path = require('path');
 
 const TEXTS = 'src/reference';
+const REPLACE = 'src/replace';
 
 /** Methods and fields that the browser calls or reads, never a page. */
 const PLATFORM_MEMBERS = new Set(['formAssociated', 'formResetCallback', 'formStateRestoreCallback', 'role']);
@@ -171,7 +173,7 @@ const link = (tag, current) =>
   `<li><a href="${tag}.html"${current ? ' aria-current="page"' : ''}><code>&lt;${tag}&gt;</code></a></li>`;
 
 /** The page of each element, as { 'hs-tabs.html': html }. */
-function elementPages(elements, template, fill) {
+function elementPages(elements, partials, fill) {
   const pages = {};
   const texts = new Set(fs.readdirSync(TEXTS).filter((f) => f.endsWith('.html')));
 
@@ -185,10 +187,9 @@ function elementPages(elements, template, fill) {
     const text = fs.readFileSync(path.join(TEXTS, `${tag}.html`), 'utf8').trimEnd();
     if (!text.includes('<example-code')) throw new Error(`${TEXTS}/${tag}.html has no <example-code>.`);
 
-    pages[`${tag}.html`] = fill(template, {
+    const content = fill(partials['website-element'], {
       tag,
       kind,
-      description: plain(main.summary),
       summary: prose(main.summary),
       text: examples(tag, text),
       reference: [
@@ -203,8 +204,42 @@ function elementPages(elements, template, fill) {
         .trimEnd(),
       siblings: elements.map((e) => `        ${link(e.tag, e.tag === tag)}`).join('\n'),
     });
+    pages[`${tag}.html`] = fill(partials['website-page'], {
+      source: `${TEXTS}/${tag}.html and src/components/${tag}.js`,
+      file: `${tag}.html`,
+      title: tag,
+      description: plain(main.summary),
+      content: content.trimEnd(),
+    });
   }
   if (texts.size > 0) throw new Error(`${TEXTS}/ describes an element that does not exist: ${[...texts].join(', ')}`);
+  return pages;
+}
+
+/**
+ * The Replace pages: one for each file in src/replace/. Each is written by hand
+ * except the examples and the page around it. The heading and the first
+ * paragraph are also the title and the description.
+ */
+function replacePages(partials, fill) {
+  const pages = {};
+  for (const file of fs.readdirSync(REPLACE).filter((f) => f.endsWith('.html'))) {
+    const text = fs.readFileSync(path.join(REPLACE, file), 'utf8').trimEnd();
+    const inner = (pattern, what) => {
+      const found = text.match(pattern);
+      if (!found) throw new Error(`${REPLACE}/${file} needs ${what}.`);
+      return found[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    };
+    // The page is honest only if it always has this part.
+    inner(/<h2 id="give-up">([\s\S]*?)<\/h2>/, '<h2 id="give-up">, what you still give up');
+    pages[file] = fill(partials['website-page'], {
+      source: `${REPLACE}/${file}`,
+      file,
+      title: inner(/<h1>([\s\S]*?)<\/h1>/, 'an <h1>'),
+      description: inner(/<p class="lede">([\s\S]*?)<\/p>/, 'a <p class="lede">'),
+      content: examples(path.basename(file, '.html'), text),
+    });
+  }
   return pages;
 }
 
@@ -245,4 +280,4 @@ const agentList = (elements, text) =>
       .join('')
   );
 
-module.exports = { readElements, elementPages, catalog, agentList };
+module.exports = { readElements, elementPages, replacePages, catalog, agentList };
